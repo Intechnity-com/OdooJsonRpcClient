@@ -139,6 +139,17 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Converters
         }
 
         [Fact]
+        public void Many2one_mapped_to_object_property_keeps_id_and_display_name()
+        {
+            // discussion #93 - long property takes only the id, object / JToken property gets [id, "display name"]
+            var model = Map("{\"raw\":[20,\"Poland\"]}");
+
+            var many2one = model.Raw.Should().BeAssignableTo<JArray>().Subject;
+            many2one[0].Value<long>().Should().Be(20);
+            many2one[1].Value<string>().Should().Be("Poland");
+        }
+
+        [Fact]
         public void Unknown_fields_are_ignored()
         {
             Map("{\"id\":1,\"not_in_model\":123}").Id.Should().Be(1);
