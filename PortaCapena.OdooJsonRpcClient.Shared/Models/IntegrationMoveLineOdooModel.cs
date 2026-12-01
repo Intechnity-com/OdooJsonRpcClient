@@ -29,5 +29,14 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
 
         [JsonProperty("credit")]
         public decimal? Credit { get; set; }
+
+        [JsonProperty("quantity")]
+        public double? Quantity { get; set; }
+
+        [JsonProperty("price_unit")]
+        public decimal? PriceUnit { get; set; }
+
+        [JsonProperty("tax_ids")]
+        public long[] TaxIds { get; set; }
     }
 }

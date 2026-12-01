@@ -61,6 +61,22 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Client
         }
 
         [Fact]
+        public async Task Databases_on_same_server_log_in_separately_and_send_own_db_name()
+        {
+            // discussion #16 - one url, many databases: the database is chosen by DbName, not by url
+            var calls = 0;
+            _server.OnLogin = r => FakeOdooServer.Result(Interlocked.Increment(ref calls) == 1 ? 10 : 20);
+            var url = _server.CreateConfig().ApiUrl;
+
+            await new OdooClient(new OdooConfig(url, "db-one", "admin", "secret"), new HttpClient(_server)).GetAsync<TestPartnerOdooModel>();
+            await new OdooClient(new OdooConfig(url, "db-two", "admin", "secret"), new HttpClient(_server)).GetAsync<TestPartnerOdooModel>();
+
+            _server.LoginCount.Should().Be(2);
+            _server.Requests.Where(x => x.Method == "login").Select(x => (string)x.Args[0]).Should().Equal("db-one", "db-two");
+            _server.ObjectCalls.Select(x => ((string)x.Args[0], x.Uid)).Should().Equal(("db-one", 10), ("db-two", 20));
+        }
+
+        [Fact]
         public async Task Login_request_contains_credentials()
         {
             var client = _server.CreateClient();

@@ -31,6 +31,8 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Request
             yield return new object[] { (Func<OdooFilter<TestPartnerOdooModel>, OdooFilter>)(f => f.NotIn(x => x.Id, new OdooFilterValue().AddValue(4))), "[[\"id\",\"not in\",[4]]]" };
             yield return new object[] { (Func<OdooFilter<TestPartnerOdooModel>, OdooFilter>)(f => f.BeNull(x => x.ParentId)), "[[\"parent_id\",\"=\",false]]" };
             yield return new object[] { (Func<OdooFilter<TestPartnerOdooModel>, OdooFilter>)(f => f.NotBeNull(x => x.ParentId)), "[[\"parent_id\",\"!=\",false]]" };
+            // discussion #117 - x2many with at least one record
+            yield return new object[] { (Func<OdooFilter<TestPartnerOdooModel>, OdooFilter>)(f => f.NotBeNull(x => x.CategoryId)), "[[\"category_id\",\"!=\",false]]" };
             yield return new object[] { (Func<OdooFilter<TestPartnerOdooModel>, OdooFilter>)(f => f.ChildOf(x => x.ParentId, "Main")), "[[\"parent_id\",\"child_of\",\"Main\"]]" };
             yield return new object[] { (Func<OdooFilter<TestPartnerOdooModel>, OdooFilter>)(f => f.ChildOf(x => x.ParentId, 7)), "[[\"parent_id\",\"child_of\",7]]" };
             yield return new object[] { (Func<OdooFilter<TestPartnerOdooModel>, OdooFilter>)(f => f.ParentOf(x => x.ParentId, 7)), "[[\"parent_id\",\"parent_of\",7]]" };

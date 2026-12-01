@@ -256,6 +256,40 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
         }
 
         [Fact]
+        public async Task Many2many_not_equal_false_returns_records_with_at_least_one_value()
+        {
+            // discussion #117
+            var repository = new OdooRepository<IntegrationPartnerOdooModel>(JsonApiTestConfig);
+            var prefix = UniqueName("X2many");
+            var withTag = (await repository.CreateAsync(OdooDictionaryModel.Create(() => new IntegrationPartnerOdooModel { Name = prefix + " with tag" })
+                .Add(x => x.CategoryId, OdooCommand.Create(new OdooDictionaryModel { ["name"] = prefix })))).Value;
+            var withoutTag = (await repository.CreateAsync(OdooDictionaryModel.Create(() => new IntegrationPartnerOdooModel { Name = prefix + " without tag" }))).Value;
+            var tagIds = (await repository.Query().ById(withTag).FirstAsync()).Value.CategoryId;
+            try
+            {
+                var tagged = await repository.Query()
+                    .Where(x => x.Name, OdooOperator.Like, prefix)
+                    .Where(x => x.CategoryId, OdooOperator.NotEqualsTo, false)
+                    .ToListAsync();
+                var untagged = await repository.Query()
+                    .Where(x => x.Name, OdooOperator.Like, prefix)
+                    .Where(x => x.CategoryId, OdooOperator.EqualsTo, false)
+                    .ToListAsync();
+
+                tagged.Succeed.Should().BeTrue(tagged.Message);
+                tagged.Value.Select(x => x.Id).Should().Equal(withTag);
+                untagged.Succeed.Should().BeTrue(untagged.Message);
+                untagged.Value.Select(x => x.Id).Should().Equal(withoutTag);
+            }
+            finally
+            {
+                var client = new OdooClient(JsonApiTestConfig);
+                await client.DeleteRangeAsync("res.partner", new[] { withTag, withoutTag });
+                await client.DeleteRangeAsync("res.partner.category", tagIds);
+            }
+        }
+
+        [Fact]
         public async Task Archived_records_are_returned_with_active_filter()
         {
             // issues #42, #102
@@ -327,6 +361,46 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
             deleted.Succeed.Should().BeTrue(deleted.Message + " / " + deleted.Error?.Data?.Message);
             deleted.Value.Should().BeTrue();
             (await repository.Query().ByIds(created.Value).CountAsync()).Value.Should().Be(0);
+        }
+
+        [Fact]
+        public async Task Create_many_is_rolled_back_when_one_record_fails()
+        {
+            // discussion #106 - one request is one database transaction
+            var repository = new OdooRepository<IntegrationPartnerOdooModel>(JsonApiTestConfig);
+            var email = $"{Guid.NewGuid():N}@example.com";
+
+            var created = await repository.CreateAsync(new[]
+            {
+                new OdooDictionaryModel { ["name"] = UniqueName("Atomic"), ["email"] = email },
+                new OdooDictionaryModel { ["email"] = email }
+            });
+
+            created.Failed.Should().BeTrue();
+            (await repository.Query().Where(x => x.Email, OdooOperator.EqualsTo, email).CountAsync()).Value.Should().Be(0);
+        }
+
+        [Fact]
+        public async Task Many2one_created_empty_can_be_updated_to_value()
+        {
+            // discussion #64
+            var repository = new OdooRepository<IntegrationPartnerOdooModel>(JsonApiTestConfig);
+            var countryId = (await repository.Query().Where(x => x.Name, OdooOperator.EqualsTo, "Test Partner PL").FirstAsync()).Value.CountryId.Value;
+            var name = UniqueName("Country");
+            var id = (await repository.CreateAsync(OdooDictionaryModel.Create(() => new IntegrationPartnerOdooModel { Name = name, CountryId = null }))).Value;
+            try
+            {
+                (await repository.Query().ById(id).FirstAsync()).Value.CountryId.Should().BeNull();
+
+                var updated = await repository.UpdateAsync(OdooDictionaryModel.Create(() => new IntegrationPartnerOdooModel { Name = name, CountryId = countryId }), id);
+
+                updated.Succeed.Should().BeTrue(updated.Message);
+                (await repository.Query().ById(id).FirstAsync()).Value.CountryId.Should().Be(countryId);
+            }
+            finally
+            {
+                await repository.DeleteAsync(id);
+            }
         }
 
         [Fact]
