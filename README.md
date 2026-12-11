@@ -172,6 +172,62 @@ var confirmResult = await repository.ActionAsync<bool>("action_confirm", orderId
 
 
 
+### Deep where
+Get ProductProductOdooModel where CountryCode is "BE" in ResCompanyOdooModel (CompanyId)
+```C#
+var repository = new OdooRepository<ProductProductOdooModel>(config);
+var products = await repository.Query()
+               .Where<ResCompanyOdooModel>(
+                  x => x.CompanyId, 
+                     y => y.CountryCode, OdooOperator.EqualsTo, "BE")
+               .FirstOrDefaultAsync();
+```
+
+```C#
+var products = await repository.Query()
+               .Where<ResCompanyOdooModel, AccountTaxOdooModel>(
+                  x => x.PropertyAccountExpenseId, 
+                     y => y.AccountSaleTaxId, 
+                        z => z.CountryCode, OdooOperator.EqualsTo, "BE")
+               .FirstOrDefaultAsync();
+```
+
+
+### Include (related records)
+Load related records into navigation properties, like `Include` / `ThenInclude` in Entity Framework. Add a navigation property with `[OdooInclude]` pointing to its foreign key property:
+```C#
+[OdooProperty("partner_id")]
+public long? PartnerId { get; set; }
+
+[OdooInclude(nameof(PartnerId))]
+public ResPartnerOdooModel Partner { get; set; }
+
+[OdooProperty("invoice_line_ids")]
+public long[] InvoiceLineIds { get; set; }
+
+[OdooInclude(nameof(InvoiceLineIds))]
+public AccountMoveLineOdooModel[] InvoiceLines { get; set; }   // array, List<T> or collection interface
+```
+
+```C#
+var invoices = await repository.Query()
+               .Include(x => x.Partner).ThenInclude(x => x.Country)
+               .Include(x => x.InvoiceLines)
+               .ToListAsync();
+```
+Collections can be filtered, ordered and limited with an include query. `Where` / `OrderBy` / `Select` are sent to Odoo, `Skip` / `Take` apply to every record separately (below: 5 lines of every invoice):
+```C#
+var invoices = await repository.Query()
+               .Include(x => x.InvoiceLines, q => q
+                  .Where(x => x.DisplayType, OdooOperator.EqualsTo, "product")
+                  .OrderByDescending(x => x.PriceUnit)
+                  .Take(5))
+                  .ThenInclude(x => x.Taxes, q => q.Take(1))
+               .ToListAsync();
+```
+Include reads only fields of the related model class (`SelectSimplifiedModel`). Pass `selectSimplifiedModel: false` to read all fields.
+
+
 
 
 
@@ -278,60 +334,6 @@ var products = await repository.Query()
                .Where(filter)
                .ToListAsync();
 ```
-
-### Deep where
-Get ProductProductOdooModel where CountryCode is "BE" in ResCompanyOdooModel (CompanyId)
-```C#
-var repository = new OdooRepository<ProductProductOdooModel>(config);
-var products = await repository.Query()
-               .Where<ResCompanyOdooModel>(
-                  x => x.CompanyId, 
-                     y => y.CountryCode, OdooOperator.EqualsTo, "BE")
-               .FirstOrDefaultAsync();
-```
-
-```C#
-var products = await repository.Query()
-               .Where<ResCompanyOdooModel, AccountTaxOdooModel>(
-                  x => x.PropertyAccountExpenseId, 
-                     y => y.AccountSaleTaxId, 
-                        z => z.CountryCode, OdooOperator.EqualsTo, "BE")
-               .FirstOrDefaultAsync();
-```
-
-### Include (related records)
-Load related records into navigation properties, like `Include` / `ThenInclude` in Entity Framework. Add a navigation property with `[OdooInclude]` pointing to its foreign key property:
-```C#
-[OdooProperty("partner_id")]
-public long? PartnerId { get; set; }
-
-[OdooInclude(nameof(PartnerId))]
-public ResPartnerOdooModel Partner { get; set; }
-
-[OdooProperty("invoice_line_ids")]
-public long[] InvoiceLineIds { get; set; }
-
-[OdooInclude(nameof(InvoiceLineIds))]
-public AccountMoveLineOdooModel[] InvoiceLines { get; set; }   // array, List<T> or collection interface
-```
-
-```C#
-var invoices = await repository.Query()
-               .Include(x => x.Partner).ThenInclude(x => x.Country)
-               .Include(x => x.InvoiceLines)
-               .ToListAsync();
-```
-Collections can be filtered, ordered and limited with an include query. `Where` / `OrderBy` / `Select` are sent to Odoo, `Skip` / `Take` apply to every record separately (below: 5 lines of every invoice):
-```C#
-var invoices = await repository.Query()
-               .Include(x => x.InvoiceLines, q => q
-                  .Where(x => x.DisplayType, OdooOperator.EqualsTo, "product")
-                  .OrderByDescending(x => x.PriceUnit)
-                  .Take(5))
-                  .ThenInclude(x => x.Taxes, q => q.Take(1))
-               .ToListAsync();
-```
-Include reads only fields of the related model class (`SelectSimplifiedModel`). Pass `selectSimplifiedModel: false` to read all fields.
 
 
 ## Odoo Request and Result models examples
