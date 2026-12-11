@@ -340,6 +340,20 @@
     <returns><c>true</c> when at least one record matches, or failed result with Odoo error.</returns>
   </member>
 
+  <member name="AsAsyncEnumerable">
+    <summary>
+      Reads matching records page by page while they are enumerated, without loading all of them into memory:
+      <c>await foreach (var x in Query().AsAsyncEnumerable()) { ... }</c>. Includes are loaded for every page.
+      Without <c>OrderBy</c> records come ordered by id and next pages are read by id (records added or removed meanwhile do not shift pages);
+      with <c>OrderBy</c> pages are read by offset. <c>Skip</c> and <c>Take</c> are respected.
+    </summary>
+    <param name="pageSize">Number of records read in one request.</param>
+    <param name="cancellationToken">Cancels reading (also <c>WithCancellation</c>).</param>
+    <returns>Matching records.</returns>
+    <exception cref="System.ArgumentOutOfRangeException"><paramref name="pageSize"/> is not greater than 0.</exception>
+    <exception cref="Result.OdooRequestException">Odoo returned an error or the connection failed.</exception>
+  </member>
+
   <!-- Aggregate (read_group) -->
 
   <member name="SumAsync">

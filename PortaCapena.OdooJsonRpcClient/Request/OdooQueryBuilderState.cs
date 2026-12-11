@@ -27,10 +27,15 @@ namespace PortaCapena.OdooJsonRpcClient.Request
         /// Runs <c>search_read</c> on a copy of the query (optionally with smaller limit), so the builder can be reused afterwards,
         /// then loads includes (when <paramref name="loadIncludes"/>).
         /// </summary>
-        public async Task<OdooResult<T[]>> GetAsync(int? limit, bool loadIncludes, CancellationToken cancellationToken)
+        public Task<OdooResult<T[]>> GetAsync(int? limit, bool loadIncludes, CancellationToken cancellationToken)
         {
-            var includes = loadIncludes ? Includes : new OdooIncludeCollection();
-            var query = new OdooQuery
+            return ReadAsync(CreateQuery(limit), loadIncludes, cancellationToken);
+        }
+
+        /// <summary>Copy of the query (optionally with smaller limit), which can be changed without changing the builder.</summary>
+        public OdooQuery CreateQuery(int? limit)
+        {
+            return new OdooQuery
             {
                 Filters = Query.Filters,
                 ReturnFields = new HashSet<string>(Query.ReturnFields),
@@ -38,6 +43,12 @@ namespace PortaCapena.OdooJsonRpcClient.Request
                 Order = Query.Order,
                 Limit = limit.HasValue && Query.Limit.HasValue ? Math.Min(Query.Limit.Value, limit.Value) : limit ?? Query.Limit
             };
+        }
+
+        /// <summary>Runs <c>search_read</c> of the query, then loads includes (when <paramref name="loadIncludes"/>).</summary>
+        public async Task<OdooResult<T[]>> ReadAsync(OdooQuery query, bool loadIncludes, CancellationToken cancellationToken)
+        {
+            var includes = loadIncludes ? Includes : new OdooIncludeCollection();
 
             // with Select(...) Odoo returns only selected fields - foreign keys of includes are needed too
             if (query.ReturnFields.Count > 0)
