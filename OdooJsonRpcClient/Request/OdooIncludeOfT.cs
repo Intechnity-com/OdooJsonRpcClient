@@ -5,6 +5,8 @@ using System.Linq.Expressions;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
+using OdooJsonRpcClient.Consts;
 using OdooJsonRpcClient.Converters;
 using OdooJsonRpcClient.Extensions;
 using OdooJsonRpcClient.Models;
@@ -53,12 +55,51 @@ namespace OdooJsonRpcClient.Request
         {
             // search_read (not read): records without access are skipped instead of failing the whole query;
             // active_test off: archived records referenced by foreign keys are returned too (like many2one values of the main query)
-            var includeContext = new OdooContext(context ?? client.Config.Context) { ["active_test"] = false };
+            var includeContext = new OdooContext(context ?? client.Config.Context) { [OdooArgument.ActiveTest] = false };
             var result = await client.GetAsync<TTarget>(new OdooIncludeSearchQuery<TTarget>(_query, ids, Children, _selectSimplifiedModel), includeContext, cancellationToken).ConfigureAwait(false);
 
             return result.Succeed
                 ? result.ToResult(result.Value.Cast<IOdooModel>().ToArray())
                 : OdooResult<IOdooModel[]>.FailedResult(result);
+        }
+
+        public override bool CanReadWithSpecification =>
+            (_query == null || (_query.Filters.Count == 0 && _query.Offset == null))
+            && (_selectSimplifiedModel || _query?.ReturnFields.Count > 0)
+            && Children.All(x => x.CanReadWithSpecification);
+
+        public override JObject GetSpecification()
+        {
+            var fields = _query?.ReturnFields.Count > 0 ? _query.ReturnFields : new OdooQuery<TTarget>().SelectSimplifiedModel().ReturnFields;
+            var specification = new JObject { [OdooArgument.Fields] = OdooWebSearchRead.GetFieldsSpecification(fields, Children) };
+            // order / limit of x2many apply to every record separately - like Skip / Take of SetValues
+            if (_isCollection && !string.IsNullOrWhiteSpace(_query?.Order))
+                specification[OdooArgument.Order] = _query.Order;
+            if (_isCollection && _query?.Limit != null)
+                specification[OdooArgument.Limit] = _query.Limit;
+            return specification;
+        }
+
+        public override object ReadNavigation(JObject record)
+        {
+            var value = record[ForeignKeyFieldName];
+            if (!_isCollection)
+            {
+                if (!(value is JObject related))
+                    return null;
+                record[ForeignKeyFieldName] = related[OdooArgument.Id];
+                return OdooWebSearchRead.ToModel<TTarget>(related, Children);
+            }
+
+            var values = value as JArray ?? new JArray();
+            record[ForeignKeyFieldName] = new JArray(values.Select(x => x is JObject item ? item[OdooArgument.Id] : x));
+
+            // with limit Odoo returns all related ids, only the first ones with fields
+            var items = values.OfType<JObject>()
+                .Take(_query?.Limit ?? int.MaxValue)
+                .Select(x => OdooWebSearchRead.ToModel<TTarget>(x, Children))
+                .ToArray();
+            return Navigation.PropertyType.IsAssignableFrom(typeof(TTarget[])) ? (object)items : items.ToList();
         }
 
         public override void SetValues(IReadOnlyList<IOdooModel> records, IReadOnlyList<IOdooModel> related)

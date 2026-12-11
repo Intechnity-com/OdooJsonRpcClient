@@ -1,4 +1,7 @@
+using System.Collections.Concurrent;
 using System.Linq;
+using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 using FluentAssertions;
 using OdooJsonRpcClient.Consts;
@@ -124,6 +127,45 @@ namespace OdooJsonRpcClient.Example.Api
             result.Succeed.Should().BeTrue(result.Message);
             result.Value.Should().NotBeEmpty().And.OnlyContain(x => x.Partner.Country.Code == code);
             result.Value.Length.Should().Be(sample.Value.Count(x => x.Partner.Country?.Code == code));
+        }
+
+        /// <summary>Counts requests of the client, by Odoo method (last part of the JSON API url).</summary>
+        private sealed class RequestCounter : DelegatingHandler
+        {
+            public readonly ConcurrentBag<string> Methods = new ConcurrentBag<string>();
+
+            public RequestCounter() : base(new HttpClientHandler()) { }
+
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            {
+                Methods.Add(request.RequestUri.Segments.Last());
+                return base.SendAsync(request, cancellationToken);
+            }
+        }
+
+        [Fact]
+        public async Task Includes_are_read_in_one_request_like_in_separate_requests()
+        {
+            var counter = new RequestCounter();
+            var oneRequest = await new OdooRepository<IntegrationInvoiceOdooModel>(JsonApiTestConfig, new HttpClient(counter)).Query()
+                .Where(x => x.MoveType == "out_invoice")
+                .Include(x => x.Partner).ThenInclude(x => x.Country)
+                .Include(x => x.InvoiceLines, q => q.OrderByDescending(l => l.PriceUnit).Take(2)).ThenInclude(x => x.Taxes)
+                .ToListAsync();
+
+            // include filter is not supported by web_search_read specification - related records are read in separate requests
+            var separateRequests = await new OdooRepository<IntegrationInvoiceOdooModel>(JsonApiTestConfig).Query()
+                .Where(x => x.MoveType == "out_invoice")
+                .Include(x => x.Partner, selectSimplifiedModel: true).ThenInclude(x => x.Country)
+                .Include(x => x.InvoiceLines, q => q.Where(l => l.Id > 0).OrderByDescending(l => l.PriceUnit).ThenOrderBy(l => l.Id).Take(2)).ThenInclude(x => x.Taxes)
+                .ToListAsync();
+
+            oneRequest.Succeed.Should().BeTrue(oneRequest.Message);
+            // besides login (context_get) and server version, read once per server
+            counter.Methods.Where(x => x != "context_get" && x != "version").Should().Equal("web_search_read");
+            oneRequest.Value.Should().NotBeEmpty();
+            oneRequest.Value.Should().BeEquivalentTo(separateRequests.Value, o => o.Excluding(x => x.InvoiceLineIds).WithStrictOrdering());
+            oneRequest.Value.Select(x => x.InvoiceLineIds.OrderBy(id => id)).Should().BeEquivalentTo(separateRequests.Value.Select(x => x.InvoiceLineIds.OrderBy(id => id)));
         }
     }
 }

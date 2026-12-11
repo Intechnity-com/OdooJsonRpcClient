@@ -45,10 +45,16 @@ namespace OdooJsonRpcClient.Request
             };
         }
 
-        /// <summary>Runs <c>search_read</c> of the query, then loads includes (when <paramref name="loadIncludes"/>).</summary>
+        /// <summary>
+        /// Runs <c>search_read</c> of the query, then loads includes (when <paramref name="loadIncludes"/>).
+        /// On Odoo 17+ includes without filters / skip are read with the records in one <c>web_search_read</c>.
+        /// </summary>
         public async Task<OdooResult<T[]>> ReadAsync(OdooQuery query, bool loadIncludes, CancellationToken cancellationToken)
         {
             var includes = loadIncludes ? Includes : new OdooIncludeCollection();
+
+            if (OdooWebSearchRead.CanRead(includes) && await OdooServerVersion.GetMajorAsync(Client, cancellationToken).ConfigureAwait(false) >= OdooServerVersion.SpecificationSince)
+                return await OdooWebSearchRead.ReadAsync<T>(Client, query, includes, Context, cancellationToken).ConfigureAwait(false);
 
             // with Select(...) Odoo returns only selected fields - foreign keys of includes are needed too
             if (query.ReturnFields.Count > 0)
