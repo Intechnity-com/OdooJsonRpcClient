@@ -117,7 +117,7 @@ namespace PortaCapena.OdooJsonRpcClient.Models
         protected static bool TryGetOdooTableName<T>(Expression<Func<T>> expression, out string result)
         {
             result = null;
-            var tableNameAttribute = expression.ReturnType.GetCustomAttributes(typeof(OdooTableNameAttribute), true).FirstOrDefault() as OdooTableNameAttribute;
+            var tableNameAttribute = expression.ReturnType.GetCustomAttributes(typeof(OdooTableAttribute), true).FirstOrDefault() as OdooTableAttribute;
             if (tableNameAttribute == null) return false;
 
             result = tableNameAttribute.Name;

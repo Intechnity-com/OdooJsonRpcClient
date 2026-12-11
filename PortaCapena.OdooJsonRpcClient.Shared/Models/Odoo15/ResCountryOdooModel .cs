@@ -5,7 +5,7 @@ using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
 {
-    [OdooTableName("res.country")]
+    [OdooTable("res.country")]
     public class ResCountryOdooModel : IOdooModel
     {
 

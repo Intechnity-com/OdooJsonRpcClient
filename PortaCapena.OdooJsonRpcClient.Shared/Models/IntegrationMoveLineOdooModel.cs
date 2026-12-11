@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// Small account.move.line model - works with Odoo 15 and 19 in integration tests.
     /// </summary>
-    [OdooTableName("account.move.line")]
+    [OdooTable("account.move.line")]
     public class IntegrationMoveLineOdooModel : IOdooModel
     {
         [OdooProperty("id")]

@@ -24,17 +24,17 @@ namespace PortaCapena.OdooJsonRpcClient.Extensions
         {
             var tableName = TryGetOdooTableName(type);
             if (tableName == null)
-                throw new ArgumentException($"Missing attribute '{nameof(OdooTableNameAttribute)}' for model '{type.Name}'");
+                throw new ArgumentException($"Missing attribute '{nameof(OdooTableAttribute)}' for model '{type.Name}'");
             return tableName;
         }
 
         /// <summary>
-        /// Returns value of <see cref="OdooTableNameAttribute"/> or null when type has no such attribute.
+        /// Returns value of <see cref="OdooTableAttribute"/> or null when type has no such attribute.
         /// </summary>
         internal static string TryGetOdooTableName(Type type)
         {
             return TableNameCache.GetOrAdd(type, t =>
-                (t.GetCustomAttributes(typeof(OdooTableNameAttribute), true).FirstOrDefault() as OdooTableNameAttribute)?.Name);
+                (t.GetCustomAttributes(typeof(OdooTableAttribute), true).FirstOrDefault() as OdooTableAttribute)?.Name);
         }
 
         /// <summary>

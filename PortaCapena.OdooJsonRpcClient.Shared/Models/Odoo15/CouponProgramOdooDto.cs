@@ -4,7 +4,7 @@ using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
 {
-    [OdooTableName("coupon.program")]
+    [OdooTable("coupon.program")]
     public class CouponProgramOdooDto : IOdooModel
     {
 

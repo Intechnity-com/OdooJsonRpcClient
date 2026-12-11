@@ -3,7 +3,7 @@ using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Fake
 {
-    [OdooTableName("test.order.line")]
+    [OdooTable("test.order.line")]
     public class TestOrderLineOdooModel : IOdooModel
     {
         [OdooProperty("id")]

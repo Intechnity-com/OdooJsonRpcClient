@@ -7,7 +7,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// Small res.partner model without selection enums - works with Odoo 15 and 19 in integration tests.
     /// </summary>
-    [OdooTableName("res.partner")]
+    [OdooTable("res.partner")]
     public class IntegrationPartnerOdooModel : IOdooModel
     {
         [OdooProperty("id")]

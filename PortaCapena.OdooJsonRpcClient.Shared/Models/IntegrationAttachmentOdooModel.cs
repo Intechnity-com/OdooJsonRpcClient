@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// Small ir.attachment model - works with Odoo 15 and 19 in integration tests.
     /// </summary>
-    [OdooTableName("ir.attachment")]
+    [OdooTable("ir.attachment")]
     public class IntegrationAttachmentOdooModel : IOdooModel
     {
         [OdooProperty("id")]

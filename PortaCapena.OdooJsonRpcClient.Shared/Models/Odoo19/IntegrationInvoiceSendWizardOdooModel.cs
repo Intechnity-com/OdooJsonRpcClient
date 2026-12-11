@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo19
     /// <summary>
     /// Invoice "Send &amp; Print" wizard (Odoo 17+) - integration tests.
     /// </summary>
-    [OdooTableName("account.move.send.wizard")]
+    [OdooTable("account.move.send.wizard")]
     public class IntegrationInvoiceSendWizardOdooModel : IOdooModel
     {
         [OdooProperty("id")]

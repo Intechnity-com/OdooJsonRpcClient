@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// Small product.category model - works with Odoo 15 and 19 in integration tests.
     /// </summary>
-    [OdooTableName("product.category")]
+    [OdooTable("product.category")]
     public class IntegrationProductCategoryOdooModel : IOdooModel
     {
         [OdooProperty("id")]

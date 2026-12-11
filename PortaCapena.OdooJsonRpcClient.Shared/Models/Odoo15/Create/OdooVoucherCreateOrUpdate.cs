@@ -4,7 +4,7 @@ using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15.Create
 {
-    [OdooTableName("coupon.program")]
+    [OdooTable("coupon.program")]
     public class OdooVoucherCreateOrUpdate : IOdooCreateModel
     {
         [OdooProperty("name")]

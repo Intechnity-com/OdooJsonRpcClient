@@ -155,7 +155,7 @@ namespace PortaCapena.OdooJsonRpcClient.Converters
         public static string GetDotNetModel(string tableName, Dictionary<string, OdooPropertyInfo> properties, bool addSummary = true)
         {
             var builder = new StringBuilder();
-            builder.AppendLine($"[OdooTableName(\"{tableName}\")]");
+            builder.AppendLine($"[OdooTable(\"{tableName}\")]");
             builder.AppendLine($"public partial class {ConvertOdooNameToDotNet(tableName)}{OdooModelSuffix} : IOdooModel");
             builder.AppendLine("{");
 

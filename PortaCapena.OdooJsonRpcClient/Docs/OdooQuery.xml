@@ -46,7 +46,7 @@
       Pass it to <see cref="OdooClient.GetAsync{T}(OdooQuery, Models.OdooContext, System.Threading.CancellationToken)"/>.
       Methods modify this query and return it for chaining.
     </summary>
-    <typeparam name="T">Model class with <c>[JsonProperty]</c> on properties.</typeparam>
+    <typeparam name="T">Model class with <c>[OdooProperty]</c> on properties.</typeparam>
   </member>
 
   <member name="OdooQueryOfT.ctor">
@@ -68,7 +68,7 @@
       <see cref="ToListAsync"/>, <see cref="FirstOrDefaultAsync"/>, <see cref="CountAsync"/> and others.
       Executing does not change the builder, so it can be executed again.
     </summary>
-    <typeparam name="T">Model class with <see cref="Attributes.OdooTableNameAttribute"/> and <c>[JsonProperty]</c> on properties.</typeparam>
+    <typeparam name="T">Model class with <see cref="Attributes.OdooTableAttribute"/> and <c>[OdooProperty]</c> on properties.</typeparam>
   </member>
 
   <!-- Select -->
@@ -222,7 +222,7 @@
     </summary>
     <param name="navigation">Navigation property of <typeparamref name="T"/>.</param>
     <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
-    <typeparam name="TProperty">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <typeparam name="TProperty">Related model with <see cref="Attributes.OdooTableAttribute"/>.</typeparam>
     <returns>Builder for nested includes (<c>ThenInclude</c>) and the rest of the query.</returns>
   </member>
 
@@ -236,7 +236,7 @@
     </summary>
     <param name="navigation">Collection navigation property of <typeparamref name="T"/>.</param>
     <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
-    <typeparam name="TProperty">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <typeparam name="TProperty">Related model with <see cref="Attributes.OdooTableAttribute"/>.</typeparam>
     <returns>Builder for nested includes (<c>ThenInclude</c>) and the rest of the query.</returns>
   </member>
 
@@ -251,7 +251,7 @@
     <param name="navigation">Collection navigation property of <typeparamref name="T"/>.</param>
     <param name="query">Query of related records, e.g. <c>q => q.Take(5)</c>.</param>
     <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
-    <typeparam name="TProperty">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <typeparam name="TProperty">Related model with <see cref="Attributes.OdooTableAttribute"/>.</typeparam>
     <returns>Builder for nested includes (<c>ThenInclude</c>) and the rest of the query.</returns>
   </member>
 
@@ -259,7 +259,7 @@
     <summary>Loads related record (many2one) of the last included model, e.g. <c>Include(x => x.InvoiceLines).ThenInclude(x => x.Product)</c>.</summary>
     <param name="navigation">Navigation property of <typeparamref name="TProperty"/> with <see cref="Attributes.OdooIncludeAttribute"/>.</param>
     <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
-    <typeparam name="TNext">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <typeparam name="TNext">Related model with <see cref="Attributes.OdooTableAttribute"/>.</typeparam>
     <returns>Builder for further nested includes and the rest of the query.</returns>
   </member>
 
@@ -267,7 +267,7 @@
     <summary>Loads related records (one2many / many2many) of the last included model, e.g. <c>Include(x => x.Partner).ThenInclude(x => x.Categories)</c>.</summary>
     <param name="navigation">Collection navigation property of <typeparamref name="TProperty"/> with <see cref="Attributes.OdooIncludeAttribute"/>.</param>
     <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
-    <typeparam name="TNext">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <typeparam name="TNext">Related model with <see cref="Attributes.OdooTableAttribute"/>.</typeparam>
     <returns>Builder for further nested includes and the rest of the query.</returns>
   </member>
 
@@ -280,7 +280,7 @@
     <param name="navigation">Collection navigation property of <typeparamref name="TProperty"/> with <see cref="Attributes.OdooIncludeAttribute"/>.</param>
     <param name="query">Query of related records, e.g. <c>q => q.Take(5)</c>.</param>
     <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
-    <typeparam name="TNext">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <typeparam name="TNext">Related model with <see cref="Attributes.OdooTableAttribute"/>.</typeparam>
     <returns>Builder for further nested includes and the rest of the query.</returns>
   </member>
 

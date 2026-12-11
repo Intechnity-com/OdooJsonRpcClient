@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// Stock quantity of a product in a location - works with Odoo 15 and 19 in integration tests.
     /// </summary>
-    [OdooTableName("stock.quant")]
+    [OdooTable("stock.quant")]
     public class IntegrationStockQuantOdooModel : IOdooModel
     {
         [OdooProperty("id")]

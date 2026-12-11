@@ -171,7 +171,7 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Client
 
             Func<Task> act = () => client.GetAsync<ModelWithoutJsonProperty>();
 
-            await act.Should().ThrowAsync<ArgumentException>().WithMessage("*OdooTableNameAttribute*");
+            await act.Should().ThrowAsync<ArgumentException>().WithMessage("*OdooTableAttribute*");
         }
 
         [Fact]

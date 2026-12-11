@@ -13,7 +13,7 @@
       <para>
         Server and transport errors (Odoo exceptions, HTTP errors, timeouts, invalid JSON) are not thrown - they are returned as
         <see cref="OdooResult{TResult}"/> with <see cref="OdooResult{TResult}.Succeed"/> = false and details in <see cref="OdooResult{TResult}.Error"/>.
-        Invalid arguments (e.g. model without <see cref="Attributes.OdooTableNameAttribute"/>) throw <see cref="System.ArgumentException"/>.
+        Invalid arguments (e.g. model without <see cref="Attributes.OdooTableAttribute"/>) throw <see cref="System.ArgumentException"/>.
       </para>
       <para>
         Static methods taking <see cref="OdooConfig"/> and <c>userUid</c> are low level variants: they use the shared built-in HttpClient,
@@ -65,7 +65,7 @@
 
   <member name="GetAsync.Model">
     <summary>Reads records of model <typeparamref name="T"/> (Odoo <c>search_read</c>). Logs in when needed.</summary>
-    <typeparam name="T">Model class with <see cref="Attributes.OdooTableNameAttribute"/> and <c>[JsonProperty]</c> on properties.</typeparam>
+    <typeparam name="T">Model class with <see cref="Attributes.OdooTableAttribute"/> and <c>[OdooProperty]</c> on properties.</typeparam>
     <param name="query">Filters, returned fields, order, offset and limit. Null returns all records with all fields.</param>
     <param name="context">Odoo context (language, company...). Null uses <see cref="OdooConfig.Context"/>.</param>
     <param name="cancellationToken">Cancels the request.</param>
@@ -159,7 +159,7 @@
 
   <member name="CreateAsync.Model">
     <summary>Creates one record (Odoo <c>create</c>) from a model class. Logs in when needed.</summary>
-    <param name="model">Values to save. Table comes from its <see cref="Attributes.OdooTableNameAttribute"/>; null properties are sent as empty values unless ignored by <c>NullValueHandling</c>.</param>
+    <param name="model">Values to save. Table comes from its <see cref="Attributes.OdooTableAttribute"/>; null properties are sent as empty values unless ignored by <c>NullValueHandling</c>.</param>
     <param name="context">Odoo context, e.g. <c>default_*</c> values or language. Null uses <see cref="OdooConfig.Context"/>.</param>
     <param name="cancellationToken">Cancels the request.</param>
     <returns>Id of the created record, or failed result (e.g. Odoo <c>ValidationError</c>).</returns>
@@ -309,7 +309,7 @@
       Updates one record (Odoo <c>write</c>) with all properties of the model. Logs in when needed.
       To change only some fields use <see cref="UpdateAsync(OdooDictionaryModel, long, OdooContext, System.Threading.CancellationToken)"/>.
     </summary>
-    <param name="model">New values; table comes from its <see cref="Attributes.OdooTableNameAttribute"/>.</param>
+    <param name="model">New values; table comes from its <see cref="Attributes.OdooTableAttribute"/>.</param>
     <param name="id">Id of the updated record.</param>
     <param name="context">Odoo context. Null uses <see cref="OdooConfig.Context"/>.</param>
     <param name="cancellationToken">Cancels the request.</param>
@@ -357,7 +357,7 @@
 
   <member name="UpdateRangeAsync.Model">
     <summary>Writes the same values (all properties of the model) to many records in one request (Odoo <c>write</c>). Logs in when needed.</summary>
-    <param name="model">New values; table comes from its <see cref="Attributes.OdooTableNameAttribute"/>.</param>
+    <param name="model">New values; table comes from its <see cref="Attributes.OdooTableAttribute"/>.</param>
     <param name="ids">Ids of updated records.</param>
     <param name="context">Odoo context. Null uses <see cref="OdooConfig.Context"/>.</param>
     <param name="cancellationToken">Cancels the request.</param>
@@ -404,7 +404,7 @@
 
   <member name="DeleteAsync.Model">
     <summary>Deletes the record represented by <paramref name="model"/> (Odoo <c>unlink</c>). Logs in when needed.</summary>
-    <param name="model">Record to delete; uses its <see cref="IOdooModel.Id"/> and table from <see cref="Attributes.OdooTableNameAttribute"/>.</param>
+    <param name="model">Record to delete; uses its <see cref="IOdooModel.Id"/> and table from <see cref="Attributes.OdooTableAttribute"/>.</param>
     <param name="context">Odoo context. Null uses <see cref="OdooConfig.Context"/>.</param>
     <param name="cancellationToken">Cancels the request.</param>
     <returns><c>true</c> when deleted, or failed result (e.g. record is referenced and cannot be deleted).</returns>

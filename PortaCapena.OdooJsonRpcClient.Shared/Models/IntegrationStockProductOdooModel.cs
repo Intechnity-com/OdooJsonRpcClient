@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// Small product.product model for stock - works with Odoo 15 and 19 in integration tests (is_storable only in Odoo 18+).
     /// </summary>
-    [OdooTableName("product.product")]
+    [OdooTable("product.product")]
     public class IntegrationStockProductOdooModel : IOdooModel
     {
         [OdooProperty("id")]
