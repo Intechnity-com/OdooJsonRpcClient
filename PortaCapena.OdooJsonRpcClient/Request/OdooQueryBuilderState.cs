@@ -11,7 +11,7 @@ namespace PortaCapena.OdooJsonRpcClient.Request
     /// State of <see cref="OdooQueryBuilder{T}"/>, shared with <see cref="OdooIncludableQueryBuilder{T, TProperty}"/>
     /// returned by Include / ThenInclude, so both build the same query.
     /// </summary>
-    internal sealed class OdooQueryBuilderState<T> where T : IOdooModel, new()
+    internal sealed class OdooQueryBuilderState<T> where T : class, IOdooModel, new()
     {
         public OdooClient Client { get; }
         public OdooQuery<T> Query { get; } = new OdooQuery<T>();

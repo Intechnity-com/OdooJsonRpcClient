@@ -72,6 +72,6 @@ namespace PortaCapena.OdooJsonRpcClient.Request
         public abstract Task<OdooResult<IOdooModel[]>> ReadAsync(OdooClient client, long[] ids, OdooContext context, CancellationToken cancellationToken);
 
         /// <summary>Sets <see cref="Navigation"/> of the records from the read related records (in order returned by <see cref="ReadAsync"/>).</summary>
-        public abstract void SetValues(IEnumerable<object> records, IReadOnlyList<IOdooModel> related);
+        public abstract void SetValues(IReadOnlyList<IOdooModel> records, IReadOnlyList<IOdooModel> related);
     }
 }

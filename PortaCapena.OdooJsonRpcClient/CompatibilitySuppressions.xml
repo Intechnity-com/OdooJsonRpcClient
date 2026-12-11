@@ -36,4 +36,25 @@
     <Right>lib/netstandard2.0/PortaCapena.OdooJsonRpcClient.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>
   </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0021</DiagnosticId>
+    <Target>T:PortaCapena.OdooJsonRpcClient.IOdooRepository`1``0:class</Target>
+    <Left>lib/netstandard2.0/PortaCapena.OdooJsonRpcClient.dll</Left>
+    <Right>lib/netstandard2.0/PortaCapena.OdooJsonRpcClient.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0021</DiagnosticId>
+    <Target>T:PortaCapena.OdooJsonRpcClient.OdooRepository`1``0:class</Target>
+    <Left>lib/netstandard2.0/PortaCapena.OdooJsonRpcClient.dll</Left>
+    <Right>lib/netstandard2.0/PortaCapena.OdooJsonRpcClient.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0021</DiagnosticId>
+    <Target>T:PortaCapena.OdooJsonRpcClient.Request.OdooQueryBuilder`1``0:class</Target>
+    <Left>lib/netstandard2.0/PortaCapena.OdooJsonRpcClient.dll</Left>
+    <Right>lib/netstandard2.0/PortaCapena.OdooJsonRpcClient.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
 </Suppressions>

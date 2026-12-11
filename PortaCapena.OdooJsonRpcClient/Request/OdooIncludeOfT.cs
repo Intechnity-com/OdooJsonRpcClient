@@ -60,7 +60,7 @@ namespace PortaCapena.OdooJsonRpcClient.Request
                 : OdooResult<IOdooModel[]>.FailedResult(result);
         }
 
-        public override void SetValues(IEnumerable<object> records, IReadOnlyList<IOdooModel> related)
+        public override void SetValues(IReadOnlyList<IOdooModel> records, IReadOnlyList<IOdooModel> related)
         {
             // position of related record in the read result: order of the include query
             var positionById = new Dictionary<long, int>();

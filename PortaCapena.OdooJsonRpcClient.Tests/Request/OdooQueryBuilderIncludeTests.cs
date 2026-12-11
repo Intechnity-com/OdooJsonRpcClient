@@ -1,6 +1,7 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using FluentAssertions;
 using Newtonsoft.Json;
@@ -169,6 +170,81 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Request
                 .ToListAsync();
 
             Reads("test.order.line").Should().ContainSingle();
+            result.Value.Single().Lines.Single().Country.Code.Should().Be("PL");
+            result.Value.Single().Partner.Name.Should().Be("A");
+        }
+
+        [Fact]
+        public async Task Same_include_with_different_ThenIncludes_is_read_once()
+        {
+            _records["test.order"] = new object[] { new { id = 1, line_ids = new[] { 3 } } };
+            _records["test.order.line"] = new object[] { new { id = 3, country_id = new object[] { 8, "PL" }, tag_ids = new[] { 9 } } };
+            _records["test.country"] = new object[] { new { id = 8, code = "PL" }, new { id = 9, code = "DE" } };
+            var repository = CreateRepository();
+
+            var result = await repository.Query()
+                .Include(x => x.Lines).ThenInclude(x => x.Country)
+                .Include(x => x.Lines).ThenInclude(x => x.Tags)
+                .ToListAsync();
+
+            Reads("test.order.line").Should().ContainSingle();
+            var line = result.Value.Single().Lines.Single();
+            line.Country.Code.Should().Be("PL");
+            line.Tags.Select(x => x.Code).Should().Equal("DE");
+        }
+
+        [Fact]
+        public async Task Includes_of_one_level_are_read_in_parallel()
+        {
+            _records["test.order"] = new object[] { new { id = 1, partner_id = new object[] { 5, "A" }, line_ids = new[] { 3 } } };
+            _records["test.order.line"] = new object[] { new { id = 3 } };
+            _records["test.partner"] = new object[] { new { id = 5, name = "A" } };
+            var repository = CreateRepository();
+            var read = _server.OnObjectCall;
+            _server.Delay = TimeSpan.FromMilliseconds(10); // like real http - request does not block the caller
+            var bothStarted = new CountdownEvent(2);
+            var parallel = true;
+            _server.OnObjectCall = r =>
+            {
+                if (r.Model == "test.partner" || r.Model == "test.order.line")
+                {
+                    bothStarted.Signal();
+                    parallel &= bothStarted.Wait(TimeSpan.FromSeconds(5));
+                }
+                return read(r);
+            };
+
+            var result = await repository.Query().Include(x => x.Partner).Include(x => x.Lines).ToListAsync();
+
+            parallel.Should().BeTrue("second include must start before the first one is answered");
+            result.Value.Single().Partner.Name.Should().Be("A");
+            result.Value.Single().Lines.Should().ContainSingle();
+        }
+
+        [Fact]
+        public async Task ThenInclude_does_not_wait_for_other_includes_of_parent_level()
+        {
+            _records["test.order"] = new object[] { new { id = 1, partner_id = new object[] { 5, "A" }, line_ids = new[] { 3 } } };
+            _records["test.order.line"] = new object[] { new { id = 3, country_id = new object[] { 8, "PL" } } };
+            _records["test.country"] = new object[] { new { id = 8, code = "PL" } };
+            _records["test.partner"] = new object[] { new { id = 5, name = "A" } };
+            var repository = CreateRepository();
+            var read = _server.OnObjectCall;
+            _server.Delay = TimeSpan.FromMilliseconds(10); // like real http - request does not block the caller
+            var countryRead = new ManualResetEventSlim();
+            var partnerWaited = false;
+            _server.OnObjectCall = r =>
+            {
+                if (r.Model == "test.country")
+                    countryRead.Set();
+                if (r.Model == "test.partner")
+                    partnerWaited = countryRead.Wait(TimeSpan.FromSeconds(5));
+                return read(r);
+            };
+
+            var result = await repository.Query().Include(x => x.Partner).Include(x => x.Lines).ThenInclude(x => x.Country).ToListAsync();
+
+            partnerWaited.Should().BeTrue("ThenInclude must start while the partner include is still running");
             result.Value.Single().Lines.Single().Country.Code.Should().Be("PL");
             result.Value.Single().Partner.Name.Should().Be("A");
         }
