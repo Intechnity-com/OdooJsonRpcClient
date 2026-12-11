@@ -17,6 +17,8 @@ namespace PortaCapena.OdooJsonRpcClient.Converters
 
         public static readonly JsonSerializerSettings Response = new JsonSerializerSettings
         {
+            // [OdooProperty] names also in plain result classes, e.g. ActionAsync<WindowAction>
+            ContractResolver = new OdooContractResolver(),
             Converters = { new OdooAttributeModelConverter() }
         };
     }
