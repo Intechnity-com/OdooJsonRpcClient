@@ -162,6 +162,18 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.JsonApi
         }
 
         [Fact]
+        public async Task Call_method_result_is_read_into_plain_class_with_odoo_property()
+        {
+            _server.OnModelCall = r => FakeOdooJsonApiServer.Value(new { res_model = "account.move", res_id = 7 });
+            var client = _server.CreateClient();
+
+            var result = await client.CallMethodAsync<PortaCapena.OdooJsonRpcClient.Tests.Client.TestWindowActionResult>("account.move", "action_open", new object[] { new long[] { 7 } });
+
+            result.Value.ResModel.Should().Be("account.move");
+            result.Value.ResId.Should().Be(7);
+        }
+
+        [Fact]
         public async Task Call_method_object_result_is_plain_dotnet_value()
         {
             _server.OnModelCall = r => FakeOdooJsonApiServer.Value(new { ids = new[] { 1085 }, name = "Note" });
