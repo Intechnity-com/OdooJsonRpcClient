@@ -12,6 +12,12 @@ namespace PortaCapena.OdooJsonRpcClient.Attributes
         /// <summary>Odoo field name.</summary>
         public string Name { get; }
 
+        /// <summary>
+        /// Skips the field when its value is null, so Odoo keeps its default / current value instead of clearing it,
+        /// e.g. <c>[OdooProperty("type", IgnoreNull = true)]</c>. Used when sending models (create / update).
+        /// </summary>
+        public bool IgnoreNull { get; set; }
+
         /// <param name="name">Odoo field name, e.g. <c>partner_id</c>.</param>
         public OdooPropertyAttribute(string name)
         {

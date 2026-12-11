@@ -18,6 +18,9 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Fake
         [OdooProperty("partner_id")]
         public long? PartnerId { get; set; }
 
+        [OdooProperty("description", IgnoreNull = true)]
+        public string Description { get; set; }
+
         [OdooIgnore]
         public string Note { get; set; }
     }
