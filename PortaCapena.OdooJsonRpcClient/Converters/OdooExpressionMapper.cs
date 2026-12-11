@@ -38,6 +38,12 @@ namespace PortaCapena.OdooJsonRpcClient.Converters
         /// </summary>
         internal static string GetOdooPropertyPath<T>(LambdaExpression expression) where T : IOdooAtributtesModel
         {
+            return GetOdooPropertyPath(expression);
+        }
+
+        /// <summary>Same as <see cref="GetOdooPropertyPath{T}(LambdaExpression)"/> for a model known only from the expression parameter.</summary>
+        internal static string GetOdooPropertyPath(LambdaExpression expression)
+        {
             // walks from the selected property back to the parameter: x.Partner.Country.Code -> Code, Country, Partner
             var fields = new List<string>();
             var body = Unwrap(expression.Body);
@@ -56,7 +62,7 @@ namespace PortaCapena.OdooJsonRpcClient.Converters
             }
 
             if (fields.Count == 0 || !(body is ParameterExpression))
-                throw new ArgumentException($"Expression '{expression}' must select a property of '{typeof(T).Name}', e.g. x => x.Name or x => x.Partner.Name", nameof(expression));
+                throw new ArgumentException($"Expression '{expression}' must select a property of '{expression.Parameters[0].Type.Name}', e.g. x => x.Name or x => x.Partner.Name", nameof(expression));
 
             return string.Join(".", fields);
         }

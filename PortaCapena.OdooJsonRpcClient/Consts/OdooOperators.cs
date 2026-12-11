@@ -50,6 +50,13 @@ namespace PortaCapena.OdooJsonRpcClient.Consts
         [Description("|")]
         Or,
         [Description("!")]
-        Not
+        Not,
+
+        /// <summary>Any related record matches the domain value (Odoo 17+).</summary>
+        [Description("any")]
+        Any,
+        /// <summary>No related record matches the domain value (Odoo 17+).</summary>
+        [Description("not any")]
+        NotAny
     }
 }
