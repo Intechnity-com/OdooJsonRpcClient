@@ -152,5 +152,30 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Models
 
             server.ModelCalls.Single().Body["vals_list"].ToString(Formatting.None).Should().Be("[{\"name\":\"Desk\",\"type\":\"consu\",\"partner_id\":null}]");
         }
+
+        [Fact]
+        public async Task Ignore_null_skips_only_null_value()
+        {
+            _server.OnObjectCall = r => FakeOdooServer.Result(42);
+            var client = _server.CreateClient();
+
+            await client.CreateAsync(new TestProductCreateModel { Name = "Desk", Type = TestProductTypeOdooEnum.Goods, PartnerId = 5 });
+            await client.CreateAsync(new TestProductCreateModel { Name = "Desk", Type = TestProductTypeOdooEnum.Goods, PartnerId = 5, Description = "Oak" });
+
+            _server.ObjectCalls.Select(x => x.ModelArgs.ToString(Formatting.None)).Should().Equal(
+                "[{\"name\":\"Desk\",\"type\":\"consu\",\"partner_id\":5}]",
+                "[{\"name\":\"Desk\",\"type\":\"consu\",\"partner_id\":5,\"description\":\"Oak\"}]");
+        }
+
+        [Fact]
+        public async Task Ignore_null_skips_null_value_with_json_api()
+        {
+            var server = new FakeOdooJsonApiServer { OnModelCall = r => FakeOdooJsonApiServer.Value(new[] { 42 }) };
+            var client = server.CreateClient();
+
+            await client.UpdateAsync(new TestProductCreateModel { Name = "Desk", Type = TestProductTypeOdooEnum.Goods, PartnerId = 5 }, 7);
+
+            server.ModelCalls.Single().Body["vals"].ToString(Formatting.None).Should().Be("{\"name\":\"Desk\",\"type\":\"consu\",\"partner_id\":5}");
+        }
     }
 }

@@ -204,6 +204,8 @@ var model = new OdooCreateProduct()
 var createResult = await repository.CreateAsync(model);
 ```
 
+To skip a field when it is null, use `[OdooProperty("description", IgnoreNull = true)]`.
+
 
 
 
