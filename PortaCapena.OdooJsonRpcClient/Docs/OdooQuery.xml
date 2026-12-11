@@ -326,4 +326,124 @@
     <returns><c>true</c> when at least one record matches, or failed result with Odoo error.</returns>
   </member>
 
+  <!-- Aggregate (read_group) -->
+
+  <member name="SumAsync">
+    <summary>
+      Sums a field of matching records in Odoo (<c>read_group</c>), without reading the records, e.g.
+      <c>Query().Where(x =&gt; x.State, OdooOperator.EqualsTo, "posted").SumAsync(x =&gt; x.AmountTotal)</c>.
+      Order, offset, limit and includes are ignored.
+    </summary>
+    <param name="field">Numeric property of <typeparamref name="T"/> with odoo field name.</param>
+    <param name="cancellationToken">Cancels the request.</param>
+    <typeparam name="TValue">Type of the property.</typeparam>
+    <returns>Sum, default value when no record matches, or failed result with Odoo error.</returns>
+  </member>
+
+  <member name="AverageAsync">
+    <summary>Average of a field of matching records in Odoo (<c>read_group</c>). Order, offset, limit and includes are ignored.</summary>
+    <param name="field">Numeric property of <typeparamref name="T"/> with odoo field name.</param>
+    <param name="cancellationToken">Cancels the request.</param>
+    <typeparam name="TValue">Type of the property.</typeparam>
+    <returns>Average, default value when no record matches, or failed result with Odoo error.</returns>
+  </member>
+
+  <member name="MinAsync">
+    <summary>Smallest value of a field of matching records in Odoo (<c>read_group</c>). Order, offset, limit and includes are ignored.</summary>
+    <param name="field">Numeric or date property of <typeparamref name="T"/> with odoo field name.</param>
+    <param name="cancellationToken">Cancels the request.</param>
+    <typeparam name="TValue">Type of the property.</typeparam>
+    <returns>Smallest value, default value when no record matches, or failed result with Odoo error.</returns>
+  </member>
+
+  <member name="MaxAsync">
+    <summary>Largest value of a field of matching records in Odoo (<c>read_group</c>). Order, offset, limit and includes are ignored.</summary>
+    <param name="field">Numeric or date property of <typeparamref name="T"/> with odoo field name.</param>
+    <param name="cancellationToken">Cancels the request.</param>
+    <typeparam name="TValue">Type of the property.</typeparam>
+    <returns>Largest value, default value when no record matches, or failed result with Odoo error.</returns>
+  </member>
+
+  <member name="GroupBy">
+    <summary>
+      Groups matching records by a field in Odoo (<c>read_group</c>), e.g. total per customer:
+      <c>Query().GroupBy(x =&gt; x.PartnerId).SumAsync(x =&gt; x.AmountTotal)</c>.
+    </summary>
+    <param name="key">Property of <typeparamref name="T"/> to group by. For many2one the key is the related record id.</param>
+    <typeparam name="TKey">Type of the property.</typeparam>
+    <returns>Builder of the aggregate per group.</returns>
+  </member>
+
+  <member name="OdooGroupQueryBuilder">
+    <summary>
+      Aggregates per group of <see cref="OdooQueryBuilder{T}.GroupBy{TKey}"/>, executed by Odoo <c>read_group</c> with the query filters and context.
+      Order, offset, limit and includes are ignored.
+    </summary>
+    <typeparam name="T">Model class with <see cref="Attributes.OdooTableAttribute"/>.</typeparam>
+    <typeparam name="TKey">Type of the group key.</typeparam>
+  </member>
+
+  <member name="Group.CountAsync">
+    <summary>Counts records in every group.</summary>
+    <param name="cancellationToken">Cancels the request.</param>
+    <returns>Groups with number of records as value, or failed result with Odoo error.</returns>
+  </member>
+
+  <member name="Group.SumAsync">
+    <summary>Sums a field in every group.</summary>
+    <param name="field">Numeric property of <typeparamref name="T"/> with odoo field name.</param>
+    <param name="cancellationToken">Cancels the request.</param>
+    <typeparam name="TValue">Type of the property.</typeparam>
+    <returns>Groups with key, number of records and sum, or failed result with Odoo error.</returns>
+  </member>
+
+  <member name="Group.AverageAsync">
+    <summary>Average of a field in every group.</summary>
+    <param name="field">Numeric property of <typeparamref name="T"/> with odoo field name.</param>
+    <param name="cancellationToken">Cancels the request.</param>
+    <typeparam name="TValue">Type of the property.</typeparam>
+    <returns>Groups with key, number of records and average, or failed result with Odoo error.</returns>
+  </member>
+
+  <member name="Group.MinAsync">
+    <summary>Smallest value of a field in every group.</summary>
+    <param name="field">Numeric or date property of <typeparamref name="T"/> with odoo field name.</param>
+    <param name="cancellationToken">Cancels the request.</param>
+    <typeparam name="TValue">Type of the property.</typeparam>
+    <returns>Groups with key, number of records and smallest value, or failed result with Odoo error.</returns>
+  </member>
+
+  <member name="Group.MaxAsync">
+    <summary>Largest value of a field in every group.</summary>
+    <param name="field">Numeric or date property of <typeparamref name="T"/> with odoo field name.</param>
+    <param name="cancellationToken">Cancels the request.</param>
+    <typeparam name="TValue">Type of the property.</typeparam>
+    <returns>Groups with key, number of records and largest value, or failed result with Odoo error.</returns>
+  </member>
+
+  <member name="OdooGroup">
+    <summary>Group returned by <see cref="Request.OdooGroupQueryBuilder{T, TKey}"/>: key, number of records and aggregated value.</summary>
+    <typeparam name="TKey">Type of the group key.</typeparam>
+    <typeparam name="TValue">Type of the aggregated value.</typeparam>
+  </member>
+
+  <member name="OdooGroup.Key">
+    <summary>Value of the grouped field; for many2one the related record id, default value for records without it.</summary>
+  </member>
+
+  <member name="OdooGroup.Count">
+    <summary>Number of records in the group.</summary>
+  </member>
+
+  <member name="OdooGroup.Value">
+    <summary>Aggregated value of the group.</summary>
+  </member>
+
+  <member name="OdooGroup.ctor">
+    <summary>Creates a group.</summary>
+    <param name="key">Value of the grouped field.</param>
+    <param name="count">Number of records in the group.</param>
+    <param name="value">Aggregated value.</param>
+  </member>
+
 </docs>
