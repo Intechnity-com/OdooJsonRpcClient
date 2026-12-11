@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Code coverage settings (coverlet), used automatically by PortaCapena.OdooJsonRpcClient.Tests. -->
+<!-- Code coverage settings (coverlet), used automatically by OdooJsonRpcClient.Tests. -->
 <RunSettings>
   <DataCollectionRunSettings>
     <DataCollectors>
@@ -8,7 +8,7 @@
           <!-- cobertura: PR coverage comment (pr_build.yml), opencover: README badge (code-coverage-badge.yml) -->
           <Format>cobertura,opencover</Format>
           <!-- Shared contains only test models used by tests - not part of the library -->
-          <Exclude>[PortaCapena.OdooJsonRpcClient.Shared]*</Exclude>
+          <Exclude>[OdooJsonRpcClient.Shared]*</Exclude>
         </Configuration>
       </DataCollector>
     </DataCollectors>
