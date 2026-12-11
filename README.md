@@ -235,6 +235,22 @@ var invoices = await repository.Query()
 Include reads only fields of the related model class (`SelectSimplifiedModel`). Pass `selectSimplifiedModel: false` to read all fields.
 
 
+### Sum / Average / Min / Max / GroupBy
+Calculated in Odoo (`read_group`), without reading records:
+```C#
+var total = await repository.Query()
+               .Where(x => x.State, OdooOperator.EqualsTo, "posted")
+               .SumAsync(x => x.AmountTotal);          // also AverageAsync, MinAsync, MaxAsync
+
+var perCustomer = await repository.Query()
+               .GroupBy(x => x.PartnerId)
+               .SumAsync(x => x.AmountTotal);          // or CountAsync()
+
+foreach (var group in perCustomer.Value)
+    Console.WriteLine($"{group.Key}: {group.Value} ({group.Count} invoices)");
+```
+
+
 
 
 

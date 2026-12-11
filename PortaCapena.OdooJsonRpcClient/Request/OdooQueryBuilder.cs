@@ -5,6 +5,7 @@ using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
 using PortaCapena.OdooJsonRpcClient.Consts;
+using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Extensions;
 using PortaCapena.OdooJsonRpcClient.Models;
 using PortaCapena.OdooJsonRpcClient.Result;
@@ -199,6 +200,39 @@ namespace PortaCapena.OdooJsonRpcClient.Request
 
         #endregion
 
+        #region Aggregate
+
+        /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="GroupBy"]/*'/>
+        public OdooGroupQueryBuilder<T, TKey> GroupBy<TKey>(Expression<Func<T, TKey>> key)
+        {
+            return new OdooGroupQueryBuilder<T, TKey>(State, OdooExpressionMapper.GetOdooPropertyName<T>(key));
+        }
+
+        /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="SumAsync"]/*'/>
+        public Task<OdooResult<TValue>> SumAsync<TValue>(Expression<Func<T, TValue>> field, CancellationToken cancellationToken = default)
+        {
+            return OdooAggregateQuery.AggregateAsync<T, TValue>(State, OdooExpressionMapper.GetOdooPropertyName<T>(field), OdooAggregateFunction.Sum, cancellationToken);
+        }
+
+        /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="AverageAsync"]/*'/>
+        public Task<OdooResult<TValue>> AverageAsync<TValue>(Expression<Func<T, TValue>> field, CancellationToken cancellationToken = default)
+        {
+            return OdooAggregateQuery.AggregateAsync<T, TValue>(State, OdooExpressionMapper.GetOdooPropertyName<T>(field), OdooAggregateFunction.Average, cancellationToken);
+        }
+
+        /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="MinAsync"]/*'/>
+        public Task<OdooResult<TValue>> MinAsync<TValue>(Expression<Func<T, TValue>> field, CancellationToken cancellationToken = default)
+        {
+            return OdooAggregateQuery.AggregateAsync<T, TValue>(State, OdooExpressionMapper.GetOdooPropertyName<T>(field), OdooAggregateFunction.Min, cancellationToken);
+        }
+
+        /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="MaxAsync"]/*'/>
+        public Task<OdooResult<TValue>> MaxAsync<TValue>(Expression<Func<T, TValue>> field, CancellationToken cancellationToken = default)
+        {
+            return OdooAggregateQuery.AggregateAsync<T, TValue>(State, OdooExpressionMapper.GetOdooPropertyName<T>(field), OdooAggregateFunction.Max, cancellationToken);
+        }
+
+        #endregion
 
         /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="ToListAsync"]/*'/>
         public Task<OdooResult<T[]>> ToListAsync(CancellationToken cancellationToken = default)

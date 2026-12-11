@@ -39,5 +39,8 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
 
         [OdooProperty("company_id")]
         public long? CompanyId { get; set; }
+
+        [OdooProperty("amount_total")]
+        public decimal AmountTotal { get; set; }
     }
 }
