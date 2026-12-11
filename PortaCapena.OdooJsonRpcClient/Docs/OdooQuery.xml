@@ -200,6 +200,90 @@
     <param name="expression">Property of <typeparamref name="T"/>.</param>
   </member>
 
+  <!-- Include (OdooQueryBuilder) -->
+
+  <member name="OdooIncludableQueryBuilder">
+    <summary>
+      Query builder returned by <c>Include</c> / <c>ThenInclude</c>: adds nested includes of the last included model with <c>ThenInclude</c>,
+      otherwise works as <see cref="OdooQueryBuilder{T}"/>.
+    </summary>
+    <typeparam name="T">Queried model.</typeparam>
+    <typeparam name="TProperty">Model of the last included navigation property (element type for collections).</typeparam>
+  </member>
+
+  <member name="Include.Reference">
+    <summary>
+      Loads related record (many2one) into a navigation property, like Entity Framework <c>Include</c>, e.g. <c>Include(x => x.Partner)</c>.
+      The navigation property needs <see cref="Attributes.OdooIncludeAttribute"/> with its foreign key property:
+      <c>[OdooInclude(nameof(PartnerId))] public ResPartnerOdooModel Partner { get; set; }</c>.
+      After the query one Odoo <c>search_read</c> loads related records of all returned records together (only fields of the related model class;
+      archived records are included). Records the user has no access to are skipped - the navigation property stays null.
+      Uses the query context. Works with every Odoo version. Not loaded by <c>AnyAsync</c> and <c>CountAsync</c>.
+    </summary>
+    <param name="navigation">Navigation property of <typeparamref name="T"/>.</param>
+    <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
+    <typeparam name="TProperty">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <returns>Builder for nested includes (<c>ThenInclude</c>) and the rest of the query.</returns>
+  </member>
+
+  <member name="Include.Collection">
+    <summary>
+      Loads related records (one2many / many2many) into a collection navigation property, like Entity Framework <c>Include</c>, e.g. <c>Include(x => x.InvoiceLines)</c>.
+      The navigation property (array, <c>List</c> or collection interface) needs <see cref="Attributes.OdooIncludeAttribute"/> with its <c>long[]</c> foreign key property:
+      <c>[OdooInclude(nameof(InvoiceLineIds))] public AccountMoveLineOdooModel[] InvoiceLines { get; set; }</c>.
+      Records keep the order of ids in the foreign key. After the query one Odoo <c>search_read</c> loads related records of all returned records together
+      (only fields of the related model class; records without access are skipped). To filter, order, limit or select fields use the overload with include query.
+    </summary>
+    <param name="navigation">Collection navigation property of <typeparamref name="T"/>.</param>
+    <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
+    <typeparam name="TProperty">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <returns>Builder for nested includes (<c>ThenInclude</c>) and the rest of the query.</returns>
+  </member>
+
+  <member name="Include.CollectionQuery">
+    <summary>
+      Loads related records (one2many / many2many) filtered by a query, like Entity Framework filtered include, e.g.
+      <c>Include(x => x.InvoiceLines, q => q.Where(x => x.DisplayType, OdooOperator.EqualsTo, "product").OrderByDescending(x => x.PriceUnit).Take(5))</c>.
+      Filters and order are sent to Odoo (one <c>search_read</c> for all records together), <c>Skip</c> / <c>Take</c> apply to every record separately
+      (e.g. 5 lines of every invoice). <c>Select</c> limits read fields. Foreign key property keeps all ids, only the navigation property is filtered.
+      The query can be given only once for a navigation property - repeat <c>Include</c> without query for more <c>ThenInclude</c>.
+    </summary>
+    <param name="navigation">Collection navigation property of <typeparamref name="T"/>.</param>
+    <param name="query">Query of related records, e.g. <c>q => q.Take(5)</c>.</param>
+    <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
+    <typeparam name="TProperty">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <returns>Builder for nested includes (<c>ThenInclude</c>) and the rest of the query.</returns>
+  </member>
+
+  <member name="ThenInclude.Reference">
+    <summary>Loads related record (many2one) of the last included model, e.g. <c>Include(x => x.InvoiceLines).ThenInclude(x => x.Product)</c>.</summary>
+    <param name="navigation">Navigation property of <typeparamref name="TProperty"/> with <see cref="Attributes.OdooIncludeAttribute"/>.</param>
+    <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
+    <typeparam name="TNext">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <returns>Builder for further nested includes and the rest of the query.</returns>
+  </member>
+
+  <member name="ThenInclude.Collection">
+    <summary>Loads related records (one2many / many2many) of the last included model, e.g. <c>Include(x => x.Partner).ThenInclude(x => x.Categories)</c>.</summary>
+    <param name="navigation">Collection navigation property of <typeparamref name="TProperty"/> with <see cref="Attributes.OdooIncludeAttribute"/>.</param>
+    <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
+    <typeparam name="TNext">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <returns>Builder for further nested includes and the rest of the query.</returns>
+  </member>
+
+  <member name="ThenInclude.CollectionQuery">
+    <summary>
+      Loads related records (one2many / many2many) of the last included model filtered by a query, e.g.
+      <c>Include(x => x.Partner).ThenInclude(x => x.Categories, q => q.OrderBy(x => x.Name).Take(3))</c>.
+      Filters and order are sent to Odoo, <c>Skip</c> / <c>Take</c> apply to every record separately.
+    </summary>
+    <param name="navigation">Collection navigation property of <typeparamref name="TProperty"/> with <see cref="Attributes.OdooIncludeAttribute"/>.</param>
+    <param name="query">Query of related records, e.g. <c>q => q.Take(5)</c>.</param>
+    <param name="selectSimplifiedModel">Read only fields of the related model class (default). False reads all fields. <c>Select</c> in the include query wins.</param>
+    <typeparam name="TNext">Related model with <see cref="Attributes.OdooTableNameAttribute"/>.</typeparam>
+    <returns>Builder for further nested includes and the rest of the query.</returns>
+  </member>
+
   <!-- Execution (OdooQueryBuilder) -->
 
   <member name="ToListAsync">

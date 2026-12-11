@@ -1,141 +1,136 @@
 ﻿using System;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using PortaCapena.OdooJsonRpcClient.Attributes;
-using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
 {
     [OdooTableName("account.account")]
-    [JsonConverter(typeof(OdooModelConverter))]
     public class AccountAccountOdooModel : IOdooModel
     {
 
         // res.currency
-        [JsonProperty("currency_id")]
+        [OdooProperty("currency_id")]
         public long? CurrencyId { get; set; }
 
         // required
-        [JsonProperty("code")]
+        [OdooProperty("code")]
         public string Code { get; set; }
 
-        [JsonProperty("deprecated")]
+        [OdooProperty("deprecated")]
         public bool? Deprecated { get; set; }
 
-        [JsonProperty("used")]
+        [OdooProperty("used")]
         public bool? Used { get; set; }
 
         // account.account.type
         // required
-        [JsonProperty("user_type_id")]
+        [OdooProperty("user_type_id")]
         public long UserTypeId { get; set; }
 
-        [JsonProperty("internal_type")]
+        [OdooProperty("internal_type")]
         public InternalTypeAccountAccountOdooEnum? InternalType { get; set; }
 
-        [JsonProperty("internal_group")]
+        [OdooProperty("internal_group")]
         public InternalGroupAccountAccountOdooEnum? InternalGroup { get; set; }
 
-        [JsonProperty("reconcile")]
+        [OdooProperty("reconcile")]
         public bool? Reconcile { get; set; }
 
         // account.tax
-        [JsonProperty("tax_ids")]
+        [OdooProperty("tax_ids")]
         public long[] TaxIds { get; set; }
 
-        [JsonProperty("note")]
+        [OdooProperty("note")]
         public string Note { get; set; }
 
         // res.company
         // required
-        [JsonProperty("company_id")]
+        [OdooProperty("company_id")]
         public long CompanyId { get; set; }
 
         // account.account.tag
-        [JsonProperty("tag_ids")]
+        [OdooProperty("tag_ids")]
         public long[] TagIds { get; set; }
 
         // account.group
-        [JsonProperty("group_id")]
+        [OdooProperty("group_id")]
         public long? GroupId { get; set; }
 
         // account.root
-        [JsonProperty("root_id")]
+        [OdooProperty("root_id")]
         public long? RootId { get; set; }
 
         // account.journal
-        [JsonProperty("allowed_journal_ids")]
+        [OdooProperty("allowed_journal_ids")]
         public long[] AllowedJournalIds { get; set; }
 
-        [JsonProperty("opening_debit")]
+        [OdooProperty("opening_debit")]
         public decimal? OpeningDebit { get; set; }
 
-        [JsonProperty("opening_credit")]
+        [OdooProperty("opening_credit")]
         public decimal? OpeningCredit { get; set; }
 
-        [JsonProperty("opening_balance")]
+        [OdooProperty("opening_balance")]
         public decimal? OpeningBalance { get; set; }
 
-        [JsonProperty("is_off_balance")]
+        [OdooProperty("is_off_balance")]
         public bool? IsOffBalance { get; set; }
 
         // required
-        [JsonProperty("name")]
+        [OdooProperty("name")]
         public string Name { get; set; }
 
         // res.currency
-        [JsonProperty("exclude_provision_currency_ids")]
+        [OdooProperty("exclude_provision_currency_ids")]
         public long[] ExcludeProvisionCurrencyIds { get; set; }
 
         // account.asset
-        [JsonProperty("asset_model")]
+        [OdooProperty("asset_model")]
         public long? AssetModel { get; set; }
 
         // required
-        [JsonProperty("create_asset")]
+        [OdooProperty("create_asset")]
         public CreateAssetAccountAccountOdooEnum CreateAsset { get; set; }
 
-        [JsonProperty("can_create_asset")]
+        [OdooProperty("can_create_asset")]
         public bool? CanCreateAsset { get; set; }
 
-        [JsonProperty("form_view_ref")]
+        [OdooProperty("form_view_ref")]
         public string FormViewRef { get; set; }
 
-        [JsonProperty("asset_type")]
+        [OdooProperty("asset_type")]
         public AssetTypeAccountAccountOdooEnum? AssetType { get; set; }
 
-        [JsonProperty("multiple_assets_per_line")]
+        [OdooProperty("multiple_assets_per_line")]
         public bool? MultipleAssetsPerLine { get; set; }
 
-        [JsonProperty("id")]
+        [OdooProperty("id")]
         public long Id { get; set; }
 
-        [JsonProperty("display_name")]
+        [OdooProperty("display_name")]
         public string DisplayName { get; set; }
 
         // res.users
-        [JsonProperty("create_uid")]
+        [OdooProperty("create_uid")]
         public long? CreateUid { get; set; }
 
-        [JsonProperty("create_date")]
+        [OdooProperty("create_date")]
         public DateTime? CreateDate { get; set; }
 
         // res.users
-        [JsonProperty("write_uid")]
+        [OdooProperty("write_uid")]
         public long? WriteUid { get; set; }
 
-        [JsonProperty("write_date")]
+        [OdooProperty("write_date")]
         public DateTime? WriteDate { get; set; }
 
-        [JsonProperty("__last_update")]
+        [OdooProperty("__last_update")]
         public DateTime? LastUpdate { get; set; }
     }
 
 
     // The 'Internal Type' is used for features available on different types of accounts: liquidity type is for cash or bank accounts, payable/receivable is for vendor/customer accounts.
-    [JsonConverter(typeof(StringEnumConverter))]
     public enum InternalTypeAccountAccountOdooEnum
     {
         [EnumMember(Value = "other")]
@@ -153,7 +148,6 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
 
 
     // The 'Internal Group' is used to filter accounts based on the internal group set on the account type.
-    [JsonConverter(typeof(StringEnumConverter))]
     public enum InternalGroupAccountAccountOdooEnum
     {
         [EnumMember(Value = "equity")]
@@ -176,7 +170,6 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
     }
 
 
-    [JsonConverter(typeof(StringEnumConverter))]
     public enum CreateAssetAccountAccountOdooEnum
     {
         [EnumMember(Value = "no")]
@@ -190,7 +183,6 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
     }
 
 
-    [JsonConverter(typeof(StringEnumConverter))]
     public enum AssetTypeAccountAccountOdooEnum
     {
         [EnumMember(Value = "sale")]

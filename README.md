@@ -56,29 +56,27 @@ Method `GetDotNetModel()` from class `OdooModelMapper` returns string of class d
 
 ```
 [OdooTableName("product.product")]
-[JsonConverter(typeof(OdooModelConverter))]
 public class OdooProductProduct : IOdooModel
 {
-    [JsonProperty("id")]
+    [OdooProperty("id")]
     public long Id { get; set; }
 
-    [JsonProperty("display_name")]
+    [OdooProperty("display_name")]
     public string DisplayName { get; set; }
 
-    [JsonProperty("price")]
+    [OdooProperty("price")]
     public double? Price { get; set; }
 
     // product.template
-    [JsonProperty("product_tmpl_id")]
+    [OdooProperty("product_tmpl_id")]
     public int ProductTmplId { get; set; }
     
-    [JsonProperty("activity_exception_decoration")]
+    [OdooProperty("activity_exception_decoration")]
     public ActivityExceptionDecorationOdooEnum? ActivityExceptionDecoration { get; set; }
     
     ...
 }
 
-[JsonConverter(typeof(StringEnumConverter))]
 public enum ActivityExceptionDecorationOdooEnum
 {
     [EnumMember(Value = "warning")]
@@ -192,7 +190,7 @@ If we create an object instance that we want to pass to odoo but do not fill all
 [OdooTableName("product.product")]
 public class OdooCreateProduct : IOdooCreateModel
 {
-    [JsonProperty("name")]
+    [OdooProperty("name")]
     public string Name { get; set; }
 }
 ```
@@ -298,6 +296,40 @@ var products = await repository.Query()
                         z => z.CountryCode, OdooOperator.EqualsTo, "BE")
                .FirstOrDefaultAsync();
 ```
+
+### Include (related records)
+Load related records into navigation properties, like `Include` / `ThenInclude` in Entity Framework. Add a navigation property with `[OdooInclude]` pointing to its foreign key property:
+```C#
+[OdooProperty("partner_id")]
+public long? PartnerId { get; set; }
+
+[OdooInclude(nameof(PartnerId))]
+public ResPartnerOdooModel Partner { get; set; }
+
+[OdooProperty("invoice_line_ids")]
+public long[] InvoiceLineIds { get; set; }
+
+[OdooInclude(nameof(InvoiceLineIds))]
+public AccountMoveLineOdooModel[] InvoiceLines { get; set; }   // array, List<T> or collection interface
+```
+
+```C#
+var invoices = await repository.Query()
+               .Include(x => x.Partner).ThenInclude(x => x.Country)
+               .Include(x => x.InvoiceLines)
+               .ToListAsync();
+```
+Collections can be filtered, ordered and limited with an include query. `Where` / `OrderBy` / `Select` are sent to Odoo, `Skip` / `Take` apply to every record separately (below: 5 lines of every invoice):
+```C#
+var invoices = await repository.Query()
+               .Include(x => x.InvoiceLines, q => q
+                  .Where(x => x.DisplayType, OdooOperator.EqualsTo, "product")
+                  .OrderByDescending(x => x.PriceUnit)
+                  .Take(5))
+                  .ThenInclude(x => x.Taxes, q => q.Take(1))
+               .ToListAsync();
+```
+Include reads only fields of the related model class (`SelectSimplifiedModel`). Pass `selectSimplifiedModel: false` to read all fields.
 
 
 ## Odoo Request and Result models examples

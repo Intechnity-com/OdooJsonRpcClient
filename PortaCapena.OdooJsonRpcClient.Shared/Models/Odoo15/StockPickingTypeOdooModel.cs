@@ -1,125 +1,122 @@
-﻿using Newtonsoft.Json;
 using PortaCapena.OdooJsonRpcClient.Attributes;
-using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Models;
 using System;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
 {
     [OdooTableName("stock.picking.type")]
-    [JsonConverter(typeof(OdooModelConverter))]
     public class StockPickingTypeOdooModel : IOdooModel
     {
 
         // required
-        [JsonProperty("name")]
+        [OdooProperty("name")]
         public string Name { get; set; }
 
-        [JsonProperty("color")]
+        [OdooProperty("color")]
         public int? Color { get; set; }
 
-        [JsonProperty("sequence")]
+        [OdooProperty("sequence")]
         public int? Sequence { get; set; }
 
         // ir.sequence
-        [JsonProperty("sequence_id")]
+        [OdooProperty("sequence_id")]
         public long? SequenceId { get; set; }
 
         // required
-        [JsonProperty("sequence_code")]
+        [OdooProperty("sequence_code")]
         public string SequenceCode { get; set; }
 
         // stock.location
-        [JsonProperty("default_location_src_id")]
+        [OdooProperty("default_location_src_id")]
         public long? DefaultLocationSrcId { get; set; }
 
         // stock.location
-        [JsonProperty("default_location_dest_id")]
+        [OdooProperty("default_location_dest_id")]
         public long? DefaultLocationDestId { get; set; }
 
         // required
-        [JsonProperty("code")]
+        [OdooProperty("code")]
         public string Code { get; set; }
 
         // stock.picking.type
-        [JsonProperty("return_picking_type_id")]
+        [OdooProperty("return_picking_type_id")]
         public long? ReturnPickingTypeId { get; set; }
 
-        [JsonProperty("show_entire_packs")]
+        [OdooProperty("show_entire_packs")]
         public bool? ShowEntirePacks { get; set; }
 
         // stock.warehouse
-        [JsonProperty("warehouse_id")]
+        [OdooProperty("warehouse_id")]
         public long? WarehouseId { get; set; }
 
-        [JsonProperty("active")]
+        [OdooProperty("active")]
         public bool? Active { get; set; }
 
-        [JsonProperty("use_create_lots")]
+        [OdooProperty("use_create_lots")]
         public bool? UseCreateLots { get; set; }
 
-        [JsonProperty("use_existing_lots")]
+        [OdooProperty("use_existing_lots")]
         public bool? UseExistingLots { get; set; }
 
-        [JsonProperty("show_operations")]
+        [OdooProperty("show_operations")]
         public bool? ShowOperations { get; set; }
 
-        [JsonProperty("show_reserved")]
+        [OdooProperty("show_reserved")]
         public bool? ShowReserved { get; set; }
 
-        [JsonProperty("count_picking_draft")]
+        [OdooProperty("count_picking_draft")]
         public int? CountPickingDraft { get; set; }
 
-        [JsonProperty("count_picking_ready")]
+        [OdooProperty("count_picking_ready")]
         public int? CountPickingReady { get; set; }
 
-        [JsonProperty("count_picking")]
+        [OdooProperty("count_picking")]
         public int? CountPicking { get; set; }
 
-        [JsonProperty("count_picking_waiting")]
+        [OdooProperty("count_picking_waiting")]
         public int? CountPickingWaiting { get; set; }
 
-        [JsonProperty("count_picking_late")]
+        [OdooProperty("count_picking_late")]
         public int? CountPickingLate { get; set; }
 
-        [JsonProperty("count_picking_backorders")]
+        [OdooProperty("count_picking_backorders")]
         public int? CountPickingBackorders { get; set; }
 
-        [JsonProperty("rate_picking_late")]
+        [OdooProperty("rate_picking_late")]
         public int? RatePickingLate { get; set; }
 
-        [JsonProperty("rate_picking_backorders")]
+        [OdooProperty("rate_picking_backorders")]
         public int? RatePickingBackorders { get; set; }
 
-        [JsonProperty("barcode")]
+        [OdooProperty("barcode")]
         public string Barcode { get; set; }
 
         // res.company
         // required
-        [JsonProperty("company_id")]
+        [OdooProperty("company_id")]
         public long CompanyId { get; set; }
 
-        [JsonProperty("id")]
+        [OdooProperty("id")]
         public long Id { get; set; }
 
-        [JsonProperty("display_name")]
+        [OdooProperty("display_name")]
         public string DisplayName { get; set; }
 
         // res.users
-        [JsonProperty("create_uid")]
+        [OdooProperty("create_uid")]
         public long? CreateUid { get; set; }
 
-        [JsonProperty("create_date")]
+        [OdooProperty("create_date")]
         public DateTime? CreateDate { get; set; }
 
         // res.users
-        [JsonProperty("write_uid")]
+        [OdooProperty("write_uid")]
         public long? WriteUid { get; set; }
 
-        [JsonProperty("write_date")]
+        [OdooProperty("write_date")]
         public DateTime? WriteDate { get; set; }
 
-        [JsonProperty("__last_update")]
+        [OdooProperty("__last_update")]
         public DateTime? LastUpdate { get; set; }
     }
 

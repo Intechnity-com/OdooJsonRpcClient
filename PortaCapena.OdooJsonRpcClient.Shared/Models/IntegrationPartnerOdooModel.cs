@@ -1,6 +1,5 @@
 using Newtonsoft.Json;
 using PortaCapena.OdooJsonRpcClient.Attributes;
-using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models
@@ -9,31 +8,33 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// Small res.partner model without selection enums - works with Odoo 15 and 19 in integration tests.
     /// </summary>
     [OdooTableName("res.partner")]
-    [JsonConverter(typeof(OdooModelConverter))]
     public class IntegrationPartnerOdooModel : IOdooModel
     {
-        [JsonProperty("id")]
+        [OdooProperty("id")]
         public long Id { get; set; }
 
-        [JsonProperty("name")]
+        [OdooProperty("name")]
         public string Name { get; set; }
 
-        [JsonProperty("email")]
+        [JsonProperty("email")] // Newtonsoft attribute kept on purpose - backward compatibility
         public string Email { get; set; }
 
-        [JsonProperty("active")]
+        [OdooProperty("active")]
         public bool Active { get; set; }
 
-        [JsonProperty("is_company")]
+        [OdooProperty("is_company")]
         public bool IsCompany { get; set; }
 
-        [JsonProperty("country_id")]
+        [OdooProperty("country_id")]
         public long? CountryId { get; set; }
 
-        [JsonProperty("parent_id")]
+        [OdooInclude(nameof(CountryId))]
+        public IntegrationCountryOdooModel Country { get; set; }
+
+        [OdooProperty("parent_id")]
         public long? ParentId { get; set; }
 
-        [JsonProperty("category_id")]
+        [OdooProperty("category_id")]
         public long[] CategoryId { get; set; }
     }
 }

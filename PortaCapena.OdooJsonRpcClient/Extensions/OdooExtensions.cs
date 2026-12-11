@@ -38,7 +38,7 @@ namespace PortaCapena.OdooJsonRpcClient.Extensions
         }
 
         /// <summary>
-        /// Returns odoo field name (value of <see cref="JsonPropertyAttribute"/>) for .NET property name,
+        /// Returns odoo field name (value of <see cref="OdooPropertyAttribute"/> or <see cref="JsonPropertyAttribute"/>) for .NET property name,
         /// or null when the property has no such attribute.
         /// </summary>
         public static string GetOdooPropertyName<T>(string name) where T : IOdooAtributtesModel
@@ -51,7 +51,7 @@ namespace PortaCapena.OdooJsonRpcClient.Extensions
                 if (property == null)
                     throw new ArgumentException($"Property '{key.Item2}' not found in model '{key.Item1.Name}'", nameof(name));
 
-                return property.GetCustomAttribute<JsonPropertyAttribute>()?.PropertyName;
+                return OdooPropertyAttributes.GetName(property);
             });
         }
 

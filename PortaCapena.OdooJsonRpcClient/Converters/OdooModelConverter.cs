@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using PortaCapena.OdooJsonRpcClient.Attributes;
 
 namespace PortaCapena.OdooJsonRpcClient.Converters
 {
@@ -56,17 +57,16 @@ namespace PortaCapena.OdooJsonRpcClient.Converters
 
             foreach (var propertyInfo in objectType.GetProperties())
             {
-                var atributes = Attribute.GetCustomAttributes(propertyInfo);
-                var jsonAttribute = atributes.FirstOrDefault(x => x is JsonPropertyAttribute) as JsonPropertyAttribute;
-                if (jsonAttribute == null)
+                var odooName = OdooPropertyAttributes.GetName(propertyInfo);
+                if (odooName == null)
                 {
-                    if (atributes.Any(x => x is JsonIgnoreAttribute))
+                    if (OdooPropertyAttributes.IsIgnored(propertyInfo))
                         continue;
-                    throw new ArgumentException($"Missing attribute '{nameof(JsonPropertyAttribute)}' for property '{propertyInfo.Name}' in model '{objectType.Name}'");
+                    throw new ArgumentException($"Missing attribute '{nameof(OdooPropertyAttribute)}' or '{nameof(JsonPropertyAttribute)}' for property '{propertyInfo.Name}' in model '{objectType.Name}'");
                 }
 
                 if (propertyInfo.CanWrite)
-                    propertiesMap.Add(jsonAttribute.PropertyName, propertyInfo);
+                    propertiesMap.Add(odooName, propertyInfo);
             }
 
             return propertiesMap;
