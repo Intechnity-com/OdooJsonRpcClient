@@ -46,10 +46,10 @@ namespace PortaCapena.OdooJsonRpcClient
                                 return ToFailedResult<T>(response, body, call.Url);
 
                             if (call.JsonRpcEnvelope)
-                                return JsonConvert.DeserializeObject<OdooResult<T>>(body, OdooJsonSettings.Response) ?? OdooResult<T>.FailedResult($"Odoo returned an empty response for '{call.Url}'.");
+                                return OdooPlainValue.Convert(JsonConvert.DeserializeObject<OdooResult<T>>(body, OdooJsonSettings.Response)) ?? OdooResult<T>.FailedResult($"Odoo returned an empty response for '{call.Url}'.");
 
                             var value = ToAnswer(call.Answer, JToken.Parse(body));
-                            return OdooResult<T>.SucceedResult(value.Type == JTokenType.Null ? default : value.ToObject<T>(JsonSerializer.CreateDefault(OdooJsonSettings.Response)));
+                            return OdooPlainValue.Convert(OdooResult<T>.SucceedResult(value.Type == JTokenType.Null ? default : value.ToObject<T>(JsonSerializer.CreateDefault(OdooJsonSettings.Response))));
                         }
                     }
                     catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)

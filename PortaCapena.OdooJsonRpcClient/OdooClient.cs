@@ -450,7 +450,7 @@ namespace PortaCapena.OdooJsonRpcClient
                                     $"Odoo responded with HTTP {(int)response.StatusCode} ({response.ReasonPhrase}) for '{request.Params.Url}'.",
                                     (int)response.StatusCode, ((int)response.StatusCode).ToString());
 
-                            var result = JsonConvert.DeserializeObject<OdooResult<T>>(responseString, OdooJsonSettings.Response);
+                            var result = OdooPlainValue.Convert(JsonConvert.DeserializeObject<OdooResult<T>>(responseString, OdooJsonSettings.Response));
                             return result ?? OdooResult<T>.FailedResult($"Odoo returned an empty response for '{request.Params.Url}'.");
                         }
                     }

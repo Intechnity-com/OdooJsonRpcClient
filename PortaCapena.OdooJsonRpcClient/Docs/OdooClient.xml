@@ -248,7 +248,7 @@
       <paramref name="param"/> is sent as the single positional argument - usually record id(s), so the call is
       <c>model.browse(param).action()</c>.
     </summary>
-    <typeparam name="T">Type of the returned value, e.g. <c>bool</c>, <c>long[]</c>, a model class or <c>object</c> for the raw value.</typeparam>
+    <typeparam name="T">Type of the returned value, e.g. <c>bool</c>, <c>long[]</c>, a model class or <c>object</c> for plain .NET values (<c>Dictionary&lt;string, object&gt;</c>, <c>List&lt;object&gt;</c>, <c>bool</c>, <c>long</c>, <c>string</c>).</typeparam>
     <param name="tableName">Odoo model name, e.g. <c>sale.order</c>.</param>
     <param name="action">Method name, e.g. <c>action_confirm</c>, <c>action_archive</c>.</param>
     <param name="param">Record id or array of ids (or other first argument of the method).</param>
@@ -278,7 +278,7 @@
       (unlike <see cref="ActionAsync{T}(string, string, object, OdooContext, System.Threading.CancellationToken)"/>, which wraps it in a list).
       Use it for methods with several arguments, e.g. <c>new object[] { ids, "arg2" }</c>. Logs in when needed.
     </summary>
-    <typeparam name="T">Type of the returned value, or <c>object</c> for the raw value.</typeparam>
+    <typeparam name="T">Type of the returned value, or <c>object</c> for plain .NET values (<c>Dictionary&lt;string, object&gt;</c>, <c>List&lt;object&gt;</c>, <c>bool</c>, <c>long</c>, <c>string</c>).</typeparam>
     <param name="tableName">Odoo model name.</param>
     <param name="action">Method name.</param>
     <param name="param">Array of positional arguments; the first one is usually record id(s).</param>
@@ -768,7 +768,7 @@ var messageId = await client.CallMethodAsync&lt;long&gt;("res.partner", "message
     new Dictionary&lt;string, object&gt; { ["body"] = "Note", ["message_type"] = "comment", ["subtype_xmlid"] = "mail.mt_note" });
       </code>
     </summary>
-    <typeparam name="T">Type of the returned value, e.g. <c>long</c>, <c>long[]</c>, a model class or <c>object</c> for the raw value.</typeparam>
+    <typeparam name="T">Type of the returned value, e.g. <c>long</c>, <c>long[]</c>, a model class or <c>object</c> for plain .NET values (<c>Dictionary&lt;string, object&gt;</c>, <c>List&lt;object&gt;</c>, <c>bool</c>, <c>long</c>, <c>string</c>).</typeparam>
     <param name="tableName">Odoo model name, e.g. <c>res.partner</c>.</param>
     <param name="method">Method name, e.g. <c>message_post</c>.</param>
     <param name="args">Positional arguments; for methods on records the first one is the array of record ids. Null sends no positional arguments.</param>
