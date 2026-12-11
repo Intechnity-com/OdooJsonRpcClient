@@ -6,6 +6,7 @@
         public const string Search = "search";
 
         public const string SearchRead = "search_read";
+        public const string WebSearchRead = "web_search_read";
         public const string FieldsGet = "fields_get";
     
         public const string Create = "create";

@@ -297,7 +297,7 @@ namespace OdooJsonRpcClient.Request
                     {
                         query.Filters = new OdooFilter();
                         query.Filters.AddRange(State.Query.Filters);
-                        query.Filters.Add(new object[] { "id", OdooOperator.GreaterThan.Description(), lastId.Value });
+                        query.Filters.Add(new object[] { OdooArgument.Id, OdooOperator.GreaterThan.Description(), lastId.Value });
                         query.Offset = null;
                     }
                 }

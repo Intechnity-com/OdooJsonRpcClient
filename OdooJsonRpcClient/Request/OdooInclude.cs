@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 using OdooJsonRpcClient.Result;
@@ -67,5 +68,20 @@ namespace OdooJsonRpcClient.Request
 
         /// <summary>Sets <see cref="Navigation"/> of the records from the read related records (in order returned by <see cref="ReadAsync"/>).</summary>
         public abstract void SetValues(IReadOnlyList<IOdooModel> records, IReadOnlyList<IOdooModel> related);
+
+        /// <summary>
+        /// Include (and nested includes) can be read in <c>web_search_read</c> <c>specification</c>: its query has no filters and no skip,
+        /// which <c>specification</c> does not support, and fields are known (selected or of the model class).
+        /// </summary>
+        public abstract bool CanReadWithSpecification { get; }
+
+        /// <summary><c>specification</c> of the related records: <c>{"fields": {...}, "order": "...", "limit": n}</c>.</summary>
+        public abstract JObject GetSpecification();
+
+        /// <summary>
+        /// Related records nested in <paramref name="record"/> read by <c>web_search_read</c> (value for <see cref="Navigation"/>);
+        /// replaces them in the record with their ids, so the foreign key is mapped as from <c>search_read</c>.
+        /// </summary>
+        public abstract object ReadNavigation(JObject record);
     }
 }

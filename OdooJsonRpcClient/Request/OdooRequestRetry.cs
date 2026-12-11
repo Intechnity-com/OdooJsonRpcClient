@@ -17,9 +17,19 @@ namespace OdooJsonRpcClient.Request
     {
         private static readonly HashSet<string> ReadMethods = new HashSet<string>
         {
-            OdooOperation.Read, OdooOperation.Search, OdooOperation.SearchRead, OdooOperation.SearchCount, OdooOperation.FieldsGet,
-            OdooOperation.NameGet, OdooOperation.NameSearch, OdooOperation.GetMetadata, OdooOperation.ReadGroup,
-            OdooOperation.DefaultGet, OdooOperation.CheckAccessRights, OdooOperation.ContextGet
+            OdooOperation.Read,
+            OdooOperation.Search,
+            OdooOperation.SearchRead,
+            OdooOperation.WebSearchRead,
+            OdooOperation.SearchCount,
+            OdooOperation.FieldsGet,
+            OdooOperation.NameGet,
+            OdooOperation.NameSearch,
+            OdooOperation.GetMetadata,
+            OdooOperation.ReadGroup,
+            OdooOperation.DefaultGet,
+            OdooOperation.CheckAccessRights,
+            OdooOperation.ContextGet
         };
 
         /// <summary>
