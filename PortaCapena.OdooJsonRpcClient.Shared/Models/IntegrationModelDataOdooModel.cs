@@ -1,6 +1,4 @@
-using Newtonsoft.Json;
 using PortaCapena.OdooJsonRpcClient.Attributes;
-using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models
@@ -9,19 +7,18 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// External ids (xml ids) of records - integration tests.
     /// </summary>
     [OdooTableName("ir.model.data")]
-    [JsonConverter(typeof(OdooModelConverter))]
     public class IntegrationModelDataOdooModel : IOdooModel
     {
-        [JsonProperty("id")]
+        [OdooProperty("id")]
         public long Id { get; set; }
 
-        [JsonProperty("module")]
+        [OdooProperty("module")]
         public string Module { get; set; }
 
-        [JsonProperty("name")]
+        [OdooProperty("name")]
         public string Name { get; set; }
 
-        [JsonProperty("res_id")]
+        [OdooProperty("res_id")]
         public long ResId { get; set; }
     }
 }

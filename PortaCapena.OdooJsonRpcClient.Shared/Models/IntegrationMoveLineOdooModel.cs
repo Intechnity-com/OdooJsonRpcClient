@@ -1,6 +1,4 @@
-using Newtonsoft.Json;
 using PortaCapena.OdooJsonRpcClient.Attributes;
-using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models
@@ -9,34 +7,36 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// Small account.move.line model - works with Odoo 15 and 19 in integration tests.
     /// </summary>
     [OdooTableName("account.move.line")]
-    [JsonConverter(typeof(OdooModelConverter))]
     public class IntegrationMoveLineOdooModel : IOdooModel
     {
-        [JsonProperty("id")]
+        [OdooProperty("id")]
         public long Id { get; set; }
 
-        [JsonProperty("move_id")]
+        [OdooProperty("move_id")]
         public long? MoveId { get; set; }
 
-        [JsonProperty("name")]
+        [OdooProperty("name")]
         public string Name { get; set; }
 
-        [JsonProperty("account_id")]
+        [OdooProperty("account_id")]
         public long? AccountId { get; set; }
 
-        [JsonProperty("debit")]
+        [OdooProperty("debit")]
         public decimal? Debit { get; set; }
 
-        [JsonProperty("credit")]
+        [OdooProperty("credit")]
         public decimal? Credit { get; set; }
 
-        [JsonProperty("quantity")]
+        [OdooProperty("quantity")]
         public double? Quantity { get; set; }
 
-        [JsonProperty("price_unit")]
+        [OdooProperty("price_unit")]
         public decimal? PriceUnit { get; set; }
 
-        [JsonProperty("tax_ids")]
+        [OdooProperty("tax_ids")]
         public long[] TaxIds { get; set; }
+
+        [OdooInclude(nameof(TaxIds))]
+        public IntegrationTaxOdooModel[] Taxes { get; set; }
     }
 }

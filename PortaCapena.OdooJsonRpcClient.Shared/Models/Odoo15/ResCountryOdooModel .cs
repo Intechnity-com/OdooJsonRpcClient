@@ -1,96 +1,91 @@
 ﻿using System;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using PortaCapena.OdooJsonRpcClient.Attributes;
-using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
 {
     [OdooTableName("res.country")]
-    [JsonConverter(typeof(OdooModelConverter))]
     public class ResCountryOdooModel : IOdooModel
     {
 
         // required
-        [JsonProperty("name")]
+        [OdooProperty("name")]
         public string Name { get; set; }
 
-        [JsonProperty("code")]
+        [OdooProperty("code")]
         public string Code { get; set; }
 
-        [JsonProperty("address_format")]
+        [OdooProperty("address_format")]
         public string AddressFormat { get; set; }
 
         // ir.ui.view
-        [JsonProperty("address_view_id")]
+        [OdooProperty("address_view_id")]
         public long? AddressViewId { get; set; }
 
         // res.currency
-        [JsonProperty("currency_id")]
+        [OdooProperty("currency_id")]
         public long? CurrencyId { get; set; }
 
-        [JsonProperty("image_url")]
+        [OdooProperty("image_url")]
         public string ImageUrl { get; set; }
 
-        [JsonProperty("phone_code")]
+        [OdooProperty("phone_code")]
         public int? PhoneCode { get; set; }
 
         // res.country.group
-        [JsonProperty("country_group_ids")]
+        [OdooProperty("country_group_ids")]
         public long[] CountryGroupIds { get; set; }
 
         // res.country.state
-        [JsonProperty("state_ids")]
+        [OdooProperty("state_ids")]
         public long[] StateIds { get; set; }
 
-        [JsonProperty("name_position")]
+        [OdooProperty("name_position")]
         public CustomerNamePositionResCountryOdooEnum? NamePosition { get; set; }
 
-        [JsonProperty("vat_label")]
+        [OdooProperty("vat_label")]
         public string VatLabel { get; set; }
 
-        [JsonProperty("state_required")]
+        [OdooProperty("state_required")]
         public bool? StateRequired { get; set; }
 
-        [JsonProperty("zip_required")]
+        [OdooProperty("zip_required")]
         public bool? ZipRequired { get; set; }
 
         // required
-        [JsonProperty("street_format")]
+        [OdooProperty("street_format")]
         public string StreetFormat { get; set; }
 
-        [JsonProperty("id")]
+        [OdooProperty("id")]
         public long Id { get; set; }
 
-        [JsonProperty("display_name")]
+        [OdooProperty("display_name")]
         public string DisplayName { get; set; }
 
         // res.users
-        [JsonProperty("create_uid")]
+        [OdooProperty("create_uid")]
         public long? CreateUid { get; set; }
 
-        [JsonProperty("create_date")]
+        [OdooProperty("create_date")]
         public DateTime? CreateDate { get; set; }
 
         // res.users
-        [JsonProperty("write_uid")]
+        [OdooProperty("write_uid")]
         public long? WriteUid { get; set; }
 
-        [JsonProperty("write_date")]
+        [OdooProperty("write_date")]
         public DateTime? WriteDate { get; set; }
 
-        [JsonProperty("__last_update")]
+        [OdooProperty("__last_update")]
         public DateTime? LastUpdate { get; set; }
 
-        [JsonProperty("x_studio_is_in_eu")]
+        [OdooProperty("x_studio_is_in_eu")]
         public bool? XStudioIsInEu { get; set; }
     }
 
 
     // Determines where the customer/company name should be placed, i.e. after or before the address.
-    [JsonConverter(typeof(StringEnumConverter))]
     public enum CustomerNamePositionResCountryOdooEnum
     {
         [EnumMember(Value = "before")]

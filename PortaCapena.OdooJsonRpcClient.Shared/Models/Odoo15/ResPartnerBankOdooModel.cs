@@ -1,91 +1,86 @@
 ﻿using System;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using PortaCapena.OdooJsonRpcClient.Attributes;
-using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
 {
     [OdooTableName("res.partner.bank")]
-    [JsonConverter(typeof(OdooModelConverter))]
     public class ResPartnerBankOdooModel : IOdooModel
     {
 
-        [JsonProperty("active")]
+        [OdooProperty("active")]
         public bool? Active { get; set; }
 
-        [JsonProperty("acc_type")]
+        [OdooProperty("acc_type")]
         public TypeResPartnerBankOdooEnum? AccType { get; set; }
 
         // required
-        [JsonProperty("acc_number")]
+        [OdooProperty("acc_number")]
         public string AccNumber { get; set; }
 
-        [JsonProperty("sanitized_acc_number")]
+        [OdooProperty("sanitized_acc_number")]
         public string SanitizedAccNumber { get; set; }
 
-        [JsonProperty("acc_holder_name")]
+        [OdooProperty("acc_holder_name")]
         public string AccHolderName { get; set; }
 
         // res.partner
         // required
-        [JsonProperty("partner_id")]
+        [OdooProperty("partner_id")]
         public long PartnerId { get; set; }
 
         // res.bank
-        [JsonProperty("bank_id")]
+        [OdooProperty("bank_id")]
         public long? BankId { get; set; }
 
-        [JsonProperty("bank_name")]
+        [OdooProperty("bank_name")]
         public string BankName { get; set; }
 
-        [JsonProperty("bank_bic")]
+        [OdooProperty("bank_bic")]
         public string BankBic { get; set; }
 
-        [JsonProperty("sequence")]
+        [OdooProperty("sequence")]
         public int? Sequence { get; set; }
 
         // res.currency
-        [JsonProperty("currency_id")]
+        [OdooProperty("currency_id")]
         public long? CurrencyId { get; set; }
 
         // res.company
-        [JsonProperty("company_id")]
+        [OdooProperty("company_id")]
         public long? CompanyId { get; set; }
 
         // account.journal
-        [JsonProperty("journal_id")]
+        [OdooProperty("journal_id")]
         public long[] JournalId { get; set; }
 
-        [JsonProperty("id")]
+        [OdooProperty("id")]
         public long Id { get; set; }
 
-        [JsonProperty("display_name")]
+        [OdooProperty("display_name")]
         public string DisplayName { get; set; }
 
         // res.users
-        [JsonProperty("create_uid")]
+        [OdooProperty("create_uid")]
         public long? CreateUid { get; set; }
 
-        [JsonProperty("create_date")]
+        [OdooProperty("create_date")]
         public DateTime? CreateDate { get; set; }
 
         // res.users
-        [JsonProperty("write_uid")]
+        [OdooProperty("write_uid")]
         public long? WriteUid { get; set; }
 
-        [JsonProperty("write_date")]
+        [OdooProperty("write_date")]
         public DateTime? WriteDate { get; set; }
 
-        [JsonProperty("__last_update")]
+        [OdooProperty("__last_update")]
         public DateTime? LastUpdate { get; set; }
     }
 
 
     // Bank account type: Normal or IBAN. Inferred from the bank account number.
-    [JsonConverter(typeof(StringEnumConverter))]
     public enum TypeResPartnerBankOdooEnum
     {
         [EnumMember(Value = "bank")]

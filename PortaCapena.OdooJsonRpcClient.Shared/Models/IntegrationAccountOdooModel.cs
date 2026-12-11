@@ -1,6 +1,4 @@
-using Newtonsoft.Json;
 using PortaCapena.OdooJsonRpcClient.Attributes;
-using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models
@@ -9,16 +7,15 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// Account from the chart of accounts - works with Odoo 15 and 19 in integration tests.
     /// </summary>
     [OdooTableName("account.account")]
-    [JsonConverter(typeof(OdooModelConverter))]
     public class IntegrationAccountOdooModel : IOdooModel
     {
-        [JsonProperty("id")]
+        [OdooProperty("id")]
         public long Id { get; set; }
 
-        [JsonProperty("name")]
+        [OdooProperty("name")]
         public string Name { get; set; }
 
-        [JsonProperty("code")]
+        [OdooProperty("code")]
         public string Code { get; set; }
     }
 }

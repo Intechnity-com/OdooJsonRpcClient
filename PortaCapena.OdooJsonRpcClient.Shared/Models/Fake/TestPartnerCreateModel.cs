@@ -7,7 +7,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Fake
     [OdooTableName("test.partner")]
     public class TestPartnerCreateModel : IOdooCreateModel
     {
-        [JsonProperty("name")]
+        [OdooProperty("name")]
         public string Name { get; set; }
 
         [JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)]

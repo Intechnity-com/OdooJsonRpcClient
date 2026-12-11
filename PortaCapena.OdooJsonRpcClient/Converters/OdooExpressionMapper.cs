@@ -8,7 +8,7 @@ namespace PortaCapena.OdooJsonRpcClient.Converters
     public static class OdooExpressionMapper
     {
         /// <summary>
-        /// Returns odoo field name (value of <c>[JsonProperty]</c>) of property selected by expression, e.g. <c>x => x.PartnerId</c> gives <c>partner_id</c>.
+        /// Returns odoo field name (value of <c>[OdooProperty]</c> / <c>[JsonProperty]</c>) of property selected by expression, e.g. <c>x => x.PartnerId</c> gives <c>partner_id</c>.
         /// </summary>
         internal static string GetOdooPropertyName<T>(LambdaExpression expression) where T : IOdooAtributtesModel
         {
@@ -18,7 +18,7 @@ namespace PortaCapena.OdooJsonRpcClient.Converters
 
             var odooName = OdooExtensions.GetOdooPropertyName<T>(propertyName);
             if (odooName == null)
-                throw new ArgumentException($"Property '{typeof(T).Name}.{propertyName}' has no [JsonProperty] attribute with odoo field name", nameof(expression));
+                throw new ArgumentException($"Property '{typeof(T).Name}.{propertyName}' has no [OdooProperty] / [JsonProperty] attribute with odoo field name", nameof(expression));
 
             return odooName;
         }

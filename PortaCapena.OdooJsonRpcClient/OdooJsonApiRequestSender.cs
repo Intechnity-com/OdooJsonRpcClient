@@ -8,6 +8,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
 using PortaCapena.OdooJsonRpcClient.Consts;
+using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Models;
 using PortaCapena.OdooJsonRpcClient.Request;
 using PortaCapena.OdooJsonRpcClient.Result;
@@ -20,11 +21,6 @@ namespace PortaCapena.OdooJsonRpcClient
     /// </summary>
     internal static class OdooJsonApiRequestSender
     {
-        internal static readonly JsonSerializerSettings RequestSettings = new JsonSerializerSettings
-        {
-            Converters = { new IsoDateTimeConverter { DateTimeFormat = OdooConsts.DateTimeFormat } }
-        };
-
         /// <summary>
         /// Translates the request to JSON API and sends it. Errors are returned as failed results, not thrown.
         /// </summary>
@@ -50,10 +46,10 @@ namespace PortaCapena.OdooJsonRpcClient
                                 return ToFailedResult<T>(response, body, call.Url);
 
                             if (call.JsonRpcEnvelope)
-                                return JsonConvert.DeserializeObject<OdooResult<T>>(body) ?? OdooResult<T>.FailedResult($"Odoo returned an empty response for '{call.Url}'.");
+                                return JsonConvert.DeserializeObject<OdooResult<T>>(body, OdooJsonSettings.Response) ?? OdooResult<T>.FailedResult($"Odoo returned an empty response for '{call.Url}'.");
 
                             var value = ToAnswer(call.Answer, JToken.Parse(body));
-                            return OdooResult<T>.SucceedResult(value.Type == JTokenType.Null ? default : value.ToObject<T>());
+                            return OdooResult<T>.SucceedResult(value.Type == JTokenType.Null ? default : value.ToObject<T>(JsonSerializer.CreateDefault(OdooJsonSettings.Response)));
                         }
                     }
                     catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
@@ -84,7 +80,7 @@ namespace PortaCapena.OdooJsonRpcClient
                 message.Headers.Add("X-Odoo-Database", config.DbName);
 
             if (call.Body != null)
-                message.Content = new StringContent(JsonConvert.SerializeObject(call.Body, RequestSettings), Encoding.UTF8, "application/json");
+                message.Content = new StringContent(JsonConvert.SerializeObject(call.Body, OdooJsonSettings.Request), Encoding.UTF8, "application/json");
 
             return message;
         }

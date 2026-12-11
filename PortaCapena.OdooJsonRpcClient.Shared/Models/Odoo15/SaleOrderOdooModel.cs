@@ -1,301 +1,296 @@
 ﻿using System;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using PortaCapena.OdooJsonRpcClient.Attributes;
-using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
 {
     [OdooTableName("sale.order")]
-    [JsonConverter(typeof(OdooModelConverter))]
     public class SaleOrderOdooModel : IOdooModel
     {
 
         // required
-        [JsonProperty("name")]
+        [OdooProperty("name")]
         public string Name { get; set; }
 
-        [JsonProperty("origin")]
+        [OdooProperty("origin")]
         public string Origin { get; set; }
 
-        [JsonProperty("client_order_ref")]
+        [OdooProperty("client_order_ref")]
         public string ClientOrderRef { get; set; }
 
-        [JsonProperty("reference")]
+        [OdooProperty("reference")]
         public string Reference { get; set; }
 
-        [JsonProperty("state")]
+        [OdooProperty("state")]
         public StatusOdooEnum? State { get; set; }
 
         // required
-        [JsonProperty("date_order")]
+        [OdooProperty("date_order")]
         public DateTime DateOrder { get; set; }
 
-        [JsonProperty("validity_date")]
+        [OdooProperty("validity_date")]
         public DateTime? ValidityDate { get; set; }
 
-        [JsonProperty("is_expired")]
+        [OdooProperty("is_expired")]
         public bool? IsExpired { get; set; }
 
-        [JsonProperty("require_signature")]
+        [OdooProperty("require_signature")]
         public bool? RequireSignature { get; set; }
 
-        [JsonProperty("require_payment")]
+        [OdooProperty("require_payment")]
         public bool? RequirePayment { get; set; }
 
-        [JsonProperty("create_date")]
+        [OdooProperty("create_date")]
         public DateTime? CreateDate { get; set; }
 
         // res.users
-        [JsonProperty("user_id")]
+        [OdooProperty("user_id")]
         public long? UserId { get; set; }
 
         // res.partner
         // required
-        [JsonProperty("partner_id")]
+        [OdooProperty("partner_id")]
         public long PartnerId { get; set; }
 
         // res.partner
         // required
-        [JsonProperty("partner_invoice_id")]
+        [OdooProperty("partner_invoice_id")]
         public long PartnerInvoiceId { get; set; }
 
         // res.partner
         // required
-        [JsonProperty("partner_shipping_id")]
+        [OdooProperty("partner_shipping_id")]
         public long PartnerShippingId { get; set; }
 
         // product.pricelist
         // required
-        [JsonProperty("pricelist_id")]
+        [OdooProperty("pricelist_id")]
         public long PricelistId { get; set; }
 
         // res.currency
-        [JsonProperty("currency_id")]
+        [OdooProperty("currency_id")]
         public long? CurrencyId { get; set; }
 
         // account.analytic.account
-        [JsonProperty("analytic_account_id")]
+        [OdooProperty("analytic_account_id")]
         public long? AnalyticAccountId { get; set; }
 
         // sale.order.line
-        [JsonProperty("order_line")]
+        [OdooProperty("order_line")]
         public long[] OrderLine { get; set; }
 
-        [JsonProperty("invoice_count")]
+        [OdooProperty("invoice_count")]
         public int? InvoiceCount { get; set; }
 
         // account.move
-        [JsonProperty("invoice_ids")]
+        [OdooProperty("invoice_ids")]
         public long[] InvoiceIds { get; set; }
 
-        [JsonProperty("invoice_status")]
+        [OdooProperty("invoice_status")]
         public InvoiceStatusOdooEnum? InvoiceStatus { get; set; }
 
-        [JsonProperty("note")]
+        [OdooProperty("note")]
         public string Note { get; set; }
 
-        [JsonProperty("amount_untaxed")]
+        [OdooProperty("amount_untaxed")]
         public decimal? AmountUntaxed { get; set; }
 
-        [JsonProperty("amount_by_group")]
+        [OdooProperty("amount_by_group")]
         public string AmountByGroup { get; set; }
 
-        [JsonProperty("amount_tax")]
+        [OdooProperty("amount_tax")]
         public decimal? AmountTax { get; set; }
 
-        [JsonProperty("amount_total")]
+        [OdooProperty("amount_total")]
         public decimal? AmountTotal { get; set; }
 
-        [JsonProperty("currency_rate")]
+        [OdooProperty("currency_rate")]
         public double? CurrencyRate { get; set; }
 
         // account.payment.term
-        [JsonProperty("payment_term_id")]
+        [OdooProperty("payment_term_id")]
         public long? PaymentTermId { get; set; }
 
         // account.fiscal.position
-        [JsonProperty("fiscal_position_id")]
+        [OdooProperty("fiscal_position_id")]
         public long? FiscalPositionId { get; set; }
 
         // res.company
         // required
-        [JsonProperty("company_id")]
+        [OdooProperty("company_id")]
         public long CompanyId { get; set; }
 
         // crm.team
-        [JsonProperty("team_id")]
+        [OdooProperty("team_id")]
         public long? TeamId { get; set; }
 
-        [JsonProperty("signature")]
+        [OdooProperty("signature")]
         public string Signature { get; set; }
 
-        [JsonProperty("signed_by")]
+        [OdooProperty("signed_by")]
         public string SignedBy { get; set; }
 
-        [JsonProperty("signed_on")]
+        [OdooProperty("signed_on")]
         public DateTime? SignedOn { get; set; }
 
-        [JsonProperty("commitment_date")]
+        [OdooProperty("commitment_date")]
         public DateTime? CommitmentDate { get; set; }
 
-        [JsonProperty("expected_date")]
+        [OdooProperty("expected_date")]
         public DateTime? ExpectedDate { get; set; }
 
-        [JsonProperty("amount_undiscounted")]
+        [OdooProperty("amount_undiscounted")]
         public double? AmountUndiscounted { get; set; }
 
-        [JsonProperty("type_name")]
+        [OdooProperty("type_name")]
         public string TypeName { get; set; }
 
         // payment.transaction
-        [JsonProperty("transaction_ids")]
+        [OdooProperty("transaction_ids")]
         public long[] TransactionIds { get; set; }
 
         // payment.transaction
-        [JsonProperty("authorized_transaction_ids")]
+        [OdooProperty("authorized_transaction_ids")]
         public long[] AuthorizedTransactionIds { get; set; }
 
-        [JsonProperty("show_update_pricelist")]
+        [OdooProperty("show_update_pricelist")]
         public bool? ShowUpdatePricelist { get; set; }
 
         // crm.tag
-        [JsonProperty("tag_ids")]
+        [OdooProperty("tag_ids")]
         public long[] TagIds { get; set; }
 
         // sale.order.template
-        [JsonProperty("sale_order_template_id")]
+        [OdooProperty("sale_order_template_id")]
         public long? SaleOrderTemplateId { get; set; }
 
         // sale.order.option
-        [JsonProperty("sale_order_option_ids")]
+        [OdooProperty("sale_order_option_ids")]
         public long[] SaleOrderOptionIds { get; set; }
 
-        [JsonProperty("purchase_order_count")]
+        [OdooProperty("purchase_order_count")]
         public int? PurchaseOrderCount { get; set; }
 
         // utm.campaign
-        [JsonProperty("campaign_id")]
+        [OdooProperty("campaign_id")]
         public long? CampaignId { get; set; }
 
         // utm.source
-        [JsonProperty("source_id")]
+        [OdooProperty("source_id")]
         public long? SourceId { get; set; }
 
         // utm.medium
-        [JsonProperty("medium_id")]
+        [OdooProperty("medium_id")]
         public long? MediumId { get; set; }
 
         // mail.activity
-        [JsonProperty("activity_ids")]
+        [OdooProperty("activity_ids")]
         public long[] ActivityIds { get; set; }
 
         // res.users
-        [JsonProperty("activity_user_id")]
+        [OdooProperty("activity_user_id")]
         public long? ActivityUserId { get; set; }
 
         // mail.activity.type
-        [JsonProperty("activity_type_id")]
+        [OdooProperty("activity_type_id")]
         public long? ActivityTypeId { get; set; }
 
-        [JsonProperty("activity_type_icon")]
+        [OdooProperty("activity_type_icon")]
         public string ActivityTypeIcon { get; set; }
 
-        [JsonProperty("activity_date_deadline")]
+        [OdooProperty("activity_date_deadline")]
         public DateTime? ActivityDateDeadline { get; set; }
 
-        [JsonProperty("activity_summary")]
+        [OdooProperty("activity_summary")]
         public string ActivitySummary { get; set; }
 
        
-        [JsonProperty("activity_exception_icon")]
+        [OdooProperty("activity_exception_icon")]
         public string ActivityExceptionIcon { get; set; }
 
-        [JsonProperty("message_is_follower")]
+        [OdooProperty("message_is_follower")]
         public bool? MessageIsFollower { get; set; }
 
         // mail.followers
-        [JsonProperty("message_follower_ids")]
+        [OdooProperty("message_follower_ids")]
         public long[] MessageFollowerIds { get; set; }
 
         // res.partner
-        [JsonProperty("message_partner_ids")]
+        [OdooProperty("message_partner_ids")]
         public long[] MessagePartnerIds { get; set; }
 
         // mail.channel
-        [JsonProperty("message_channel_ids")]
+        [OdooProperty("message_channel_ids")]
         public long[] MessageChannelIds { get; set; }
 
         // mail.message
-        [JsonProperty("message_ids")]
+        [OdooProperty("message_ids")]
         public long[] MessageIds { get; set; }
 
-        [JsonProperty("message_unread")]
+        [OdooProperty("message_unread")]
         public bool? MessageUnread { get; set; }
 
-        [JsonProperty("message_unread_counter")]
+        [OdooProperty("message_unread_counter")]
         public int? MessageUnreadCounter { get; set; }
 
-        [JsonProperty("message_needaction")]
+        [OdooProperty("message_needaction")]
         public bool? MessageNeedaction { get; set; }
 
-        [JsonProperty("message_needaction_counter")]
+        [OdooProperty("message_needaction_counter")]
         public int? MessageNeedactionCounter { get; set; }
 
-        [JsonProperty("message_has_error")]
+        [OdooProperty("message_has_error")]
         public bool? MessageHasError { get; set; }
 
-        [JsonProperty("message_has_error_counter")]
+        [OdooProperty("message_has_error_counter")]
         public int? MessageHasErrorCounter { get; set; }
 
-        [JsonProperty("message_attachment_count")]
+        [OdooProperty("message_attachment_count")]
         public int? MessageAttachmentCount { get; set; }
 
         // ir.attachment
-        [JsonProperty("message_main_attachment_id")]
+        [OdooProperty("message_main_attachment_id")]
         public long? MessageMainAttachmentId { get; set; }
 
         // mail.message
-        [JsonProperty("website_message_ids")]
+        [OdooProperty("website_message_ids")]
         public long[] WebsiteMessageIds { get; set; }
 
-        [JsonProperty("message_has_sms_error")]
+        [OdooProperty("message_has_sms_error")]
         public bool? MessageHasSmsError { get; set; }
 
-        [JsonProperty("access_url")]
+        [OdooProperty("access_url")]
         public string AccessUrl { get; set; }
 
-        [JsonProperty("access_token")]
+        [OdooProperty("access_token")]
         public string AccessToken { get; set; }
 
-        [JsonProperty("access_warning")]
+        [OdooProperty("access_warning")]
         public string AccessWarning { get; set; }
 
-        [JsonProperty("id")]
+        [OdooProperty("id")]
         public long Id { get; set; }
 
-        [JsonProperty("display_name")]
+        [OdooProperty("display_name")]
         public string DisplayName { get; set; }
 
         // res.users
-        [JsonProperty("create_uid")]
+        [OdooProperty("create_uid")]
         public long? CreateUid { get; set; }
 
         // res.users
-        [JsonProperty("write_uid")]
+        [OdooProperty("write_uid")]
         public long? WriteUid { get; set; }
 
-        [JsonProperty("write_date")]
+        [OdooProperty("write_date")]
         public DateTime? WriteDate { get; set; }
 
-        [JsonProperty("__last_update")]
+        [OdooProperty("__last_update")]
         public DateTime? LastUpdate { get; set; }
     }
 
 
-    [JsonConverter(typeof(StringEnumConverter))]
     public enum StatusOdooEnum
     {
         [EnumMember(Value = "draft")]
@@ -315,7 +310,6 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
     }
 
 
-    [JsonConverter(typeof(StringEnumConverter))]
     public enum InvoiceStatusOdooEnum
     {
         [EnumMember(Value = "upselling")]

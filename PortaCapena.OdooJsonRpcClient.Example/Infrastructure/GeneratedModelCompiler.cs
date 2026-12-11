@@ -40,17 +40,15 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Infrastructure
         }
 
         /// <summary>
-        /// Compilation of the model code with usings and references of the library, Newtonsoft.Json and the runtime.
+        /// Compilation of the model code with usings of the library only (generated models need no Newtonsoft usings)
+        /// and references of the library, Newtonsoft.Json and the runtime.
         /// </summary>
         public static CSharpCompilation CreateCompilation(string modelCode)
         {
             var code = string.Join(Environment.NewLine,
                 "using System;",
                 "using System.Runtime.Serialization;",
-                "using Newtonsoft.Json;",
-                "using Newtonsoft.Json.Converters;",
                 "using PortaCapena.OdooJsonRpcClient.Attributes;",
-                "using PortaCapena.OdooJsonRpcClient.Converters;",
                 "using PortaCapena.OdooJsonRpcClient.Models;",
                 "namespace GeneratedModels {",
                 modelCode,

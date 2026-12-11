@@ -8,49 +8,49 @@ using PortaCapena.OdooJsonRpcClient.Models;
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Fake
 {
     [OdooTableName("test.partner")]
-    [JsonConverter(typeof(OdooModelConverter))]
+    [JsonConverter(typeof(OdooModelConverter))] // Newtonsoft attribute kept on purpose - backward compatibility, also used by JsonConvert in mapping tests
     public class TestPartnerOdooModel : IOdooModel
     {
-        [JsonProperty("id")]
+        [OdooProperty("id")]
         public long Id { get; set; }
 
-        [JsonProperty("name")]
+        [OdooProperty("name")]
         public string Name { get; set; }
 
-        [JsonProperty("is_company")]
+        [OdooProperty("is_company")]
         public bool IsCompany { get; set; }
 
-        [JsonProperty("credit_limit")]
+        [OdooProperty("credit_limit")]
         public double? CreditLimit { get; set; }
 
-        [JsonProperty("balance")]
+        [OdooProperty("balance")]
         public decimal? Balance { get; set; }
 
-        [JsonProperty("color")]
+        [JsonProperty("color")] // Newtonsoft attribute kept on purpose - backward compatibility
         public int? Color { get; set; }
 
-        [JsonProperty("country_id")]
+        [OdooProperty("country_id")]
         public long? CountryId { get; set; }
 
-        [JsonProperty("parent_id")]
+        [OdooProperty("parent_id")]
         public long? ParentId { get; set; }
 
-        [JsonProperty("category_id")]
+        [OdooProperty("category_id")]
         public long[] CategoryId { get; set; }
 
-        [JsonProperty("create_date")]
+        [OdooProperty("create_date")]
         public DateTime? CreateDate { get; set; }
 
-        [JsonProperty("type")]
+        [OdooProperty("type")]
         public TestPartnerTypeOdooEnum? Type { get; set; }
 
-        [JsonProperty("properties")]
+        [OdooProperty("properties")]
         public string Properties { get; set; }
 
-        [JsonProperty("raw")]
+        [OdooProperty("raw")]
         public object Raw { get; set; }
 
-        [JsonProperty("analytic_distribution")]
+        [OdooProperty("analytic_distribution")]
         public Dictionary<string, double> AnalyticDistribution { get; set; }
 
         [JsonIgnore]

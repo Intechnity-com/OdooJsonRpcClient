@@ -95,9 +95,9 @@ namespace PortaCapena.OdooJsonRpcClient.Models
                 if (!(binding is MemberAssignment memberAssignment) || !(binding.Member is PropertyInfo property))
                     throw new ArgumentException($"Invalid Func - only property assignments are supported ('{binding}')", nameof(expression));
 
-                var odooName = property.GetCustomAttributes<JsonPropertyAttribute>().FirstOrDefault()?.PropertyName;
+                var odooName = OdooPropertyAttributes.GetName(property);
                 if (odooName == null)
-                    throw new ArgumentException($"Invalid Func - property '{typeof(T).Name}.{property.Name}' has no [JsonProperty] attribute with odoo field name", nameof(expression));
+                    throw new ArgumentException($"Invalid Func - property '{typeof(T).Name}.{property.Name}' has no [OdooProperty] / [JsonProperty] attribute with odoo field name", nameof(expression));
 
                 this[odooName] = Evaluate(memberAssignment.Expression);
             }

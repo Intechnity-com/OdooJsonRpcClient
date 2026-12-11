@@ -29,8 +29,6 @@ namespace PortaCapena.OdooJsonRpcClient
         /// </summary>
         private static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(100);
 
-        private static readonly JsonConverter[] RequestConverters = { new IsoDateTimeConverter { DateTimeFormat = OdooConsts.DateTimeFormat } };
-
         /// <summary>
         /// Logged-in user ids, cached per server / database / user name.
         /// </summary>
@@ -452,7 +450,7 @@ namespace PortaCapena.OdooJsonRpcClient
                                     $"Odoo responded with HTTP {(int)response.StatusCode} ({response.ReasonPhrase}) for '{request.Params.Url}'.",
                                     (int)response.StatusCode, ((int)response.StatusCode).ToString());
 
-                            var result = JsonConvert.DeserializeObject<OdooResult<T>>(responseString);
+                            var result = JsonConvert.DeserializeObject<OdooResult<T>>(responseString, OdooJsonSettings.Response);
                             return result ?? OdooResult<T>.FailedResult($"Odoo returned an empty response for '{request.Params.Url}'.");
                         }
                     }
@@ -470,7 +468,7 @@ namespace PortaCapena.OdooJsonRpcClient
 
         private static async Task<HttpResponseMessage> PostAsync(HttpClient httpClient, OdooRequestModel requestModel, CancellationToken cancellationToken)
         {
-            var json = JsonConvert.SerializeObject(requestModel, RequestConverters);
+            var json = JsonConvert.SerializeObject(requestModel, OdooJsonSettings.Request);
 
             using (var message = new HttpRequestMessage(HttpMethod.Post, requestModel.Params.Url))
             {

@@ -156,7 +156,6 @@ namespace PortaCapena.OdooJsonRpcClient.Converters
         {
             var builder = new StringBuilder();
             builder.AppendLine($"[OdooTableName(\"{tableName}\")]");
-            builder.AppendLine($"[JsonConverter(typeof({nameof(OdooModelConverter)}))]");
             builder.AppendLine($"public partial class {ConvertOdooNameToDotNet(tableName)}{OdooModelSuffix} : IOdooModel");
             builder.AppendLine("{");
 
@@ -180,7 +179,7 @@ namespace PortaCapena.OdooJsonRpcClient.Converters
                     builder.AppendLine($"/// </summary>");
                 }
 
-                builder.AppendLine($"[JsonProperty(\"{property.Key}\")]");
+                builder.AppendLine($"[OdooProperty(\"{property.Key}\")]");
                 builder.AppendLine($"public {ConvertToDotNetPropertyTypeName(property, tableName)} {ConvertOdooNameToDotNet(property.Key)} {{ get; set; }}");
             }
             builder.AppendLine("}");
@@ -202,7 +201,6 @@ namespace PortaCapena.OdooJsonRpcClient.Converters
                     builder.AppendLine($"/// </summary>");
                 }
 
-                builder.AppendLine($"[JsonConverter(typeof(StringEnumConverter))]");
                 builder.AppendLine($"public enum {ConvertOdooNameToDotNet(property.Value.String)}{ConvertOdooNameToDotNet(tableName)}{OdooEnumSuffix}");
                 builder.AppendLine("{");
 
