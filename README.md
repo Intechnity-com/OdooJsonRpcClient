@@ -1,4 +1,4 @@
-# OdooJsonRpcClient
+﻿# OdooJsonRpcClient
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Intechnity-com/OdooJsonRpcClient/blob/master/LICENSE.md)
 [![NuGet package](https://img.shields.io/nuget/v/PortaCapena.OdooJsonRpcClient?color=blue&logo=NuGet&label=NuGet%20Package)](https://www.nuget.org/packages/PortaCapena.OdooJsonRpcClient)
@@ -164,7 +164,7 @@ var deleteProductResult = await repository.DeleteAsync(productId);
 Perform any actions on a model. For example use the code below to confirm a sale order and turn it from a quote to an order.
 ```C#    
 var repository = new OdooRepository<SaleOrderOdooModel>(config);                    
-var confirmResult = await repository.ActionAsync("action_confirm", orderId);
+var confirmResult = await repository.ActionAsync<bool>("action_confirm", orderId);
 ```
 
 
@@ -396,7 +396,7 @@ var wizardId = await wizardRepository.CreateAsync(OdooDictionaryModel.Create(() 
     MoveId = invoiceId,
     SendingMethods = new string[0]
 }));
-await wizardRepository.ActionAsync("action_send_and_print", wizardId.Value);
+await wizardRepository.ActionAsync<object>("action_send_and_print", wizardId.Value);
 
 var invoiceRepository = new OdooRepository<AccountMoveOdooModel>(config);
 var invoice = await invoiceRepository.Query().ById(invoiceId).FirstAsync();

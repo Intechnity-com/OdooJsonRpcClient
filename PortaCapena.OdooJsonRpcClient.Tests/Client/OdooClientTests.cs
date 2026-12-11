@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -460,13 +461,38 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Client
             _server.OnObjectCall = r => FakeOdooServer.Result(true);
             var client = _server.CreateClient();
 
-            var result = await client.ActionAsync("sale.order", "action_confirm", 15);
+            var result = await client.ActionAsync<bool>("sale.order", "action_confirm", 15);
 
             result.Succeed.Should().BeTrue();
+            result.Value.Should().BeTrue();
             var call = _server.ObjectCalls.Single();
             call.Model.Should().Be("sale.order");
             call.ModelMethod.Should().Be("action_confirm");
             call.ModelArgs.ToString(Newtonsoft.Json.Formatting.None).Should().Be("[15]");
+        }
+
+        [Fact]
+        public async Task Action_result_is_deserialized_to_given_type()
+        {
+            _server.OnObjectCall = r => FakeOdooServer.Result(new { type = "ir.actions.act_window", res_id = 7 });
+            var client = _server.CreateClient();
+
+            var result = await client.ActionAsync<Dictionary<string, object>>("sale.order", "action_view_invoice", 15);
+
+            result.Succeed.Should().BeTrue();
+            result.Value["type"].Should().Be("ir.actions.act_window");
+            result.Value["res_id"].Should().Be(7L);
+        }
+
+        [Fact]
+        public async Task Action_collection_result_is_deserialized_to_given_type()
+        {
+            _server.OnObjectCall = r => FakeOdooServer.Result(new[] { 3, 4 });
+            var client = _server.CreateClient();
+
+            var result = await client.ActionCollectionAsync<long[]>("res.partner", "copy", new object[] { new long[] { 1, 2 } });
+
+            result.Value.Should().Equal(3, 4);
         }
 
         [Fact]

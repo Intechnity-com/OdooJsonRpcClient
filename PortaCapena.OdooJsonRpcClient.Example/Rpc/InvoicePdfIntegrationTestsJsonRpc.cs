@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -29,11 +29,11 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Rpc
                 .Where(x => x.Name, OdooOperator.EqualsTo, "email_template_edi_invoice")
                 .FirstAsync();
 
-            var email = await new OdooClient(TestConfig).CallMethodAsync("mail.template", "generate_email",
+            var email = await new OdooClient(TestConfig).CallMethodAsync<JObject>("mail.template", "generate_email",
                 new object[] { new[] { template.Value.ResId }, new[] { invoice.Value.Id }, new[] { "report_template", "attachment_ids" } });
 
             email.Succeed.Should().BeTrue(email.Message);
-            var attachment = ((JObject)email.Value)[invoice.Value.Id.ToString()]["attachments"].Single();
+            var attachment = email.Value[invoice.Value.Id.ToString()]["attachments"].Single();
             var pdf = Convert.FromBase64String(attachment[1].Value<string>());
             attachment[0].Value<string>().Should().EndWith(".pdf");
             Encoding.ASCII.GetString(pdf, 0, 5).Should().Be("%PDF-");

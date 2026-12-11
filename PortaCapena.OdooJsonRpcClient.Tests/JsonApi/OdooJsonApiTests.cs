@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -121,7 +121,7 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.JsonApi
             await client.UpdateRangeAsync(OdooDictionaryModel.Create<TestPartnerOdooModel>(x => x.Name, "B"), new long[] { 3, 4 });
             await client.DeleteAsync("test.partner", 5);
             await client.ReadAsync("test.partner", new long[] { 6 }, new OdooQuery { ReturnFields = { "name" } });
-            await client.ActionAsync("sale.order", "action_confirm", 15);
+            await client.ActionAsync<bool>("sale.order", "action_confirm", 15);
             await client.CopyAsync("test.partner", 7, OdooDictionaryModel.Create<TestPartnerOdooModel>(x => x.Name, "Copy"));
 
             _server.ModelCalls.Select(x => $"{x.Method} {x.Body.ToString(Formatting.None)}").Should().Equal(
@@ -154,8 +154,9 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.JsonApi
             _server.OnModelCall = r => FakeOdooJsonApiServer.Value(new[] { 1085 });
             var client = _server.CreateClient();
 
-            await client.CallMethodAsync("res.partner", "message_post", new object[] { new long[] { 1 } }, new Dictionary<string, object> { ["body"] = "Note" });
+            var result = await client.CallMethodAsync<long[]>("res.partner", "message_post", new object[] { new long[] { 1 } }, new Dictionary<string, object> { ["body"] = "Note" });
 
+            result.Value.Should().Equal(1085);
             var call = _server.ModelCalls.Single();
             call.Body.ToString(Formatting.None).Should().Be("{\"body\":\"Note\",\"ids\":[1]}");
         }
@@ -165,8 +166,8 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.JsonApi
         {
             var client = _server.CreateClient();
 
-            var collection = await client.ActionCollectionAsync("res.partner", "message_post", new object[] { new long[] { 1 }, "positional" });
-            var call = await client.CallMethodAsync("res.partner", "message_post", new object[] { new long[] { 1 }, "positional" });
+            var collection = await client.ActionCollectionAsync<object>("res.partner", "message_post", new object[] { new long[] { 1 }, "positional" });
+            var call = await client.CallMethodAsync<object>("res.partner", "message_post", new object[] { new long[] { 1 }, "positional" });
 
             collection.Failed.Should().BeTrue();
             collection.Message.Should().Contain("positional arguments").And.Contain(nameof(OdooClient.CallMethodAsync));
@@ -222,7 +223,7 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.JsonApi
             _server.OnModelCall = r => FakeOdooJsonApiServer.Value(new[] { 1 });
             var client = _server.CreateClient();
 
-            await client.CallMethodAsync("res.partner", "search", new object[] { new object[0] },
+            await client.CallMethodAsync<long[]>("res.partner", "search", new object[] { new object[0] },
                 new Dictionary<string, object> { ["domain"] = new object[] { new object[] { "id", "=", 1 } } });
 
             var call = _server.ModelCalls.Single();

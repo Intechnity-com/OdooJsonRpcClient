@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
 using FluentAssertions;
@@ -42,7 +42,7 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Rpc
                 LocationId = stockLocation.Value.ResId,
                 InventoryQuantity = quantity
             }), new OdooContext { ["inventory_mode"] = true });
-            var apply = await quantRepository.ActionAsync("action_apply_inventory", quantId.Value);
+            var apply = await quantRepository.ActionAsync<object>("action_apply_inventory", quantId.Value);
             var quant = await quantRepository.Query().ById(quantId.Value).Select(x => new { x.Quantity }).FirstAsync();
             var quants = await quantRepository.Query()
                 .Where(x => x.ProductId, OdooOperator.EqualsTo, productId)

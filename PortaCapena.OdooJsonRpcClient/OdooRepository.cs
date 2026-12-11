@@ -135,11 +135,11 @@ namespace PortaCapena.OdooJsonRpcClient
         #endregion
 
         /// <include file='Docs/OdooRepository.xml' path='docs/member[@name="ActionAsync"]/*'/>
-        public Task<OdooResult<object>> ActionAsync(string action, object args, OdooContext context = null)
-            => ActionAsync(action, args, context, CancellationToken.None);
+        public Task<OdooResult<TResult>> ActionAsync<TResult>(string action, object args, OdooContext context = null)
+            => ActionAsync<TResult>(action, args, context, CancellationToken.None);
         /// <include file='Docs/OdooRepository.xml' path='docs/member[@name="ActionAsync"]/*'/>
-        public Task<OdooResult<object>> ActionAsync(string action, object args, OdooContext context, CancellationToken cancellationToken)
-            => OdooClient.ActionAsync(TableName, action, args, context, cancellationToken);
+        public Task<OdooResult<TResult>> ActionAsync<TResult>(string action, object args, OdooContext context, CancellationToken cancellationToken)
+            => OdooClient.ActionAsync<TResult>(TableName, action, args, context, cancellationToken);
 
         /// <summary>
         /// Dictionary models without table name are sent to this repository's table.

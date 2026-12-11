@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- XML documentation of OdooApiProtocol, referenced by <include> tags. -->
 <docs>
 
@@ -18,7 +18,7 @@
       JSON API of Odoo 19+ (called "JSON-2" in Odoo documentation, <c>POST /json/2/&lt;model&gt;/&lt;method&gt;</c>): no login, API key sent as bearer token,
       database in the <c>X-Odoo-Database</c> header, arguments passed by name.
       Put the API key into <see cref="Models.OdooConfig.Password"/>.
-      Positional arguments are not supported by JSON API, so calls that need them (e.g. <see cref="OdooClient.ActionCollectionAsync(string, string, object, Models.OdooContext, System.Threading.CancellationToken)"/>)
+      Positional arguments are not supported by JSON API, so calls that need them (e.g. <see cref="OdooClient.ActionCollectionAsync{T}(string, string, object, Models.OdooContext, System.Threading.CancellationToken)"/>)
       return a failed result - use <see cref="OdooClient.CallMethodAsync"/> with named arguments instead.
     </summary>
   </member>

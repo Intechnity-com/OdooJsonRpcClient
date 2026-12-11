@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Text;
 using System.Threading.Tasks;
 using FluentAssertions;
@@ -32,7 +32,7 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
                 MoveId = invoice.Value.Id,
                 SendingMethods = new string[0]
             }));
-            var print = await wizardRepository.ActionAsync("action_send_and_print", wizard.Value);
+            var print = await wizardRepository.ActionAsync<object>("action_send_and_print", wizard.Value);
             var pdfInvoice = await invoiceRepository.Query()
                 .ById(invoice.Value.Id)
                 .Select(x => new { x.InvoicePdfReportFile })

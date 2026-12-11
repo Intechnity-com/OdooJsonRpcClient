@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -202,7 +202,7 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
                 copy.Succeed.Should().BeTrue(copy.Message);
                 copyId = copy.Value;
 
-                var archive = await client.ActionAsync("res.partner.category", "action_archive", new[] { copyId });
+                var archive = await client.ActionAsync<object>("res.partner.category", "action_archive", new[] { copyId });
                 archive.Succeed.Should().BeTrue(archive.Message);
 
                 var archived = await client.ReadAsync("res.partner.category", new[] { copyId }, new OdooQuery { ReturnFields = { "active" } });
@@ -222,11 +222,11 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
                 .Where(x => x.Name, OdooOperator.EqualsTo, "Test Partner PL"))).Value.Single();
             var body = $"JsonApi note {Guid.NewGuid():N}";
 
-            var posted = await client.CallMethodAsync("res.partner", "message_post", new object[] { new[] { partnerId } },
+            var posted = await client.CallMethodAsync<long[]>("res.partner", "message_post", new object[] { new[] { partnerId } },
                 new Dictionary<string, object> { ["body"] = body, ["message_type"] = "comment", ["subtype_xmlid"] = "mail.mt_note" });
 
             posted.Succeed.Should().BeTrue(posted.Message);
-            var messageId = Convert.ToInt64(((Newtonsoft.Json.Linq.JArray)posted.Value)[0]);
+            var messageId = posted.Value[0];
             await client.DeleteAsync("mail.message", messageId);
         }
 
@@ -235,7 +235,7 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
         {
             var client = new OdooClient(JsonApiTestConfig);
 
-            var result = await client.ActionCollectionAsync("res.partner", "message_post", new object[] { new long[] { 1 }, "body as positional argument" });
+            var result = await client.ActionCollectionAsync<object>("res.partner", "message_post", new object[] { new long[] { 1 }, "body as positional argument" });
 
             result.Failed.Should().BeTrue();
             result.Message.Should().Contain("positional arguments").And.Contain(nameof(OdooClient.CallMethodAsync));

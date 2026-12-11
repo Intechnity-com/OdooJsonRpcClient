@@ -190,26 +190,26 @@ namespace PortaCapena.OdooJsonRpcClient
         #region Action
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="ActionAsync"]/*'/>
-        public async Task<OdooResult<object>> ActionAsync(string tableName, string action, object param, OdooContext context = null, CancellationToken cancellationToken = default)
+        public async Task<OdooResult<T>> ActionAsync<T>(string tableName, string action, object param, OdooContext context = null, CancellationToken cancellationToken = default)
         {
-            return await ExecuteAsync<object>(uid => OdooRequestModel.Action(Config, uid, tableName, action, param, SelectContext(context)), cancellationToken).ConfigureAwait(false);
+            return await ExecuteAsync<T>(uid => OdooRequestModel.Action(Config, uid, tableName, action, param, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="ActionAsync.Static"]/*'/>
-        public static async Task<OdooResult<object>> ActionAsync(OdooConfig odooConfig, int userUid, string tableName, string action, object model, OdooContext context = null, CancellationToken cancellationToken = default)
+        public static async Task<OdooResult<T>> ActionAsync<T>(OdooConfig odooConfig, int userUid, string tableName, string action, object model, OdooContext context = null, CancellationToken cancellationToken = default)
         {
             var request = OdooRequestModel.Action(odooConfig, userUid, tableName, action, model, context);
-            return await SendAsync<object>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
+            return await SendAsync<T>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
         }
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="ActionCollectionAsync"]/*'/>
-        public async Task<OdooResult<object>> ActionCollectionAsync(string tableName, string action, object param, OdooContext context = null, CancellationToken cancellationToken = default)
+        public async Task<OdooResult<T>> ActionCollectionAsync<T>(string tableName, string action, object param, OdooContext context = null, CancellationToken cancellationToken = default)
         {
-            return await ExecuteAsync<object>(uid => OdooRequestModel.ActionCollection(Config, uid, tableName, action, param, SelectContext(context)), cancellationToken).ConfigureAwait(false);
+            return await ExecuteAsync<T>(uid => OdooRequestModel.ActionCollection(Config, uid, tableName, action, param, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="ActionCollectionAsync.Static"]/*'/>
-        public static async Task<OdooResult<object>> ActionCollectionAsync(OdooConfig odooConfig, int userUid, string tableName, string action, object model, OdooContext context = null, CancellationToken cancellationToken = default)
+        public static async Task<OdooResult<T>> ActionCollectionAsync<T>(OdooConfig odooConfig, int userUid, string tableName, string action, object model, OdooContext context = null, CancellationToken cancellationToken = default)
         {
             var request = OdooRequestModel.ActionCollection(odooConfig, userUid, tableName, action, model, context);
-            return await SendAsync<object>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
+            return await SendAsync<T>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
         }
 
         #endregion
@@ -706,9 +706,9 @@ namespace PortaCapena.OdooJsonRpcClient
         #region Call method with named arguments
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="CallMethodAsync"]/*'/>
-        public async Task<OdooResult<object>> CallMethodAsync(string tableName, string method, object[] args, Dictionary<string, object> kwargs = null, OdooContext context = null, CancellationToken cancellationToken = default)
+        public async Task<OdooResult<T>> CallMethodAsync<T>(string tableName, string method, object[] args, Dictionary<string, object> kwargs = null, OdooContext context = null, CancellationToken cancellationToken = default)
         {
-            return await ExecuteAsync<object>(uid => OdooRequestModel.Call(Config, uid, tableName, method, args, kwargs, SelectContext(context)), cancellationToken).ConfigureAwait(false);
+            return await ExecuteAsync<T>(uid => OdooRequestModel.Call(Config, uid, tableName, method, args, kwargs, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
 
         #endregion

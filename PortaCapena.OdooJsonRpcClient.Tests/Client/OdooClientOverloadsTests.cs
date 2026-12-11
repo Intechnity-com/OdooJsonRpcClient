@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Net.Http;
 using System.Threading;
@@ -131,7 +131,7 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Client
         {
             var client = _server.CreateClient();
 
-            await client.ActionCollectionAsync("mail.thread", "message_post", new object[] { new long[] { 1 }, "hello" });
+            await client.ActionCollectionAsync<object>("mail.thread", "message_post", new object[] { new long[] { 1 }, "hello" });
 
             var call = _server.ObjectCalls.Single();
             call.ModelMethod.Should().Be("message_post");

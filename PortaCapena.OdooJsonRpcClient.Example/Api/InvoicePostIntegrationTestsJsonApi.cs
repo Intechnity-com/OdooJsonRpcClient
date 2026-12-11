@@ -1,4 +1,4 @@
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using FluentAssertions;
 using PortaCapena.OdooJsonRpcClient.Consts;
 using PortaCapena.OdooJsonRpcClient.Models;
@@ -29,7 +29,7 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
             {
                 var draft = await repository.Query().ById(invoiceId.Value).Select(x => new { x.State }).FirstAsync();
 
-                var post = await repository.ActionAsync("action_post", invoiceId.Value);
+                var post = await repository.ActionAsync<object>("action_post", invoiceId.Value);
                 var posted = await repository.Query().ById(invoiceId.Value).Select(x => new { x.State, x.Name }).FirstAsync();
 
                 invoiceId.Succeed.Should().BeTrue(invoiceId.Message);
@@ -40,7 +40,7 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
             }
             finally
             {
-                await repository.ActionAsync("button_draft", invoiceId.Value);
+                await repository.ActionAsync<object>("button_draft", invoiceId.Value);
                 await repository.DeleteAsync(invoiceId.Value);
             }
         }

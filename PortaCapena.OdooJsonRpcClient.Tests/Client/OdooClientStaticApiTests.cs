@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Net.Http;
 using System.Threading.Tasks;
 using FluentAssertions;
@@ -41,8 +41,8 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Client
                 (await OdooClient.UpdateRangeAsync(Unreachable, 1, dictionary, new long[] { 1 })).Failed,
                 (await OdooClient.DeleteAsync(Unreachable, 1, "res.partner", 1)).Failed,
                 (await OdooClient.DeleteRangeAsync(Unreachable, 1, "res.partner", new long[] { 1 })).Failed,
-                (await OdooClient.ActionAsync(Unreachable, 1, "res.partner", "action_archive", 1)).Failed,
-                (await OdooClient.ActionCollectionAsync(Unreachable, 1, "res.partner", "action_archive", new object[] { 1 })).Failed,
+                (await OdooClient.ActionAsync<object>(Unreachable, 1, "res.partner", "action_archive", 1)).Failed,
+                (await OdooClient.ActionCollectionAsync<object>(Unreachable, 1, "res.partner", "action_archive", new object[] { 1 })).Failed,
                 (await OdooClient.GetModelAsync(Unreachable, 1, "res.partner")).Failed,
                 (await OdooClient.CallAndDeserializeAsync<object>(OdooRequestModel.Version(Unreachable))).Failed,
                 (await OdooClient.GetDatabasesAsync(Unreachable)).Failed,
