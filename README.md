@@ -142,6 +142,12 @@ var invoices = await repository.Query()
 ```
 `Any` with one condition works in every Odoo version. `Any` with more conditions, `!Any` and `All` need Odoo 17+.
 
+Large sets can be read page by page, without loading all records into memory (Odoo error throws `OdooRequestException`):
+```C#
+await foreach (var product in repository.Query().Where(x => x.Active).AsAsyncEnumerable(pageSize: 500))
+    Console.WriteLine(product.Name);
+```
+
 Conditions can also be given with `OdooOperator`:
 ```C#
   var products = await repository.Query()

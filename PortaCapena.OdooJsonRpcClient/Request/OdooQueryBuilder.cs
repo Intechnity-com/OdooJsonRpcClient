@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using PortaCapena.OdooJsonRpcClient.Consts;
@@ -271,6 +272,52 @@ namespace PortaCapena.OdooJsonRpcClient.Request
         public Task<OdooResult<long>> CountAsync(CancellationToken cancellationToken = default)
         {
             return State.Client.GetCountAsync<T>(State.Query, State.Context, cancellationToken);
+        }
+
+        /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="AsAsyncEnumerable"]/*'/>
+        public async IAsyncEnumerable<T> AsAsyncEnumerable(int pageSize = 100, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            if (pageSize <= 0)
+                throw new ArgumentOutOfRangeException(nameof(pageSize), pageSize, "Page size must be greater than 0.");
+
+            // without own order pages go by id (id > last id), so records added or removed meanwhile do not shift pages
+            var byId = string.IsNullOrWhiteSpace(State.Query.Order);
+            var remaining = State.Query.Limit;
+            var offset = State.Query.Offset ?? 0;
+            long? lastId = null;
+
+            while (remaining != 0)
+            {
+                var query = State.CreateQuery(Math.Min(pageSize, remaining ?? int.MaxValue));
+                query.Offset = offset;
+                if (byId)
+                {
+                    query.Order = "id ASC";
+                    if (lastId.HasValue)
+                    {
+                        query.Filters = new OdooFilter();
+                        query.Filters.AddRange(State.Query.Filters);
+                        query.Filters.Add(new object[] { "id", OdooOperator.GreaterThan.Description(), lastId.Value });
+                        query.Offset = null;
+                    }
+                }
+
+                var page = await State.ReadAsync(query, true, cancellationToken).ConfigureAwait(false);
+                // the client returns cancellation as a failed result - a stream throws it like other async streams
+                cancellationToken.ThrowIfCancellationRequested();
+                if (page.Failed)
+                    throw new OdooRequestException(page.Error);
+
+                foreach (var item in page.Value)
+                    yield return item;
+
+                if (page.Value.Length < query.Limit)
+                    yield break;
+
+                offset += page.Value.Length;
+                remaining -= page.Value.Length;
+                lastId = page.Value.Last().Id;
+            }
         }
 
         /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="AnyAsync"]/*'/>
