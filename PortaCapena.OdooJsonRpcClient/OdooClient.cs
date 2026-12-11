@@ -466,12 +466,13 @@ namespace PortaCapena.OdooJsonRpcClient
             }
         }
 
-        private static async Task<HttpResponseMessage> PostAsync(HttpClient httpClient, OdooRequestModel requestModel, CancellationToken cancellationToken)
+        private static Task<HttpResponseMessage> PostAsync(HttpClient httpClient, OdooRequestModel requestModel, CancellationToken cancellationToken)
         {
             var json = JsonConvert.SerializeObject(requestModel, OdooJsonSettings.Request);
 
-            using (var message = new HttpRequestMessage(HttpMethod.Post, requestModel.Params.Url))
+            return OdooRequestRetry.SendAsync(httpClient, requestModel, () =>
             {
+                var message = new HttpRequestMessage(HttpMethod.Post, requestModel.Params.Url);
                 message.Content = new StringContent(json, Encoding.UTF8, "application/json");
                 message.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 message.Headers.ExpectContinue = false;
@@ -480,8 +481,8 @@ namespace PortaCapena.OdooJsonRpcClient
                 if (!string.IsNullOrEmpty(basicAuthentication))
                     message.Headers.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes(basicAuthentication)));
 
-                return await httpClient.SendAsync(message, cancellationToken).ConfigureAwait(false);
-            }
+                return message;
+            }, cancellationToken);
         }
 
         private static HttpClient CreateDefaultHttpClient()

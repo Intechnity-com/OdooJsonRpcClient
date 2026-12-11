@@ -101,4 +101,17 @@ var config = new OdooConfig("https://my-company.odoo.com", "my-db", "admin", "ap
     </summary>
   </member>
 
+  <member name="RetryCount">
+    <summary>
+      How many times a read request (search, read, count, fields, login...) is repeated when the connection breaks
+      before Odoo answers, e.g. when the server closed a kept-alive connection. Default 1; 0 turns retries off.
+      Writes (create, write, unlink, actions, <c>CallMethodAsync</c> of other methods) are never repeated,
+      timeouts and Odoo errors are returned without retry.
+    </summary>
+  </member>
+
+  <member name="RetryDelay">
+    <summary>Wait before repeating a read request after a connection error (<see cref="RetryCount"/>). Default 100 ms.</summary>
+  </member>
+
 </docs>
