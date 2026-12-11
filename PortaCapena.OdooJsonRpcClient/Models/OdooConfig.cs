@@ -24,6 +24,12 @@ namespace PortaCapena.OdooJsonRpcClient.Models
         /// <include file='../Docs/OdooConfig.xml' path='docs/member[@name="Protocol"]/*'/>
         public Consts.OdooApiProtocol Protocol { get; } = Consts.OdooApiProtocol.JsonRpc;
 
+        /// <include file='../Docs/OdooConfig.xml' path='docs/member[@name="RetryCount"]/*'/>
+        public int RetryCount { get; set; } = 1;
+
+        /// <include file='../Docs/OdooConfig.xml' path='docs/member[@name="RetryDelay"]/*'/>
+        public TimeSpan RetryDelay { get; set; } = TimeSpan.FromMilliseconds(100);
+
 
         /// <include file='../Docs/OdooConfig.xml' path='docs/member[@name="ctor"]/*'/>
         public OdooConfig(string apiUrl, string dbName, string userName, string password, TimeSpan timeout = default(TimeSpan), Consts.OdooApiProtocol protocol = Consts.OdooApiProtocol.JsonRpc)

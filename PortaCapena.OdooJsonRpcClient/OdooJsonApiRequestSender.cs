@@ -37,8 +37,7 @@ namespace PortaCapena.OdooJsonRpcClient
                     timeoutCts.CancelAfter(timeout);
                     try
                     {
-                        using (var message = CreateHttpRequest(call, request.Config))
-                        using (var response = await httpClient.SendAsync(message, timeoutCts.Token).ConfigureAwait(false))
+                        using (var response = await OdooRequestRetry.SendAsync(httpClient, request, () => CreateHttpRequest(call, request.Config), timeoutCts.Token).ConfigureAwait(false))
                         {
                             var body = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
 

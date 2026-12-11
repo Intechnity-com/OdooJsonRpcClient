@@ -24,5 +24,6 @@
         public const string Copy = "copy";
         public const string DefaultGet = "default_get";
         public const string CheckAccessRights = "check_access_rights";
+        public const string ContextGet = "context_get";
     }
 }

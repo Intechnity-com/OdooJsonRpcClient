@@ -49,14 +49,14 @@ namespace PortaCapena.OdooJsonRpcClient.Request
             var service = request.Params.Service;
             var method = request.Params.Method;
 
-            if (service == "common" && method == "version")
+            if (service == OdooService.Common && method == OdooServiceMethod.Version)
                 return new OdooJsonApiRequest { HttpMethod = System.Net.Http.HttpMethod.Get, Url = config.ApiUrl + "/web/version", Answer = OdooJsonApiAnswer.Version };
 
             // JSON API has no login - the API key identifies the user
-            if (service == "common" && method == "login")
+            if (service == OdooService.Common && method == OdooServiceMethod.Login)
                 return new OdooJsonApiRequest { Url = config.ApiUrl + "/json/2/res.users/context_get", Body = new Dictionary<string, object>(), Answer = OdooJsonApiAnswer.UserId };
 
-            if (service == "db" && method == "list")
+            if (service == OdooService.Db && method == OdooServiceMethod.List)
                 return new OdooJsonApiRequest
                 {
                     Url = config.ApiUrl + "/web/database/list",
@@ -64,7 +64,7 @@ namespace PortaCapena.OdooJsonRpcClient.Request
                     JsonRpcEnvelope = true
                 };
 
-            if (service == "object" && (method == "execute_kw" || method == "execute"))
+            if (service == OdooService.Object && (method == OdooServiceMethod.ExecuteKw || method == OdooServiceMethod.Execute))
                 return MapModelMethod(request.Params, config.ApiUrl);
 
             return new OdooJsonApiRequest { Error = $"JSON API does not support '{service}.{method}'." };
@@ -79,10 +79,10 @@ namespace PortaCapena.OdooJsonRpcClient.Request
             var args = requestParams.Args;
             var model = (string)args[3];
             var method = (string)args[4];
-            var positional = requestParams.Method == "execute_kw"
+            var positional = requestParams.Method == OdooServiceMethod.ExecuteKw
                 ? (args.Length > 5 ? ToList(args[5]) : new List<object>())
                 : args.Skip(5).ToList();
-            var kwargs = requestParams.Method == "execute_kw" && args.Length > 6 ? args[6] as IDictionary<string, object> : null;
+            var kwargs = requestParams.Method == OdooServiceMethod.ExecuteKw && args.Length > 6 ? args[6] as IDictionary<string, object> : null;
 
             var body = kwargs == null ? new Dictionary<string, object>() : new Dictionary<string, object>(kwargs);
             var call = new OdooJsonApiRequest { Url = $"{apiUrl}/json/2/{model}/{method}", Body = body };
