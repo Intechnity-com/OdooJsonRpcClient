@@ -54,6 +54,12 @@ var model = OdooModelMapper.GetDotNetModel(tableName, modelResult.Value);
 Method `GetModelAsync` returns model with odoo specification.
 Method `GetDotNetModel()` from class `OdooModelMapper` returns string of class declaration that U can create and paste to Your project. Please don't use the models from the example project. Models are different depending on odoo version and added extensions.
 
+Models can also be generated to files with the `odoo-models` tool (package `OdooJsonRpcClient.Tool`):
+```bash
+dotnet tool install --global OdooJsonRpcClient.Tool
+odoo-models --url http://localhost:8069 --db my-db --user admin --password admin --model product.product --model res.partner --output Models --namespace MyApp.Odoo
+```
+
 ```
 [OdooTable("product.product")]
 public class OdooProductProduct : IOdooModel
