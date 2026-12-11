@@ -118,11 +118,10 @@ var repository = new OdooRepository<ProductProductOdooModel>(config);
 var products = await repository.Query().ToListAsync();
 ```
 
-In Repository U can use `OdooQueryBuilder` to create queries. 
+In Repository U can use `OdooQueryBuilder` to create queries. `Where` takes a C# condition, translated to Odoo domain:
 ```C#
   var products = await repository.Query()
-                .Where(x => x.Name, OdooOperator.EqualsTo, "test product name")
-                .Where(x => x.WriteDate, OdooOperator.GreaterThanOrEqualTo, new DateTime(2020, 12, 2))
+                .Where(x => x.Name == "test product name" && x.WriteDate >= new DateTime(2020, 12, 2))
                 .Select(x => new
                 {
                     x.Name,
@@ -131,6 +130,23 @@ In Repository U can use `OdooQueryBuilder` to create queries.
                 })
                 .OrderByDescending(x => x.Id)
                 .Take(10)
+                .ToListAsync();
+```
+
+```C#
+var invoices = await repository.Query()
+               .Where(x => x.State == "posted" && (x.AmountTotal > 100 || x.Partner.Country.Code == "PL"))
+               .Where(x => ids.Contains(x.Id) && x.Name.StartsWith("INV"))
+               .Where(x => x.InvoiceLines.Any(l => l.PriceUnit > 1000))
+               .ToListAsync();
+```
+`Any` with one condition works in every Odoo version. `Any` with more conditions, `!Any` and `All` need Odoo 17+.
+
+Conditions can also be given with `OdooOperator`:
+```C#
+  var products = await repository.Query()
+                .Where(x => x.Name, OdooOperator.EqualsTo, "test product name")
+                .Where(x => x.WriteDate, OdooOperator.GreaterThanOrEqualTo, new DateTime(2020, 12, 2))
                 .ToListAsync();
 ```
 
@@ -176,7 +192,7 @@ var confirmResult = await repository.ActionAsync<bool>("action_confirm", orderId
 Filter by fields of related records through navigation properties (`[OdooInclude]`, see below), at any depth:
 ```C#
 var invoices = await repository.Query()
-               .Where(x => x.Partner.Country.Code, OdooOperator.EqualsTo, "BE") // partner_id.country_id.code
+               .Where(x => x.Partner.Country.Code == "BE") // partner_id.country_id.code
                .ToListAsync();
 ```
 
@@ -239,7 +255,7 @@ Include reads only fields of the related model class (`SelectSimplifiedModel`). 
 Calculated in Odoo (`read_group`), without reading records:
 ```C#
 var total = await repository.Query()
-               .Where(x => x.State, OdooOperator.EqualsTo, "posted")
+               .Where(x => x.State == "posted")
                .SumAsync(x => x.AmountTotal);          // also AverageAsync, MinAsync, MaxAsync
 
 var perCustomer = await repository.Query()

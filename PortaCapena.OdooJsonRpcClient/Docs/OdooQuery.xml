@@ -116,6 +116,20 @@
     <exception cref="System.ArgumentException">Expression does not select a property with <c>[OdooProperty]</c>, or goes through a property without <c>[OdooInclude]</c>.</exception>
   </member>
 
+  <member name="Where.Predicate">
+    <summary>
+      Adds a C# condition translated to Odoo domain, e.g.
+      <c>Where(x =&gt; x.State == "posted" &amp;&amp; (x.AmountTotal &gt; 100 || x.Partner.Country.Code == "PL"))</c>.
+      Supports <c>&amp;&amp;</c>, <c>||</c>, <c>!</c>, comparisons, <c>null</c> (empty Odoo value), string <c>Contains</c> / <c>StartsWith</c> / <c>EndsWith</c>,
+      <c>ids.Contains(x.Id)</c>, <c>x.TagIds.Contains(id)</c> and related records: <c>x.InvoiceLines.Any(l =&gt; l.PriceUnit &gt; 100)</c>, <c>All(...)</c>.
+      <c>Any</c> with one condition works in every Odoo version; <c>Any</c> with more conditions, <c>!Any</c> and <c>All</c> need Odoo 17+.
+      Conditions added by several <c>Where</c> calls are joined with AND.
+    </summary>
+    <param name="predicate">Condition on <typeparamref name="T"/>; values are read when <c>Where</c> is called.</param>
+    <exception cref="System.NotSupportedException">Condition can not be translated to Odoo domain.</exception>
+    <exception cref="System.ArgumentException">Property without <c>[OdooProperty]</c>, or path through a property without <c>[OdooInclude]</c>.</exception>
+  </member>
+
   <member name="Where.ForeignKeyLevel1">
     <summary>
       Adds condition on a field of a related record (many2one), e.g. partners from Poland:

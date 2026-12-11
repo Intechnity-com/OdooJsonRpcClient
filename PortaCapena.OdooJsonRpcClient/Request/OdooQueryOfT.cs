@@ -71,6 +71,12 @@ namespace PortaCapena.OdooJsonRpcClient.Request
             Filters.Add(new OdooFilter { OdooExpressionMapper.GetOdooPropertyPath(expression), odooOperator.Description(), value });
             return this;
         }
+        /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="Where.Predicate"]/*'/>
+        public OdooQuery<T> Where(Expression<Func<T, bool>> predicate)
+        {
+            Filters.AddRange(OdooWhereExpressionMapper.ToFilter(predicate));
+            return this;
+        }
 
         /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="Where.ForeignKeyLevel1"]/*'/>
         public OdooQuery<T> Where<TForeignKeyLevel1>(Expression<Func<T, long>> expression, Expression<Func<TForeignKeyLevel1, object>> expressionForeignKeyLevel1, OdooOperator odooOperator, object value) where TForeignKeyLevel1 : IOdooModel, new()
