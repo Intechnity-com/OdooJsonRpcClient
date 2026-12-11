@@ -60,8 +60,11 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Client
         {
             var repository = CreateRepository();
 
-            await repository.ActionAsync("action_archive", new long[] { 1 });
+            _server.OnObjectCall = r => FakeOdooServer.Result(true);
 
+            var result = await repository.ActionAsync<bool>("action_archive", new long[] { 1 });
+
+            result.Value.Should().BeTrue();
             var call = _server.ObjectCalls.Single();
             call.Model.Should().Be("test.partner");
             call.ModelMethod.Should().Be("action_archive");

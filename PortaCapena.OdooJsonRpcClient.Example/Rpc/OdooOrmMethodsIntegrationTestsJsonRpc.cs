@@ -209,8 +209,8 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Rpc
             var body = $"Note {Guid.NewGuid():N}";
             var kwargs = new System.Collections.Generic.Dictionary<string, object> { ["body"] = body, ["message_type"] = "comment", ["subtype_xmlid"] = "mail.mt_note" };
 
-            var posted = await client.CallMethodAsync("res.partner", "message_post", new object[] { new[] { partnerId } }, kwargs);
-            var messageId = Convert.ToInt64(posted.Value);
+            var posted = await client.CallMethodAsync<long>("res.partner", "message_post", new object[] { new[] { partnerId } }, kwargs);
+            var messageId = posted.Value;
             try
             {
                 posted.Succeed.Should().BeTrue(posted.Message);
@@ -231,7 +231,7 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Rpc
         {
             var client = new OdooClient(TestConfig);
 
-            var result = await client.CallMethodAsync("res.partner", "name_search", null, new System.Collections.Generic.Dictionary<string, object> { ["not_existing_argument"] = 1 });
+            var result = await client.CallMethodAsync<object>("res.partner", "name_search", null, new System.Collections.Generic.Dictionary<string, object> { ["not_existing_argument"] = 1 });
 
             result.Failed.Should().BeTrue();
         }

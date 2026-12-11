@@ -211,9 +211,9 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
             var body = $"Note {Guid.NewGuid():N}";
             var kwargs = new System.Collections.Generic.Dictionary<string, object> { ["body"] = body, ["message_type"] = "comment", ["subtype_xmlid"] = "mail.mt_note" };
 
-            var posted = await client.CallMethodAsync("res.partner", "message_post", new object[] { new[] { partnerId } }, kwargs);
+            var posted = await client.CallMethodAsync<long[]>("res.partner", "message_post", new object[] { new[] { partnerId } }, kwargs);
             // JSON API returns the created message as a list of ids
-            var messageId = ((JArray)posted.Value).Single().Value<long>();
+            var messageId = posted.Value.Single();
             try
             {
                 posted.Succeed.Should().BeTrue(posted.Message);
@@ -234,7 +234,7 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
         {
             var client = new OdooClient(JsonApiTestConfig);
 
-            var result = await client.CallMethodAsync("res.partner", "name_search", null, new System.Collections.Generic.Dictionary<string, object> { ["not_existing_argument"] = 1 });
+            var result = await client.CallMethodAsync<object>("res.partner", "name_search", null, new System.Collections.Generic.Dictionary<string, object> { ["not_existing_argument"] = 1 });
 
             result.Failed.Should().BeTrue();
         }

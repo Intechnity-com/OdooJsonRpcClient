@@ -428,7 +428,7 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Rpc
             var id = (await repository.CreateAsync(new OdooDictionaryModel { ["name"] = UniqueName("Action") })).Value;
             try
             {
-                var action = await repository.ActionAsync("action_archive", new[] { id });
+                var action = await repository.ActionAsync<object>("action_archive", new[] { id });
                 action.Succeed.Should().BeTrue(action.Message);
 
                 var record = await repository.Query().ById(id).WithContext("active_test", false).FirstAsync();
@@ -454,7 +454,7 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Rpc
             });
             orderId.Succeed.Should().BeTrue(orderId.Message);
 
-            var confirm = await client.ActionAsync("sale.order", "action_confirm", new[] { orderId.Value });
+            var confirm = await client.ActionAsync<object>("sale.order", "action_confirm", new[] { orderId.Value });
             confirm.Succeed.Should().BeTrue(confirm.Message);
 
             var order = await client.GetAsync("sale.order", OdooQuery<IntegrationPartnerOdooModel>.Create().ById(orderId.Value).Select("state", "amount_total"));

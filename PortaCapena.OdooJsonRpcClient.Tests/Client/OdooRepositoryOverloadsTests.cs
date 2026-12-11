@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using FluentAssertions;
@@ -31,7 +31,7 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Client
             await repository.DeleteAsync(new TestPartnerOdooModel { Id = 1 }, null, token);
             await repository.DeleteAsync(2, null, token);
             await repository.DeleteRangeAsync(new[] { new TestPartnerOdooModel { Id = 3 } }, null, token);
-            await repository.ActionAsync("action_archive", new long[] { 4 }, null, token);
+            await repository.ActionAsync<object>("action_archive", new long[] { 4 }, null, token);
 
             _server.ObjectCalls.Should().HaveCount(12).And.OnlyContain(x => x.Model == "test.partner");
             _server.ObjectCalls.Select(x => x.ModelMethod).Should().Equal(

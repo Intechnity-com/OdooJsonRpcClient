@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -286,9 +286,9 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Client
             var client = _server.CreateClient(context: new OdooContext("pl_PL"));
             var kwargs = new Dictionary<string, object> { ["body"] = "Note", ["message_type"] = "comment" };
 
-            var result = await client.CallMethodAsync("res.partner", "message_post", new object[] { new long[] { 1 } }, kwargs);
+            var result = await client.CallMethodAsync<long>("res.partner", "message_post", new object[] { new long[] { 1 } }, kwargs);
 
-            result.Value.Should().Be(1085L);
+            result.Value.Should().Be(1085);
             var call = _server.ObjectCalls.Single();
             call.Model.Should().Be("res.partner");
             call.ModelMethod.Should().Be("message_post");
@@ -304,7 +304,7 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Client
             _server.OnObjectCall = r => FakeOdooServer.Result(new { uid = 7 });
             var client = _server.CreateClient();
 
-            var result = await client.CallMethodAsync("res.users", "context_get", null);
+            var result = await client.CallMethodAsync<object>("res.users", "context_get", null);
 
             result.Succeed.Should().BeTrue();
             var call = _server.ObjectCalls.Single();
@@ -318,7 +318,7 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Client
             _server.OnObjectCall = r => FakeOdooServer.Error("builtins.TypeError", "message_post() got an unexpected keyword argument 'x'");
             var client = _server.CreateClient();
 
-            var result = await client.CallMethodAsync("res.partner", "message_post", new object[] { new long[] { 1 } }, new Dictionary<string, object> { ["x"] = 1 });
+            var result = await client.CallMethodAsync<object>("res.partner", "message_post", new object[] { new long[] { 1 } }, new Dictionary<string, object> { ["x"] = 1 });
 
             result.Failed.Should().BeTrue();
             result.Error.Data.Message.Should().Contain("unexpected keyword argument");
