@@ -12,7 +12,7 @@ using PortaCapena.OdooJsonRpcClient.Result;
 namespace PortaCapena.OdooJsonRpcClient.Request
 {
     /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="OdooQueryBuilder"]/*'/>
-    public class OdooQueryBuilder<T> where T : IOdooModel, new()
+    public class OdooQueryBuilder<T> where T : class, IOdooModel, new()
     {
         internal readonly OdooQueryBuilderState<T> State;
 

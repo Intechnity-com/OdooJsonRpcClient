@@ -6,7 +6,7 @@ using PortaCapena.OdooJsonRpcClient.Models;
 namespace PortaCapena.OdooJsonRpcClient.Request
 {
     /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="OdooIncludableQueryBuilder"]/*'/>
-    public class OdooIncludableQueryBuilder<T, TProperty> : OdooQueryBuilder<T> where T : IOdooModel, new() where TProperty : IOdooModel, new()
+    public class OdooIncludableQueryBuilder<T, TProperty> : OdooQueryBuilder<T> where T : class, IOdooModel, new() where TProperty : IOdooModel, new()
     {
         private readonly OdooInclude _include;
 

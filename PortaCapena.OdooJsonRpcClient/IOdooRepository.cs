@@ -6,7 +6,7 @@ using PortaCapena.OdooJsonRpcClient.Result;
 namespace PortaCapena.OdooJsonRpcClient
 {
     /// <include file='Docs/OdooRepository.xml' path='docs/member[@name="IOdooRepository"]/*'/>
-    public interface IOdooRepository<T> where T : IOdooModel, new()
+    public interface IOdooRepository<T> where T : class, IOdooModel, new()
     {
         /// <include file='Docs/OdooRepository.xml' path='docs/member[@name="Query"]/*'/>
         OdooQueryBuilder<T> Query();

@@ -11,7 +11,7 @@ using PortaCapena.OdooJsonRpcClient.Result;
 namespace PortaCapena.OdooJsonRpcClient
 {
     /// <include file='Docs/OdooRepository.xml' path='docs/member[@name="OdooRepository"]/*'/>
-    public class OdooRepository<T> : IOdooRepository<T> where T : IOdooModel, new()
+    public class OdooRepository<T> : IOdooRepository<T> where T : class, IOdooModel, new()
     {
         /// <include file='Docs/OdooRepository.xml' path='docs/member[@name="TableName"]/*'/>
         public string TableName { get; }
