@@ -1,4 +1,4 @@
-# Odoo 15 instance for integration tests (PortaCapena.OdooJsonRpcClient.Example) - JSON-RPC API.
+# Odoo 15 instance for integration tests (OdooJsonRpcClient.Example) - JSON-RPC API.
 # Matches RequestTestBase.TestConfig: http://localhost:8069, db "db-test", admin / admin.
 #
 #   docker compose -f docker/odoo15/docker-compose.yml up -d        # start (first run initializes the database, takes a few minutes)

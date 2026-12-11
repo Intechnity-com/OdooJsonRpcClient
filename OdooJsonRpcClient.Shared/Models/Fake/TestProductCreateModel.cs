@@ -1,0 +1,27 @@
+using OdooJsonRpcClient.Attributes;
+using OdooJsonRpcClient.Models;
+
+namespace OdooJsonRpcClient.Shared.Models.Fake
+{
+    /// <summary>
+    /// Create model with library attributes only - no Newtonsoft attributes nor usings.
+    /// </summary>
+    [OdooTable("test.product")]
+    public class TestProductCreateModel : IOdooCreateModel
+    {
+        [OdooProperty("name")]
+        public string Name { get; set; }
+
+        [OdooProperty("type")]
+        public TestProductTypeOdooEnum Type { get; set; }
+
+        [OdooProperty("partner_id")]
+        public long? PartnerId { get; set; }
+
+        [OdooProperty("description", IgnoreNull = true)]
+        public string Description { get; set; }
+
+        [OdooIgnore]
+        public string Note { get; set; }
+    }
+}

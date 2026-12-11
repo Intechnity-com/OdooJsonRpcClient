@@ -1,8 +1,8 @@
 ﻿# OdooJsonRpcClient
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Intechnity-com/OdooJsonRpcClient/blob/master/LICENSE.md)
-[![NuGet package](https://img.shields.io/nuget/v/PortaCapena.OdooJsonRpcClient?color=blue&logo=NuGet&label=NuGet%20Package)](https://www.nuget.org/packages/PortaCapena.OdooJsonRpcClient)
-[![Nuget](https://img.shields.io/nuget/dt/PortaCapena.OdooJsonRpcClient?logo=NuGet&label=Downloads)](https://www.nuget.org/packages/PortaCapena.OdooJsonRpcClient)
+[![NuGet package](https://img.shields.io/nuget/v/OdooJsonRpcClient?color=blue&logo=NuGet&label=NuGet%20Package)](https://www.nuget.org/packages/OdooJsonRpcClient)
+[![Nuget](https://img.shields.io/nuget/dt/OdooJsonRpcClient?logo=NuGet&label=Downloads)](https://www.nuget.org/packages/OdooJsonRpcClient)
 [![example workflow](https://github.com/Intechnity-com/OdooJsonRpcClient/actions/workflows/pr_build.yml/badge.svg?branch=master&event=push)](https://github.com/Intechnity-com/OdooJsonRpcClient/actions/workflows/pr_build.yml)
 [![example workflow](https://github.com/Intechnity-com/OdooJsonRpcClient/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/Intechnity-com/OdooJsonRpcClient/actions/workflows/codeql-analysis.yml)
 ![badge](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Intechnity-com/OdooJsonRpcClient/badges/code-coverage.json)
@@ -13,10 +13,10 @@ OdooJsonRpcClient is a C# library (.NET Standard) for communication with Odoo.
 ## Installation
 
 Use the package manager console, nuget package manager or check on
-[NuGet.org](https://www.nuget.org/packages/PortaCapena.OdooJsonRpcClient/)
+[NuGet.org](https://www.nuget.org/packages/OdooJsonRpcClient/)
 
 ```bash
-Install-Package PortaCapena.OdooJsonRpcClient
+Install-Package OdooJsonRpcClient
 ```
 
 
@@ -273,6 +273,15 @@ foreach (var group in perCustomer.Value)
 ```
 
 
+### Dependency injection
+Package `OdooJsonRpcClient.DependencyInjection` registers the client and repositories of every model, with `HttpClient` from `IHttpClientFactory`:
+```C#
+services.AddOdooClient(new OdooConfig(url, db, user, password));
+
+public InvoiceService(IOdooRepository<AccountMoveOdooModel> invoices) { }
+```
+
+
 
 
 
@@ -454,13 +463,17 @@ var pdf = Convert.FromBase64String(invoice.Value.InvoicePdfReportFile);
 
 
 
+## Migration from PortaCapena.OdooJsonRpcClient (1.x)
+Since 2.0 the package and namespaces have no `PortaCapena` prefix. Replace the package `PortaCapena.OdooJsonRpcClient` with `OdooJsonRpcClient`, then replace `PortaCapena.OdooJsonRpcClient` with `OdooJsonRpcClient` in `using` directives.
+
+
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 
 Please make sure to update tests as appropriate.
 
 ### Running integration tests locally
-Integration tests in `PortaCapena.OdooJsonRpcClient.Example` need a running Odoo instance. The [`docker`](docker) folder contains one self-contained setup per Odoo version - each has its own `docker-compose.yml`, `seed.py` with test data and database, and they can run at the same time:
+Integration tests in `OdooJsonRpcClient.Example` need a running Odoo instance. The [`docker`](docker) folder contains one self-contained setup per Odoo version - each has its own `docker-compose.yml`, `seed.py` with test data and database, and they can run at the same time:
 
 | Version | Folder | Url | Database | Login | Used for |
 |---|---|---|---|---|---|
@@ -469,7 +482,7 @@ Integration tests in `PortaCapena.OdooJsonRpcClient.Example` need a running Odoo
 
 ```
 docker compose -f docker/odoo15/docker-compose.yml up -d     # first start initializes the database (a few minutes)
-dotnet test PortaCapena.OdooJsonRpcClient.Example
+dotnet test OdooJsonRpcClient.Example
 docker compose -f docker/odoo15/docker-compose.yml down -v   # stop and remove all data
 ```
 

@@ -1,5 +1,5 @@
 # Seed script executed via `odoo shell` (variable `env` is provided by the shell).
-# Prepares data expected by PortaCapena.OdooJsonRpcClient.Example tests + some extra data to play with.
+# Prepares data expected by OdooJsonRpcClient.Example tests + some extra data to play with.
 import logging
 from datetime import timedelta
 
