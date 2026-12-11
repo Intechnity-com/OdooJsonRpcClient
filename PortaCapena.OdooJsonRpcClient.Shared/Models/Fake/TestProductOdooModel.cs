@@ -7,7 +7,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Fake
     /// <summary>
     /// Model with library attributes only - no Newtonsoft attributes nor usings.
     /// </summary>
-    [OdooTableName("test.product")]
+    [OdooTable("test.product")]
     public class TestProductOdooModel : IOdooModel
     {
         [OdooProperty("id")]

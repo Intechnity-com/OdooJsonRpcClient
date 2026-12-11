@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// Small product.template model without selection enums - works with Odoo 15 and 19 in integration tests.
     /// </summary>
-    [OdooTableName("product.template")]
+    [OdooTable("product.template")]
     public class IntegrationProductOdooModel : IOdooModel
     {
         [OdooProperty("id")]

@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// External ids (xml ids) of records - integration tests.
     /// </summary>
-    [OdooTableName("ir.model.data")]
+    [OdooTable("ir.model.data")]
     public class IntegrationModelDataOdooModel : IOdooModel
     {
         [OdooProperty("id")]

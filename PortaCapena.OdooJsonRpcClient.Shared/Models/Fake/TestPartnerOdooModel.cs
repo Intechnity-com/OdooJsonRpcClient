@@ -7,7 +7,7 @@ using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Fake
 {
-    [OdooTableName("test.partner")]
+    [OdooTable("test.partner")]
     [JsonConverter(typeof(OdooModelConverter))] // Newtonsoft attribute kept on purpose - backward compatibility, also used by JsonConvert in mapping tests
     public class TestPartnerOdooModel : IOdooModel
     {

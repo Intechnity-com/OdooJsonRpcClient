@@ -7,7 +7,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// Small account.move model - works with Odoo 15 and 19 in integration tests (invoice_pdf_report_file only in Odoo 17+).
     /// </summary>
-    [OdooTableName("account.move")]
+    [OdooTable("account.move")]
     public class IntegrationInvoiceOdooModel : IOdooModel
     {
         [OdooProperty("id")]

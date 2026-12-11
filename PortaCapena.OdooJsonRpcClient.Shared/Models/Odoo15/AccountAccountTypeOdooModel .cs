@@ -5,7 +5,7 @@ using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
 {
-    [OdooTableName("account.account.type")]
+    [OdooTable("account.account.type")]
     public class AccountAccountTypeOdooModel : IOdooModel
     {
 

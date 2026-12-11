@@ -81,7 +81,7 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Converters
 
             var code = OdooModelMapper.GetDotNetModel("sale.order", fields);
 
-            code.Should().Contain("[OdooTableName(\"sale.order\")]");
+            code.Should().Contain("[OdooTable(\"sale.order\")]");
             code.Should().NotContain("Json");
             code.Should().Contain("public partial class SaleOrderOdooModel : IOdooModel");
             code.Should().Contain("[OdooProperty(\"id\")]").And.Contain("public long Id { get; set; }");

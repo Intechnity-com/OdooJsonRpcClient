@@ -4,7 +4,7 @@ using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Fake
 {
-    [OdooTableName("test.partner")]
+    [OdooTable("test.partner")]
     public class TestPartnerCreateModel : IOdooCreateModel
     {
         [OdooProperty("name")]

@@ -31,7 +31,7 @@ var filter = OdooFilter.Create()
       (<c>x => x.Name</c>) and translated to Odoo field names from <c>[JsonProperty]</c>.
       Same rules as <see cref="OdooFilter"/>: AND by default, prefix <c>Or()</c> / <c>And()</c> / <c>Not()</c>.
     </summary>
-    <typeparam name="T">Model class with <c>[JsonProperty]</c> on properties.</typeparam>
+    <typeparam name="T">Model class with <c>[OdooProperty]</c> on properties.</typeparam>
     <example>
       <code>
 var filter = OdooFilter&lt;ResPartnerOdooModel&gt;.Create()

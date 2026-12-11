@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// Small account.tax model - works with Odoo 15 and 19 in integration tests.
     /// </summary>
-    [OdooTableName("account.tax")]
+    [OdooTable("account.tax")]
     public class IntegrationTaxOdooModel : IOdooModel
     {
         [OdooProperty("id")]

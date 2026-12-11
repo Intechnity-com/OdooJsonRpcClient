@@ -477,7 +477,7 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
 
             model.Succeed.Should().BeTrue(model.Message);
             var code = OdooModelMapper.GetDotNetModel(tableName, model.Value);
-            code.Should().Contain($"[OdooTableName(\"{tableName}\")]");
+            code.Should().Contain($"[OdooTable(\"{tableName}\")]");
         }
 
         [Fact]

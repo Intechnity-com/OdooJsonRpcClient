@@ -4,7 +4,7 @@ using PortaCapena.OdooJsonRpcClient.Models;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
 {
-    [OdooTableName("sale.order.line")]
+    [OdooTable("sale.order.line")]
     public class SaleOrderLineOdooDto : IOdooModel
     {
 

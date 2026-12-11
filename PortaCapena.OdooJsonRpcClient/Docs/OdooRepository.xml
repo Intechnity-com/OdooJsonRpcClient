@@ -6,13 +6,13 @@
   <member name="OdooRepository">
     <summary>
       Typed access to one Odoo model: queries, create, update, delete and actions for records of <typeparamref name="T"/>.
-      The Odoo table comes from <see cref="Attributes.OdooTableNameAttribute"/> on <typeparamref name="T"/>.
+      The Odoo table comes from <see cref="Attributes.OdooTableAttribute"/> on <typeparamref name="T"/>.
       <para>
         Uses <see cref="OdooClient"/> underneath, so it logs in automatically and returns errors in
         <see cref="Result.OdooResult{TResult}"/> instead of throwing them.
       </para>
     </summary>
-    <typeparam name="T">Model class with <see cref="Attributes.OdooTableNameAttribute"/> and <c>[JsonProperty]</c> on properties.</typeparam>
+    <typeparam name="T">Model class with <see cref="Attributes.OdooTableAttribute"/> and <c>[OdooProperty]</c> on properties.</typeparam>
     <example>
       <code>
 var repository = new OdooRepository&lt;ResPartnerOdooModel&gt;(config);
@@ -29,7 +29,7 @@ var companies = await repository.Query()
       Typed access to one Odoo model: queries, create, update and delete for records of <typeparamref name="T"/>.
       Implemented by <see cref="OdooRepository{T}"/>; useful for mocking in tests.
     </summary>
-    <typeparam name="T">Model class with <see cref="Attributes.OdooTableNameAttribute"/> and <c>[JsonProperty]</c> on properties.</typeparam>
+    <typeparam name="T">Model class with <see cref="Attributes.OdooTableAttribute"/> and <c>[OdooProperty]</c> on properties.</typeparam>
   </member>
 
   <member name="TableName">
@@ -57,27 +57,27 @@ var companies = await repository.Query()
   <member name="ctor">
     <summary>Creates repository that uses the shared built-in HttpClient.</summary>
     <param name="config">Connection settings.</param>
-    <exception cref="System.ArgumentException"><typeparamref name="T"/> has no <see cref="Attributes.OdooTableNameAttribute"/>.</exception>
+    <exception cref="System.ArgumentException"><typeparamref name="T"/> has no <see cref="Attributes.OdooTableAttribute"/>.</exception>
   </member>
 
   <member name="ctor.HttpClient">
     <summary>Creates repository that sends requests using given HttpClient (e.g. from IHttpClientFactory).</summary>
     <param name="config">Connection settings.</param>
     <param name="httpClient">HttpClient used to send requests, or null for the built-in one.</param>
-    <exception cref="System.ArgumentException"><typeparamref name="T"/> has no <see cref="Attributes.OdooTableNameAttribute"/>.</exception>
+    <exception cref="System.ArgumentException"><typeparamref name="T"/> has no <see cref="Attributes.OdooTableAttribute"/>.</exception>
   </member>
 
   <member name="ctor.OdooClient">
     <summary>Creates repository that uses an existing client - e.g. to share its HttpClient and configuration between repositories.</summary>
     <param name="odooClient">Client used to send requests.</param>
     <exception cref="System.ArgumentNullException"><paramref name="odooClient"/> is null.</exception>
-    <exception cref="System.ArgumentException"><typeparamref name="T"/> has no <see cref="Attributes.OdooTableNameAttribute"/>.</exception>
+    <exception cref="System.ArgumentException"><typeparamref name="T"/> has no <see cref="Attributes.OdooTableAttribute"/>.</exception>
   </member>
 
   <!-- Create -->
 
   <member name="CreateAsync.Model">
-    <summary>Creates one record (Odoo <c>create</c>) from a model class. The table comes from the model's <see cref="Attributes.OdooTableNameAttribute"/>.</summary>
+    <summary>Creates one record (Odoo <c>create</c>) from a model class. The table comes from the model's <see cref="Attributes.OdooTableAttribute"/>.</summary>
     <returns>Id of the created record, or failed result (e.g. Odoo <c>ValidationError</c>).</returns>
   </member>
 

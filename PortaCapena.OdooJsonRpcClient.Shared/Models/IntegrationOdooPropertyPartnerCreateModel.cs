@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// res.partner create model with library attributes only (no Newtonsoft) - works with Odoo 15 and 19 in integration tests.
     /// </summary>
-    [OdooTableName("res.partner")]
+    [OdooTable("res.partner")]
     public class IntegrationOdooPropertyPartnerCreateModel : IOdooCreateModel
     {
         [OdooProperty("name")]

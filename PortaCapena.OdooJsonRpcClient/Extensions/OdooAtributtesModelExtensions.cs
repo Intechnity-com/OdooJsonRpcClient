@@ -11,8 +11,8 @@ namespace PortaCapena.OdooJsonRpcClient.Extensions
     {
         public static string OdooTableName(this IOdooAtributtesModel model)
         {
-            if (!(model.GetType().GetCustomAttributes(typeof(OdooTableNameAttribute), true).FirstOrDefault() is OdooTableNameAttribute attribute))
-                throw new ArgumentException($"Missing attribute '{nameof(OdooTableNameAttribute)}' for model '{model.GetType().Name}'");
+            if (!(model.GetType().GetCustomAttributes(typeof(OdooTableAttribute), true).FirstOrDefault() is OdooTableAttribute attribute))
+                throw new ArgumentException($"Missing attribute '{nameof(OdooTableAttribute)}' for model '{model.GetType().Name}'");
             return attribute.Name;
         }
 

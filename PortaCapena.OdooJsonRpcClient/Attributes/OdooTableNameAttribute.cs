@@ -2,15 +2,25 @@
 
 namespace PortaCapena.OdooJsonRpcClient.Attributes
 {
+    /// <summary>
+    /// Old name of <see cref="OdooTableAttribute"/>; still works.
+    /// </summary>
+    [Obsolete("Use [OdooTable] instead.")]
     [AttributeUsage(AttributeTargets.Class)]
-    public class OdooTableNameAttribute : Attribute
+    public class OdooTableNameAttribute : OdooTableAttribute
     {
-        public string Name;
-        public double Version;
+        // Old public fields kept - binary compatibility with code compiled against previous versions.
 
-        public OdooTableNameAttribute(string name)
+        /// <summary>Odoo model name.</summary>
+        public new string Name;
+
+        /// <summary>Model version. Not used by the library.</summary>
+        public new double Version;
+
+        /// <param name="name">Odoo model name, e.g. <c>res.partner</c>.</param>
+        public OdooTableNameAttribute(string name) : base(name)
         {
-            this.Name = name;
+            Name = name;
             Version = 1.0;
         }
     }

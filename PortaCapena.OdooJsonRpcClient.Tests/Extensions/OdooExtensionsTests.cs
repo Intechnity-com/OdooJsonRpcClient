@@ -5,6 +5,7 @@ using System.Threading;
 using FluentAssertions;
 using PortaCapena.OdooJsonRpcClient.Consts;
 using PortaCapena.OdooJsonRpcClient.Extensions;
+using PortaCapena.OdooJsonRpcClient.Models;
 using PortaCapena.OdooJsonRpcClient.Result;
 using PortaCapena.OdooJsonRpcClient.Shared.Models.Fake;
 using Xunit;
@@ -50,13 +51,21 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Extensions
         }
 
         [Fact]
+        public void Table_name_is_read_from_obsolete_attribute()
+        {
+            new TestCurrencyOdooModel().OdooTableName().Should().Be("test.currency");
+            OdooExtensions.GetOdooTableName<TestCurrencyOdooModel>().Should().Be("test.currency");
+            OdooDictionaryModel.Create(() => new TestCurrencyOdooModel { Name = "EUR" }).TableName.Should().Be("test.currency");
+        }
+
+        [Fact]
         public void Missing_table_name_attribute_throws()
         {
             Action instance = () => new ModelWithoutJsonProperty().OdooTableName();
             Action generic = () => OdooExtensions.GetOdooTableName<ModelWithoutJsonProperty>();
 
-            instance.Should().Throw<ArgumentException>().WithMessage("*OdooTableNameAttribute*");
-            generic.Should().Throw<ArgumentException>().WithMessage("*OdooTableNameAttribute*");
+            instance.Should().Throw<ArgumentException>().WithMessage("*OdooTableAttribute*");
+            generic.Should().Throw<ArgumentException>().WithMessage("*OdooTableAttribute*");
         }
 
         [Fact]

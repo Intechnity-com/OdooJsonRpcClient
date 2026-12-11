@@ -22,9 +22,9 @@ await client.UpdateAsync(model, partnerId);
   <member name="OdooDictionaryModelOfT">
     <summary>
       Values of an Odoo record of model <typeparamref name="T"/>; keys are taken from <c>[JsonProperty]</c> of the properties
-      and <see cref="OdooDictionaryModel.TableName"/> from <see cref="Attributes.OdooTableNameAttribute"/> of <typeparamref name="T"/>.
+      and <see cref="OdooDictionaryModel.TableName"/> from <see cref="Attributes.OdooTableAttribute"/> of <typeparamref name="T"/>.
     </summary>
-    <typeparam name="T">Model class with <see cref="Attributes.OdooTableNameAttribute"/> and <c>[JsonProperty]</c> on properties.</typeparam>
+    <typeparam name="T">Model class with <see cref="Attributes.OdooTableAttribute"/> and <c>[OdooProperty]</c> on properties.</typeparam>
   </member>
 
   <member name="TableName">
@@ -44,7 +44,7 @@ await client.UpdateAsync(model, partnerId);
 
   <member name="OfT.ctor">
     <summary>Creates empty values of model <typeparamref name="T"/>.</summary>
-    <exception cref="System.ArgumentException"><typeparamref name="T"/> has no <see cref="Attributes.OdooTableNameAttribute"/>.</exception>
+    <exception cref="System.ArgumentException"><typeparamref name="T"/> has no <see cref="Attributes.OdooTableAttribute"/>.</exception>
   </member>
 
   <!-- Create -->
@@ -59,7 +59,7 @@ await client.UpdateAsync(model, partnerId);
   </member>
 
   <member name="Create.Model">
-    <summary>Creates empty values of model <typeparamref name="T"/>; table name comes from its <see cref="Attributes.OdooTableNameAttribute"/>.</summary>
+    <summary>Creates empty values of model <typeparamref name="T"/>; table name comes from its <see cref="Attributes.OdooTableAttribute"/>.</summary>
   </member>
 
   <member name="Create.Initializer">
@@ -84,7 +84,7 @@ await client.UpdateAsync(model, partnerId);
   <member name="Add.Property">
     <summary>
       Sets value of one field (adds or replaces). When <see cref="OdooDictionaryModel.TableName"/> is not set yet,
-      it is taken from <see cref="Attributes.OdooTableNameAttribute"/> of <typeparamref name="T"/>.
+      it is taken from <see cref="Attributes.OdooTableAttribute"/> of <typeparamref name="T"/>.
     </summary>
     <param name="expression">Property of <typeparamref name="T"/>.</param>
     <param name="value">Value of the field.</param>
@@ -95,7 +95,7 @@ await client.UpdateAsync(model, partnerId);
   <member name="Add.Initializer">
     <summary>
       Sets values of all properties assigned in an object initializer (adds or replaces). When <see cref="OdooDictionaryModel.TableName"/> is not set yet,
-      it is taken from <see cref="Attributes.OdooTableNameAttribute"/> of <typeparamref name="T"/>.
+      it is taken from <see cref="Attributes.OdooTableAttribute"/> of <typeparamref name="T"/>.
     </summary>
     <param name="expression">Object initializer of <typeparamref name="T"/>.</param>
     <returns>This instance, for chaining.</returns>
@@ -109,7 +109,7 @@ await client.UpdateAsync(model, partnerId);
   </member>
 
   <member name="TryGetOdooTableName">
-    <summary>Reads Odoo model name from <see cref="Attributes.OdooTableNameAttribute"/> of the model used in the expression.</summary>
+    <summary>Reads Odoo model name from <see cref="Attributes.OdooTableAttribute"/> of the model used in the expression.</summary>
     <param name="expression">Expression of the model.</param>
     <param name="result">Odoo model name, or null.</param>
     <returns><c>true</c> when the model has the attribute.</returns>

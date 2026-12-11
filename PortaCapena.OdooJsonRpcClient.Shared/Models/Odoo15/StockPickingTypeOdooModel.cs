@@ -4,7 +4,7 @@ using System;
 
 namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Odoo15
 {
-    [OdooTableName("stock.picking.type")]
+    [OdooTable("stock.picking.type")]
     public class StockPickingTypeOdooModel : IOdooModel
     {
 

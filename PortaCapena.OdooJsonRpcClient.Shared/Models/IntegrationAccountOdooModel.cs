@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// Account from the chart of accounts - works with Odoo 15 and 19 in integration tests.
     /// </summary>
-    [OdooTableName("account.account")]
+    [OdooTable("account.account")]
     public class IntegrationAccountOdooModel : IOdooModel
     {
         [OdooProperty("id")]

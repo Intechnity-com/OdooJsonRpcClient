@@ -6,7 +6,7 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models
     /// <summary>
     /// Small res.country model - works with Odoo 15 and 19 in integration tests.
     /// </summary>
-    [OdooTableName("res.country")]
+    [OdooTable("res.country")]
     public class IntegrationCountryOdooModel : IOdooModel
     {
         [OdooProperty("id")]
