@@ -68,7 +68,7 @@ namespace PortaCapena.OdooJsonRpcClient.Request
         /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="Where.Expression"]/*'/>
         public OdooQuery<T> Where(Expression<Func<T, object>> expression, OdooOperator odooOperator, object value)
         {
-            Filters.Add(new OdooFilter { OdooExpressionMapper.GetOdooPropertyName(expression), odooOperator.Description(), value });
+            Filters.Add(new OdooFilter { OdooExpressionMapper.GetOdooPropertyPath(expression), odooOperator.Description(), value });
             return this;
         }
 

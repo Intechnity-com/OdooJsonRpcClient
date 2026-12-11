@@ -32,6 +32,9 @@ namespace PortaCapena.OdooJsonRpcClient.Shared.Models.Fake
         [OdooProperty("country_id")]
         public long? CountryId { get; set; }
 
+        [OdooInclude(nameof(CountryId))]
+        public TestCountryOdooModel Country { get; set; }
+
         [OdooProperty("parent_id")]
         public long? ParentId { get; set; }
 

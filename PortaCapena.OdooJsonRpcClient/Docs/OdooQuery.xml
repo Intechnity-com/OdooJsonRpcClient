@@ -106,12 +106,14 @@
   <member name="Where.Expression">
     <summary>
       Adds condition on a property, e.g. <c>Where(x => x.Name, OdooOperator.EqualsTo, "Test")</c>.
+      Through navigation properties with <c>[OdooInclude]</c> it filters by fields of related records:
+      <c>Where(x => x.Partner.Country.Code, OdooOperator.EqualsTo, "PL")</c> sends <c>partner_id.country_id.code</c>.
       Conditions added by several <c>Where</c> calls are joined with AND.
     </summary>
-    <param name="expression">Property of <typeparamref name="T"/>, e.g. <c>x => x.Name</c>.</param>
+    <param name="expression">Property of <typeparamref name="T"/>, e.g. <c>x => x.Name</c> or <c>x => x.Partner.Name</c>.</param>
     <param name="odooOperator">Comparison operator.</param>
     <param name="value">Compared value; use <c>false</c> to compare with an empty Odoo value.</param>
-    <exception cref="System.ArgumentException">Expression does not select a property with <c>[JsonProperty]</c>.</exception>
+    <exception cref="System.ArgumentException">Expression does not select a property with <c>[OdooProperty]</c>, or goes through a property without <c>[OdooInclude]</c>.</exception>
   </member>
 
   <member name="Where.ForeignKeyLevel1">

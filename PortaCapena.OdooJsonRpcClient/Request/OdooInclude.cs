@@ -30,17 +30,11 @@ namespace PortaCapena.OdooJsonRpcClient.Request
         {
             Navigation = navigation;
 
-            var attribute = navigation.GetCustomAttribute<OdooIncludeAttribute>();
-            if (attribute == null)
-                throw new ArgumentException($"Property '{navigation.DeclaringType.Name}.{navigation.Name}' has no [{nameof(OdooIncludeAttribute)}] attribute with the foreign key property name, e.g. [OdooInclude(nameof(PartnerId))]");
+            ForeignKey = OdooPropertyAttributes.GetForeignKey(navigation);
             if (!navigation.CanWrite)
                 throw new ArgumentException($"Property '{navigation.DeclaringType.Name}.{navigation.Name}' has no setter");
 
-            ForeignKey = navigation.DeclaringType.GetProperty(attribute.ForeignKeyPropertyName, BindingFlags.Public | BindingFlags.Instance)
-                ?? throw new ArgumentException($"Foreign key property '{attribute.ForeignKeyPropertyName}' of include '{navigation.DeclaringType.Name}.{navigation.Name}' not found");
-
-            ForeignKeyFieldName = OdooPropertyAttributes.GetName(ForeignKey)
-                ?? throw new ArgumentException($"Foreign key property '{navigation.DeclaringType.Name}.{ForeignKey.Name}' has no [OdooProperty] / [JsonProperty] attribute with odoo field name");
+            ForeignKeyFieldName = OdooPropertyAttributes.GetRequiredName(ForeignKey);
 
             var foreignKeyType = ForeignKey.PropertyType;
             if (isCollection && foreignKeyType != typeof(long[]))

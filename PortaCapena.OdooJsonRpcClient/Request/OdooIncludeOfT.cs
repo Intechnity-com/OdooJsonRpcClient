@@ -5,6 +5,7 @@ using System.Linq.Expressions;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
+using PortaCapena.OdooJsonRpcClient.Converters;
 using PortaCapena.OdooJsonRpcClient.Extensions;
 using PortaCapena.OdooJsonRpcClient.Models;
 using PortaCapena.OdooJsonRpcClient.Result;
@@ -32,18 +33,18 @@ namespace PortaCapena.OdooJsonRpcClient.Request
 
         /// <summary>Include of one related record, e.g. <c>x =&gt; x.Partner</c>.</summary>
         public static OdooInclude<TTarget> Reference(LambdaExpression navigation, bool selectSimplifiedModel)
-            => new OdooInclude<TTarget>(OdooNavigationExpression.GetProperty(navigation), false, null, selectSimplifiedModel);
+            => new OdooInclude<TTarget>(OdooExpressionMapper.GetNavigationProperty(navigation), false, null, selectSimplifiedModel);
 
         /// <summary>Include of related records collection, e.g. <c>x =&gt; x.InvoiceLines</c>.</summary>
         public static OdooInclude<TTarget> Collection(LambdaExpression navigation, bool selectSimplifiedModel)
-            => new OdooInclude<TTarget>(OdooNavigationExpression.GetProperty(navigation), true, null, selectSimplifiedModel);
+            => new OdooInclude<TTarget>(OdooExpressionMapper.GetNavigationProperty(navigation), true, null, selectSimplifiedModel);
 
         /// <summary>Include of related records collection filtered by a query, e.g. <c>x =&gt; x.InvoiceLines, q =&gt; q.Take(5)</c>.</summary>
         public static OdooInclude<TTarget> Collection(LambdaExpression navigation, Func<OdooQuery<TTarget>, OdooQuery<TTarget>> query, bool selectSimplifiedModel)
         {
             if (query == null) throw new ArgumentNullException(nameof(query));
             var includeQuery = query(new OdooQuery<TTarget>()) ?? throw new ArgumentException("Include query returned null", nameof(query));
-            return new OdooInclude<TTarget>(OdooNavigationExpression.GetProperty(navigation), true, includeQuery, selectSimplifiedModel);
+            return new OdooInclude<TTarget>(OdooExpressionMapper.GetNavigationProperty(navigation), true, includeQuery, selectSimplifiedModel);
         }
 
         public override bool HasQuery => _query != null;

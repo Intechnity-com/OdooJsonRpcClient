@@ -21,6 +21,26 @@ namespace PortaCapena.OdooJsonRpcClient.Attributes
                 ?? property.GetCustomAttribute<JsonPropertyAttribute>()?.PropertyName;
         }
 
+        /// <summary>
+        /// Foreign key property of a navigation property with <see cref="OdooIncludeAttribute"/>, e.g. <c>PartnerId</c> of <c>Partner</c>.
+        /// Throws when the navigation has no attribute or the foreign key property is not found.
+        /// </summary>
+        public static PropertyInfo GetForeignKey(PropertyInfo navigation)
+        {
+            var attribute = navigation.GetCustomAttribute<OdooIncludeAttribute>()
+                ?? throw new ArgumentException($"Property '{navigation.DeclaringType.Name}.{navigation.Name}' has no [{nameof(OdooIncludeAttribute)}] attribute with the foreign key property name, e.g. [OdooInclude(nameof(PartnerId))]");
+
+            return navigation.DeclaringType.GetProperty(attribute.ForeignKeyPropertyName, BindingFlags.Public | BindingFlags.Instance)
+                ?? throw new ArgumentException($"Foreign key property '{attribute.ForeignKeyPropertyName}' of include '{navigation.DeclaringType.Name}.{navigation.Name}' not found");
+        }
+
+        /// <summary>Odoo field name of the property; throws when it has no <see cref="OdooPropertyAttribute"/> nor <c>[JsonProperty]</c>.</summary>
+        public static string GetRequiredName(PropertyInfo property)
+        {
+            return GetName(property)
+                ?? throw new ArgumentException($"Property '{property.DeclaringType.Name}.{property.Name}' has no [OdooProperty] / [JsonProperty] attribute with odoo field name");
+        }
+
         /// <summary>Property is not an Odoo field (<see cref="OdooIgnoreAttribute"/>, <c>[JsonIgnore]</c> or <see cref="OdooIncludeAttribute"/>).</summary>
         public static bool IsIgnored(PropertyInfo property)
         {

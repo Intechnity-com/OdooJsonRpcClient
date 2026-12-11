@@ -173,7 +173,14 @@ var confirmResult = await repository.ActionAsync<bool>("action_confirm", orderId
 
 
 ### Deep where
-Get ProductProductOdooModel where CountryCode is "BE" in ResCompanyOdooModel (CompanyId)
+Filter by fields of related records through navigation properties (`[OdooInclude]`, see below), at any depth:
+```C#
+var invoices = await repository.Query()
+               .Where(x => x.Partner.Country.Code, OdooOperator.EqualsTo, "BE") // partner_id.country_id.code
+               .ToListAsync();
+```
+
+Without navigation properties, give the related models and their properties:
 ```C#
 var repository = new OdooRepository<ProductProductOdooModel>(config);
 var products = await repository.Query()

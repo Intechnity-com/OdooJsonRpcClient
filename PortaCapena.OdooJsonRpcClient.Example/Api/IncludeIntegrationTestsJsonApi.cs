@@ -105,5 +105,25 @@ namespace PortaCapena.OdooJsonRpcClient.Example.Api
             }
             lines.Should().Contain(x => x.Taxes.Length == 1);
         }
+        [Fact]
+        public async Task Where_through_navigation_filters_by_related_record_field()
+        {
+            var repository = new OdooRepository<IntegrationInvoiceOdooModel>(JsonApiTestConfig);
+            var sample = await repository.Query()
+                .Where(x => x.MoveType, OdooOperator.EqualsTo, "out_invoice")
+                .Include(x => x.Partner).ThenInclude(x => x.Country)
+                .ToListAsync();
+            var code = sample.Value.Select(x => x.Partner.Country?.Code).First(x => x != null);
+
+            var result = await repository.Query()
+                .Where(x => x.MoveType, OdooOperator.EqualsTo, "out_invoice")
+                .Where(x => x.Partner.Country.Code, OdooOperator.EqualsTo, code)
+                .Include(x => x.Partner).ThenInclude(x => x.Country)
+                .ToListAsync();
+
+            result.Succeed.Should().BeTrue(result.Message);
+            result.Value.Should().NotBeEmpty().And.OnlyContain(x => x.Partner.Country.Code == code);
+            result.Value.Length.Should().Be(sample.Value.Count(x => x.Partner.Country?.Code == code));
+        }
     }
 }
