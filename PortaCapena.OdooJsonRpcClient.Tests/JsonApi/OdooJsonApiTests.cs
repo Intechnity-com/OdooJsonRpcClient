@@ -162,6 +162,19 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.JsonApi
         }
 
         [Fact]
+        public async Task Call_method_object_result_is_plain_dotnet_value()
+        {
+            _server.OnModelCall = r => FakeOdooJsonApiServer.Value(new { ids = new[] { 1085 }, name = "Note" });
+            var client = _server.CreateClient();
+
+            var result = await client.CallMethodAsync<object>("res.partner", "message_post", new object[] { new long[] { 1 } });
+
+            var value = result.Value.Should().BeOfType<Dictionary<string, object>>().Subject;
+            value["ids"].Should().BeOfType<List<object>>().Which.Should().Equal(1085L);
+            value["name"].Should().Be("Note");
+        }
+
+        [Fact]
         public async Task Positional_arguments_return_failed_result_without_request()
         {
             var client = _server.CreateClient();

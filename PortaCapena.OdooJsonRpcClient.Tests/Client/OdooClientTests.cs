@@ -485,6 +485,34 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Client
         }
 
         [Fact]
+        public async Task Action_object_result_is_plain_dotnet_value()
+        {
+            _server.OnObjectCall = r => FakeOdooServer.Result(new { type = "ir.actions.act_window", res_id = 7, domain = new object[] { new object[] { "id", "in", new[] { 1, 2 } } }, active = true, empty = (object)null });
+            var client = _server.CreateClient();
+
+            var result = await client.ActionAsync<object>("sale.order", "action_view_invoice", 15);
+
+            var action = result.Value.Should().BeOfType<Dictionary<string, object>>().Subject;
+            action["type"].Should().Be("ir.actions.act_window");
+            action["res_id"].Should().Be(7L);
+            action["active"].Should().Be(true);
+            action["empty"].Should().BeNull();
+            var domain = action["domain"].Should().BeOfType<List<object>>().Subject;
+            domain.Single().Should().BeOfType<List<object>>().Which[2].Should().BeOfType<List<object>>().Which.Should().Equal(1L, 2L);
+        }
+
+        [Fact]
+        public async Task Action_object_result_keeps_primitive_value()
+        {
+            _server.OnObjectCall = r => FakeOdooServer.Result(true);
+            var client = _server.CreateClient();
+
+            var result = await client.ActionAsync<object>("sale.order", "action_confirm", 15);
+
+            result.Value.Should().Be(true);
+        }
+
+        [Fact]
         public async Task Action_collection_result_is_deserialized_to_given_type()
         {
             _server.OnObjectCall = r => FakeOdooServer.Result(new[] { 3, 4 });

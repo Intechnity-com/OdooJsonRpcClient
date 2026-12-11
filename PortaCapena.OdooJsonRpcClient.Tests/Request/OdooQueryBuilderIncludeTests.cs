@@ -61,6 +61,23 @@ namespace PortaCapena.OdooJsonRpcClient.Tests.Request
         }
 
         [Fact]
+        public async Task Include_works_with_record_model()
+        {
+            _records["test.order"] = new object[] { new { id = 1, name = "SO1", partner_id = new object[] { 5, "A" } } };
+            _records["test.partner"] = new object[] { new { id = 5, name = "A" } };
+            CreateRepository();
+            var repository = new OdooRepository<TestOrderRecordOdooModel>(_server.CreateClient());
+
+            var result = await repository.Query().Include(x => x.Partner).ToListAsync();
+
+            result.Succeed.Should().BeTrue(result.Message);
+            var order = result.Value.Single();
+            order.Name.Should().Be("SO1");
+            order.PartnerId.Should().Be(5);
+            order.Partner.Name.Should().Be("A");
+        }
+
+        [Fact]
         public async Task Include_reads_fields_of_related_model_class()
         {
             _records["test.order"] = new object[] { new { id = 1, line_ids = new[] { 3 } } };

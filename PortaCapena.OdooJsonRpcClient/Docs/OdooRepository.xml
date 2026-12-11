@@ -157,7 +157,7 @@ var companies = await repository.Query()
       Calls a public method of this repository's Odoo model, e.g. <c>action_archive</c>.
       The arguments are sent as the single positional argument - usually record id(s).
     </summary>
-    <typeparam name="TResult">Type of the returned value, e.g. <c>bool</c>, or <c>object</c> for the raw value.</typeparam>
+    <typeparam name="TResult">Type of the returned value, e.g. <c>bool</c>, or <c>object</c> for plain .NET values (<c>Dictionary&lt;string, object&gt;</c>, <c>List&lt;object&gt;</c>, <c>bool</c>, <c>long</c>, <c>string</c>).</typeparam>
     <returns>Value returned by the method (often <c>true</c>, null or an action dictionary).</returns>
   </member>
 
