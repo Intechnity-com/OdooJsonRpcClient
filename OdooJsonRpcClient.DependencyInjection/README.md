@@ -1,6 +1,6 @@
 # OdooJsonRpcClient.DependencyInjection
 
-Registers [OdooJsonRpcClient](https://github.com/patricoos/PortaCapena.OdooJsonRpcClient) in Microsoft dependency injection, with `HttpClient` from `IHttpClientFactory`.
+Registers [OdooJsonRpcClient](https://github.com/Intechnity-com/OdooJsonRpcClient) in Microsoft dependency injection, with `HttpClient` from `IHttpClientFactory`.
 
 ```C#
 services.AddOdooClient(new OdooConfig("http://localhost:8069", "db", "admin", "admin"));

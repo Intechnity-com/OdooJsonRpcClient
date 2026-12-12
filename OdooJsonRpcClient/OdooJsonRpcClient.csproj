@@ -5,12 +5,12 @@
     <!-- async streams (IAsyncEnumerable) -->
     <LangVersion>8.0</LangVersion>
     <Authors>Patryk Bujalla</Authors>
-    <Company>Patryk Bujalla</Company>
+    <Company>Intechnity</Company>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <PackageProjectUrl>https://github.com/patricoos/PortaCapena.OdooJsonRpcClient</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/Intechnity-com/OdooJsonRpcClient</PackageProjectUrl>
     <PackageIcon>ic_project.png</PackageIcon>
     <PackageIconUrl />
-    <RepositoryUrl>https://github.com/patricoos/PortaCapena.OdooJsonRpcClient</RepositoryUrl>
+    <RepositoryUrl>https://github.com/Intechnity-com/OdooJsonRpcClient</RepositoryUrl>
     <Copyright>Patryk Bujalla</Copyright>
     <PackageTags>Odoo JsonRpc Client</PackageTags>
     <Description>JsonRpc Odoo Client</Description>
