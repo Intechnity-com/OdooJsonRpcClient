@@ -1,4 +1,4 @@
-# OdooJsonRpcClient.DependencyInjection
+# PortaCapena.OdooJsonRpcClient.DependencyInjection
 
 Registers [OdooJsonRpcClient](https://github.com/Intechnity-com/OdooJsonRpcClient) in Microsoft dependency injection, with `HttpClient` from `IHttpClientFactory`.
 

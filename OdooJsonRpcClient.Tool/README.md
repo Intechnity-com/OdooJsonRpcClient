@@ -1,9 +1,9 @@
-# OdooJsonRpcClient.Tool
+# PortaCapena.OdooJsonRpcClient.Tool
 
 Generates C# models of Odoo tables for [OdooJsonRpcClient](https://github.com/Intechnity-com/OdooJsonRpcClient).
 
 ```bash
-dotnet tool install --global OdooJsonRpcClient.Tool
+dotnet tool install --global PortaCapena.OdooJsonRpcClient.Tool
 
 odoo-models --url http://localhost:8069 --db my-db --user admin --password admin \
             --model sale.order --model res.partner --output Models --namespace MyApp.Odoo

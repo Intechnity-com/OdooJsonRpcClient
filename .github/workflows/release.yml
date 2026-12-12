@@ -34,8 +34,8 @@ jobs:
     - name: Archive Nuget Package
       uses: actions/upload-artifact@v4
       with:
-        name:  OdooJsonRpcClient.${{github.event.release.tag_name}}.nupkg
-        path: ./OdooJsonRpcClient/bin/Release/OdooJsonRpcClient.${{github.event.release.tag_name}}.nupkg
+        name:  PortaCapena.OdooJsonRpcClient.${{github.event.release.tag_name}}.nupkg
+        path: ./OdooJsonRpcClient/bin/Release/PortaCapena.OdooJsonRpcClient.${{github.event.release.tag_name}}.nupkg
         
     - name: Publish NuGet Package
-      run: dotnet nuget push **/OdooJsonRpcClient.${{github.event.release.tag_name}}.nupkg --api-key ${{secrets.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --no-symbols
+      run: dotnet nuget push **/PortaCapena.OdooJsonRpcClient.${{github.event.release.tag_name}}.nupkg --api-key ${{secrets.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --no-symbols
