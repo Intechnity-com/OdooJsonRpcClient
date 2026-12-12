@@ -70,5 +70,17 @@ namespace OdooJsonRpcClient.Models
         {
             this.Context = new OdooContext(language, timezone);
         }
+
+        /// <include file='../Docs/OdooConfig.xml' path='docs/member[@name="WithUser"]/*'/>
+        public OdooConfig WithUser(string userName, string password)
+        {
+            return new OdooConfig(ApiUrl, DbName, userName, password, Context, Timeout, Protocol)
+            {
+                RetryCount = RetryCount,
+                RetryDelay = RetryDelay,
+                ValidateServerCertificate = ValidateServerCertificate,
+                BasicAuthentication = BasicAuthentication
+            };
+        }
     }
 }

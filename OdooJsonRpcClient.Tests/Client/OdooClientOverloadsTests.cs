@@ -19,20 +19,35 @@ namespace OdooJsonRpcClient.Tests.Client
         private readonly FakeOdooServer _server = new FakeOdooServer { OnObjectCall = r => FakeOdooServer.Result(true) };
 
         [Fact]
-        public async Task User_id_overloads_do_not_log_in()
+        public async Task For_user_sends_requests_as_other_user_with_same_settings()
         {
-            _server.OnObjectCall = r => r.ModelMethod == "search_count" ? FakeOdooServer.Result(4) : FakeOdooServer.Result(new[] { new { id = 1, name = "A" } });
-            var client = _server.CreateClient(context: new OdooContext("pl_PL"));
+            var admin = _server.CreateClient(context: new OdooContext("pl_PL"));
+            admin.Config.RetryCount = 3;
 
-            var typed = await client.GetAsync<TestPartnerOdooModel>(99);
-            var dictionaries = await client.GetAsync("res.partner", 99);
-            var count = await client.GetCountAsync<TestPartnerOdooModel>(99);
+            var user = admin.ForUser("for-user", "secret");
+            await user.GetCountAsync<TestPartnerOdooModel>();
 
-            typed.Value.Single().Name.Should().Be("A");
-            dictionaries.Value.Single()["name"].Should().Be("A");
-            count.Value.Should().Be(4);
-            _server.LoginCount.Should().Be(0);
-            _server.ObjectCalls.Should().OnlyContain(x => x.Uid == 99 && (string)x.Kwargs["context"]["lang"] == "pl_PL");
+            var login = _server.Requests.Single(x => x.Service == "common" && x.Method == "login");
+            ((string)login.Args[1]).Should().Be("for-user");
+            ((string)login.Args[2]).Should().Be("secret");
+            user.Config.ApiUrl.Should().Be(admin.Config.ApiUrl);
+            user.Config.Context.Language.Should().Be("pl_PL");
+            user.Config.RetryCount.Should().Be(3);
+            admin.Config.UserName.Should().NotBe("for-user");
+        }
+
+        [Fact]
+        public async Task Repository_for_user_sends_requests_as_other_user()
+        {
+            var repository = new OdooRepository<TestPartnerOdooModel>(_server.CreateClient());
+
+            var userRepository = repository.ForUser("repository-user", "secret");
+            await userRepository.Query().CountAsync();
+
+            var login = _server.Requests.Single(x => x.Service == "common" && x.Method == "login");
+            ((string)login.Args[1]).Should().Be("repository-user");
+            userRepository.Should().NotBeSameAs(repository);
+            repository.Config.UserName.Should().NotBe("repository-user");
         }
 
         [Fact]

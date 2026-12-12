@@ -52,6 +52,13 @@ var companies = await repository.Query()
     <returns>New query builder; each call returns an independent query.</returns>
   </member>
 
+  <member name="ForUser">
+    <summary>Creates repository of the same model for another Odoo user, with the same settings and HttpClient (see <see cref="OdooClient.ForUser"/>).</summary>
+    <param name="userName">Login of the Odoo user.</param>
+    <param name="password">Password or API key of the Odoo user.</param>
+    <returns>New repository; this instance is not changed.</returns>
+  </member>
+
   <!-- Constructors -->
 
   <member name="ctor">

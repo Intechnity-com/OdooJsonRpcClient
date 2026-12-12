@@ -75,6 +75,29 @@ namespace OdooJsonRpcClient.Tests.DependencyInjection
         }
 
         [Fact]
+        public async Task Client_factory_creates_client_for_user_through_http_client_factory()
+        {
+            var counter = new CountingHandler();
+            var config = _server.CreateConfig();
+            config.RetryCount = 3;
+            var services = new ServiceCollection();
+            services.AddOdooClient(config)
+                .ConfigurePrimaryHttpMessageHandler(() => _server)
+                .AddHttpMessageHandler(() => counter);
+            using var provider = services.BuildServiceProvider();
+
+            var client = provider.GetRequiredService<OdooJsonRpcClient.DependencyInjection.IOdooClientFactory>().Create("factory-user", "secret");
+            var login = await client.LoginAsync();
+
+            login.Succeed.Should().BeTrue(login.Message);
+            client.Config.UserName.Should().Be("factory-user");
+            client.Config.Password.Should().Be("secret");
+            client.Config.ApiUrl.Should().Be(config.ApiUrl);
+            client.Config.RetryCount.Should().Be(3);
+            counter.Count.Should().Be(1);
+        }
+
+        [Fact]
         public void Null_arguments_throw()
         {
             var services = new ServiceCollection();

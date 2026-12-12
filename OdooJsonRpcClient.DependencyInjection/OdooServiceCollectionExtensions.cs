@@ -9,7 +9,7 @@ using OdooJsonRpcClient.Models;
 namespace Microsoft.Extensions.DependencyInjection
 {
     /// <summary>
-    /// Registers <see cref="OdooClient"/>, <see cref="IOdooRepository{T}"/> and <see cref="OdooRepository{T}"/> with HttpClient from IHttpClientFactory.
+    /// Registers <see cref="OdooClient"/>, <see cref="IOdooClientFactory"/>, <see cref="IOdooRepository{T}"/> and <see cref="OdooRepository{T}"/> with HttpClient from IHttpClientFactory.
     /// </summary>
     public static class OdooServiceCollectionExtensions
     {
@@ -43,11 +43,16 @@ namespace Microsoft.Extensions.DependencyInjection
             services.TryAddTransient(typeof(IOdooRepository<>), typeof(OdooClientRepository<>));
             services.TryAddTransient(typeof(OdooRepository<>), typeof(OdooClientRepository<>));
 
-            return services
+            var builder = services
                 .AddHttpClient<OdooClient, OdooClient>((httpClient, serviceProvider) => new OdooClient(serviceProvider.GetRequiredService<OdooConfig>(), httpClient))
                 // timeouts are handled per request (OdooConfig.Timeout)
                 .ConfigureHttpClient(httpClient => httpClient.Timeout = Timeout.InfiniteTimeSpan)
                 .ConfigurePrimaryHttpMessageHandler(() => OdooClient.CreateHttpMessageHandler());
+
+            services.TryAddSingleton<IOdooClientFactory>(serviceProvider => new OdooClientFactory(
+                serviceProvider.GetRequiredService<System.Net.Http.IHttpClientFactory>(), serviceProvider.GetRequiredService<OdooConfig>(), builder.Name));
+
+            return builder;
         }
     }
 }

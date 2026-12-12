@@ -93,6 +93,13 @@ var config = new OdooConfig("https://my-company.odoo.com", "my-db", "admin", "ap
     <exception cref="System.ArgumentException"><paramref name="apiUrl"/> is empty.</exception>
   </member>
 
+  <member name="WithUser">
+    <summary>Copies the settings (url, database, context, timeout, protocol, retry, certificate and basic authentication) with other user credentials.</summary>
+    <param name="userName">Login of the Odoo user.</param>
+    <param name="password">Password or API key of the Odoo user.</param>
+    <returns>New settings; this instance is not changed.</returns>
+  </member>
+
   <member name="Protocol">
     <summary>
       External API used for requests. Default <see cref="Consts.OdooApiProtocol.JsonRpc"/> works with all Odoo versions;
