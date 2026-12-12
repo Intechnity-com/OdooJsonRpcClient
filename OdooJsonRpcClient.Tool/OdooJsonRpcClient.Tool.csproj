@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- runs also on newer .NET runtimes -->
+    <RollForward>Major</RollForward>
+    <Nullable>disable</Nullable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>odoo-models</ToolCommandName>
+    <Authors>Patryk Bujalla</Authors>
+    <Company>Intechnity</Company>
+    <PackageProjectUrl>https://github.com/Intechnity-com/OdooJsonRpcClient</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Intechnity-com/OdooJsonRpcClient</RepositoryUrl>
+    <Copyright>Intechnity</Copyright>
+    <PackageTags>Odoo JsonRpc Client model generator dotnet-tool</PackageTags>
+    <Description>Generates C# models of Odoo tables for OdooJsonRpcClient: dotnet odoo-models --url ... --db ... --user ... --model sale.order</Description>
+    <PackageId>PortaCapena.OdooJsonRpcClient.Tool</PackageId>
+    <Version>2.0.0</Version>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="" />
+    <None Include="../LICENSE.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OdooJsonRpcClient\OdooJsonRpcClient.csproj" />
+  </ItemGroup>
+
+</Project>

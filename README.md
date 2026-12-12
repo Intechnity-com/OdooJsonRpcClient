@@ -54,6 +54,12 @@ var model = OdooModelMapper.GetDotNetModel(tableName, modelResult.Value);
 Method `GetModelAsync` returns model with odoo specification.
 Method `GetDotNetModel()` from class `OdooModelMapper` returns string of class declaration that U can create and paste to Your project. Please don't use the models from the example project. Models are different depending on odoo version and added extensions.
 
+Models can also be generated to files with the `odoo-models` tool (package `PortaCapena.OdooJsonRpcClient.Tool`):
+```bash
+dotnet tool install --global PortaCapena.OdooJsonRpcClient.Tool
+odoo-models --url http://localhost:8069 --db my-db --user admin --password admin --model product.product --model res.partner --output Models --namespace MyApp.Odoo
+```
+
 ```
 [OdooTable("product.product")]
 public class OdooProductProduct : IOdooModel
@@ -118,11 +124,10 @@ var repository = new OdooRepository<ProductProductOdooModel>(config);
 var products = await repository.Query().ToListAsync();
 ```
 
-In Repository U can use `OdooQueryBuilder` to create queries. 
+In Repository U can use `OdooQueryBuilder` to create queries. `Where` takes a C# condition, translated to Odoo domain:
 ```C#
   var products = await repository.Query()
-                .Where(x => x.Name, OdooOperator.EqualsTo, "test product name")
-                .Where(x => x.WriteDate, OdooOperator.GreaterThanOrEqualTo, new DateTime(2020, 12, 2))
+                .Where(x => x.Name == "test product name" && x.WriteDate >= new DateTime(2020, 12, 2))
                 .Select(x => new
                 {
                     x.Name,
@@ -131,6 +136,29 @@ In Repository U can use `OdooQueryBuilder` to create queries.
                 })
                 .OrderByDescending(x => x.Id)
                 .Take(10)
+                .ToListAsync();
+```
+
+```C#
+var invoices = await repository.Query()
+               .Where(x => x.State == "posted" && (x.AmountTotal > 100 || x.Partner.Country.Code == "PL"))
+               .Where(x => ids.Contains(x.Id) && x.Name.StartsWith("INV"))
+               .Where(x => x.InvoiceLines.Any(l => l.PriceUnit > 1000))
+               .ToListAsync();
+```
+`Any` with one condition works in every Odoo version. `Any` with more conditions, `!Any` and `All` need Odoo 17+.
+
+Large sets can be read page by page, without loading all records into memory (Odoo error throws `OdooRequestException`):
+```C#
+await foreach (var product in repository.Query().Where(x => x.Active).AsAsyncEnumerable(pageSize: 500))
+    Console.WriteLine(product.Name);
+```
+
+Conditions can also be given with `OdooOperator`:
+```C#
+  var products = await repository.Query()
+                .Where(x => x.Name, OdooOperator.EqualsTo, "test product name")
+                .Where(x => x.WriteDate, OdooOperator.GreaterThanOrEqualTo, new DateTime(2020, 12, 2))
                 .ToListAsync();
 ```
 
@@ -176,7 +204,7 @@ var confirmResult = await repository.ActionAsync<bool>("action_confirm", orderId
 Filter by fields of related records through navigation properties (`[OdooInclude]`, see below), at any depth:
 ```C#
 var invoices = await repository.Query()
-               .Where(x => x.Partner.Country.Code, OdooOperator.EqualsTo, "BE") // partner_id.country_id.code
+               .Where(x => x.Partner.Country.Code == "BE") // partner_id.country_id.code
                .ToListAsync();
 ```
 
@@ -235,6 +263,37 @@ var invoices = await repository.Query()
 Include reads only fields of the related model class (`SelectSimplifiedModel`). Pass `selectSimplifiedModel: false` to read all fields.
 
 
+### Sum / Average / Min / Max / GroupBy
+Calculated in Odoo (`read_group`), without reading records:
+```C#
+var total = await repository.Query()
+               .Where(x => x.State == "posted")
+               .SumAsync(x => x.AmountTotal);          // also AverageAsync, MinAsync, MaxAsync
+
+var perCustomer = await repository.Query()
+               .GroupBy(x => x.PartnerId)
+               .SumAsync(x => x.AmountTotal);          // or CountAsync()
+
+foreach (var group in perCustomer.Value)
+    Console.WriteLine($"{group.Key}: {group.Value} ({group.Count} invoices)");
+```
+
+
+### Dependency injection
+Package `PortaCapena.OdooJsonRpcClient.DependencyInjection` registers the client and repositories of every model, with `HttpClient` from `IHttpClientFactory`:
+```C#
+services.AddOdooClient(new OdooConfig(url, db, user, password));
+
+public InvoiceService(IOdooRepository<AccountMoveOdooModel> invoices) { }
+```
+
+To call as another user use `repository.ForUser(userName, apiKey)` or inject `IOdooClientFactory`:
+```C#
+var client = odooClientFactory.Create(userName, apiKey);
+var invoices = new OdooRepository<AccountMoveOdooModel>(client);
+```
+
+
 
 
 
@@ -243,6 +302,12 @@ Include reads only fields of the related model class (`SelectSimplifiedModel`). 
 
 ## OdooClient
 OdooRepository is a wrapper for OdooClient. This class give option for building more advanced requests or not implemented in this library.
+
+Client for another user with the same settings and HttpClient:
+```C#
+var userClient = client.ForUser("jan", "api-key");
+var userInvoices = invoiceRepository.ForUser("jan", "api-key");
+```
 
 
 
@@ -416,13 +481,26 @@ var pdf = Convert.FromBase64String(invoice.Value.InvoicePdfReportFile);
 
 
 
+## Migration from PortaCapena.OdooJsonRpcClient (1.x)
+Since 2.0 the namespaces have no `PortaCapena` prefix (the package id stays `PortaCapena.OdooJsonRpcClient`). Replace `PortaCapena.OdooJsonRpcClient` with `OdooJsonRpcClient` in `using` directives.
+
+Renamed:
+- `IOdooAtributtesModel` → `IOdooAttributesModel`, `OdooAtributtesModelExtensions` → `OdooAttributesModelExtensions`
+- `OdooOperation.OnChage` (`"onchage"`) → `OdooOperation.OnChange` (`"onchange"`)
+- static `OdooClient.ValidateServerCertificate` → `OdooConfig.ValidateServerCertificate`, static `OdooClient.BasicAuthenticationUsernamePassword` → `OdooConfig.BasicAuthentication` (set per connection)
+
+Removed:
+- static `OdooClient` methods taking `OdooConfig` / `userUid` and instance overloads taking `userUid` - use an `OdooClient` instance (it logs in itself), `client.ForUser(userName, password)` for other users; `CallAsync` / `CallAndDeserializeAsync` are now instance methods
+- separate `CancellationToken` overloads - `cancellationToken` is now an optional last parameter
+
+
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 
 Please make sure to update tests as appropriate.
 
 ### Running integration tests locally
-Integration tests in `PortaCapena.OdooJsonRpcClient.Example` need a running Odoo instance. The [`docker`](docker) folder contains one self-contained setup per Odoo version - each has its own `docker-compose.yml`, `seed.py` with test data and database, and they can run at the same time:
+Integration tests in `OdooJsonRpcClient.Example` need a running Odoo instance. The [`docker`](docker) folder contains one self-contained setup per Odoo version - each has its own `docker-compose.yml`, `seed.py` with test data and database, and they can run at the same time:
 
 | Version | Folder | Url | Database | Login | Used for |
 |---|---|---|---|---|---|
@@ -431,7 +509,7 @@ Integration tests in `PortaCapena.OdooJsonRpcClient.Example` need a running Odoo
 
 ```
 docker compose -f docker/odoo15/docker-compose.yml up -d     # first start initializes the database (a few minutes)
-dotnet test PortaCapena.OdooJsonRpcClient.Example
+dotnet test OdooJsonRpcClient.Example
 docker compose -f docker/odoo15/docker-compose.yml down -v   # stop and remove all data
 ```
 

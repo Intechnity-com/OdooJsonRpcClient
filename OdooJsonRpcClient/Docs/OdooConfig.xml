@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XML documentation of OdooConfig, referenced by <include> tags. -->
+<docs>
+
+  <member name="OdooConfig">
+    <summary>
+      Connection settings of an Odoo server: url, database, credentials, timeout and default <see cref="OdooContext"/>.
+      Clients created with equal url, database and user name share one login.
+    </summary>
+    <example>
+      <code>
+var config = new OdooConfig("https://my-company.odoo.com", "my-db", "admin", "api-key-or-password", "pl_PL");
+      </code>
+    </example>
+  </member>
+
+  <member name="ApiUrl">
+    <summary>Odoo server url without trailing slash, e.g. <c>https://my-company.odoo.com</c>.</summary>
+  </member>
+
+  <member name="ApiUrlJson">
+    <summary>JSON-RPC endpoint used for requests: <see cref="ApiUrl"/> + <c>/jsonrpc</c>.</summary>
+  </member>
+
+  <member name="DbName">
+    <summary>Odoo database name.</summary>
+  </member>
+
+  <member name="UserName">
+    <summary>Login of the Odoo user.</summary>
+  </member>
+
+  <member name="Password">
+    <summary>Password or API key of the Odoo user. An API key is recommended (Odoo user preferences - Account Security).</summary>
+  </member>
+
+  <member name="Timeout">
+    <summary>Timeout of a single request. Default (zero) means 100 seconds.</summary>
+  </member>
+
+  <member name="Context">
+    <summary>
+      Default Odoo context sent with requests (language, timezone, company...).
+      Used when a method is called without its own context; can be changed after creating the config.
+    </summary>
+  </member>
+
+  <member name="ctor">
+    <summary>Creates settings with empty context (Odoo uses the user's language and company).</summary>
+    <param name="apiUrl">Odoo server url, e.g. <c>https://my-company.odoo.com</c>; trailing slash is removed.</param>
+    <param name="dbName">Odoo database name.</param>
+    <param name="userName">Login of the Odoo user.</param>
+    <param name="password">Password or API key of the Odoo user.</param>
+    <param name="timeout">Timeout of a single request; default (zero) means 100 seconds.</param>
+    <param name="protocol">External API used for requests; default JSON-RPC, <see cref="Consts.OdooApiProtocol.JsonApi"/> for Odoo 19+ with an API key as <paramref name="password"/>.</param>
+    <exception cref="System.ArgumentException"><paramref name="apiUrl"/> is empty.</exception>
+  </member>
+
+  <member name="ctor.Context">
+    <summary>Creates settings with given default context (a copy is stored).</summary>
+    <param name="apiUrl">Odoo server url, e.g. <c>https://my-company.odoo.com</c>; trailing slash is removed.</param>
+    <param name="dbName">Odoo database name.</param>
+    <param name="userName">Login of the Odoo user.</param>
+    <param name="password">Password or API key of the Odoo user.</param>
+    <param name="context">Default context sent with requests.</param>
+    <param name="timeout">Timeout of a single request; default (zero) means 100 seconds.</param>
+    <param name="protocol">External API used for requests; default JSON-RPC, <see cref="Consts.OdooApiProtocol.JsonApi"/> for Odoo 19+ with an API key as <paramref name="password"/>.</param>
+    <exception cref="System.ArgumentException"><paramref name="apiUrl"/> is empty.</exception>
+  </member>
+
+  <member name="ctor.Language">
+    <summary>Creates settings with default language - translatable fields are returned in this language.</summary>
+    <param name="apiUrl">Odoo server url, e.g. <c>https://my-company.odoo.com</c>; trailing slash is removed.</param>
+    <param name="dbName">Odoo database name.</param>
+    <param name="userName">Login of the Odoo user.</param>
+    <param name="password">Password or API key of the Odoo user.</param>
+    <param name="language">Odoo language code, e.g. <c>en_US</c>, <c>pl_PL</c>; the language must be installed in Odoo.</param>
+    <param name="timeout">Timeout of a single request; default (zero) means 100 seconds.</param>
+    <param name="protocol">External API used for requests; default JSON-RPC, <see cref="Consts.OdooApiProtocol.JsonApi"/> for Odoo 19+ with an API key as <paramref name="password"/>.</param>
+    <exception cref="System.ArgumentException"><paramref name="apiUrl"/> is empty.</exception>
+  </member>
+
+  <member name="ctor.LanguageTimezone">
+    <summary>Creates settings with default language and timezone.</summary>
+    <param name="apiUrl">Odoo server url, e.g. <c>https://my-company.odoo.com</c>; trailing slash is removed.</param>
+    <param name="dbName">Odoo database name.</param>
+    <param name="userName">Login of the Odoo user.</param>
+    <param name="password">Password or API key of the Odoo user.</param>
+    <param name="language">Odoo language code, e.g. <c>en_US</c>, <c>pl_PL</c>.</param>
+    <param name="timezone">Timezone name, e.g. <c>Europe/Warsaw</c>. Odoo still stores and returns datetimes in UTC.</param>
+    <param name="timeout">Timeout of a single request; default (zero) means 100 seconds.</param>
+    <param name="protocol">External API used for requests; default JSON-RPC, <see cref="Consts.OdooApiProtocol.JsonApi"/> for Odoo 19+ with an API key as <paramref name="password"/>.</param>
+    <exception cref="System.ArgumentException"><paramref name="apiUrl"/> is empty.</exception>
+  </member>
+
+  <member name="WithUser">
+    <summary>Copies the settings (url, database, context, timeout, protocol, retry, certificate and basic authentication) with other user credentials.</summary>
+    <param name="userName">Login of the Odoo user.</param>
+    <param name="password">Password or API key of the Odoo user.</param>
+    <returns>New settings; this instance is not changed.</returns>
+  </member>
+
+  <member name="Protocol">
+    <summary>
+      External API used for requests. Default <see cref="Consts.OdooApiProtocol.JsonRpc"/> works with all Odoo versions;
+      <see cref="Consts.OdooApiProtocol.JsonApi"/> is for Odoo 19+ with an API key in <see cref="Password"/>.
+      All client, repository and query methods work the same with both protocols.
+    </summary>
+  </member>
+
+  <member name="RetryCount">
+    <summary>
+      How many times a read request (search, read, count, fields, login...) is repeated when the connection breaks
+      before Odoo answers, e.g. when the server closed a kept-alive connection. Default 1; 0 turns retries off.
+      Writes (create, write, unlink, actions, <c>CallMethodAsync</c> of other methods) are never repeated,
+      timeouts and Odoo errors are returned without retry.
+    </summary>
+  </member>
+
+  <member name="RetryDelay">
+    <summary>Wait before repeating a read request after a connection error (<see cref="RetryCount"/>). Default 100 ms.</summary>
+  </member>
+
+  <member name="ValidateServerCertificate">
+    <summary>
+      Set to false to accept an invalid server certificate, e.g. on a test system without valid SSL certificate. Default true.
+      Applies to the built-in HttpClient and to handlers from <see cref="OdooClient.CreateHttpMessageHandler"/>
+      (not to a HttpClient with own handler passed to the client).
+    </summary>
+  </member>
+
+  <member name="BasicAuthentication">
+    <summary>
+      User name and password of HTTP Basic Authentication (e.g. htaccess in front of Odoo), as <c>username:password</c>.
+      Sent with JSON-RPC requests; the JSON API uses the Authorization header for the API key.
+    </summary>
+  </member>
+
+</docs>
