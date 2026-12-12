@@ -28,7 +28,7 @@ namespace OdooJsonRpcClient.Request
 
 
         /// <include file='../Docs/OdooRequestModel.xml' path='docs/member[@name="ctor"]/*'/>
-        public OdooRequestModel(OdooRequestParams requestParams) : this("2.0", "call", requestParams)
+        public OdooRequestModel(OdooRequestParams requestParams) : this(OdooJsonRpcKey.Version, OdooJsonRpcKey.Call, requestParams)
         {
         }
         private static int _lastId = new Random().Next(0, 1000000);
@@ -142,21 +142,21 @@ namespace OdooJsonRpcClient.Request
             var result = new Dictionary<string, object>();
 
             if (context != null && context.Any())
-                result["context"] = context;
+                result[OdooArgument.Context] = context;
 
             if (query == null) return result;
 
             if (query.Limit.HasValue)
-                result["limit"] = query.Limit;
+                result[OdooArgument.Limit] = query.Limit;
 
             if (!string.IsNullOrWhiteSpace(query.Order))
-                result["order"] = query.Order;
+                result[OdooArgument.Order] = query.Order;
 
             if (query.Offset.HasValue)
-                result["offset"] = query.Offset;
+                result[OdooArgument.Offset] = query.Offset;
 
             if (query.ReturnFields.Any())
-                result["fields"] = query.ReturnFields.ToArray();
+                result[OdooArgument.Fields] = query.ReturnFields.ToArray();
 
             if (!result.Any()) return null;
 
@@ -174,7 +174,7 @@ namespace OdooJsonRpcClient.Request
         {
             var allKwargs = kwargs == null ? new Dictionary<string, object>() : new Dictionary<string, object>(kwargs);
             if (context != null && context.Any())
-                allKwargs["context"] = context;
+                allKwargs[OdooArgument.Context] = context;
 
             var param = new OdooRequestParams(config.ApiUrlJson, OdooService.Object, OdooServiceMethod.ExecuteKw, config.DbName, uid, config.Password, tableName, method, args ?? new object[0], allKwargs.Any() ? allKwargs : null);
             return new OdooRequestModel(param) { Config = config };

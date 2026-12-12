@@ -16,16 +16,16 @@ namespace OdooJsonRpcClient.Request
         /// </summary>
         internal static readonly Dictionary<string, string[]> ModelMethodArguments = new Dictionary<string, string[]>
         {
-            [OdooOperation.SearchRead] = new[] { "domain", "fields", "offset", "limit", "order" },
-            [OdooOperation.Search] = new[] { "domain", "offset", "limit", "order" },
-            [OdooOperation.SearchCount] = new[] { "domain", "limit" },
-            [OdooOperation.Create] = new[] { "vals_list" },
-            [OdooOperation.FieldsGet] = new[] { "allfields", "attributes" },
-            [OdooOperation.NameSearch] = new[] { "name", "domain", "operator", "limit" },
-            [OdooOperation.NameCreate] = new[] { "name" },
-            [OdooOperation.DefaultGet] = new[] { "fields" },
-            [OdooOperation.ReadGroup] = new[] { "domain", "fields", "groupby", "offset", "limit", "orderby", "lazy" },
-            [OdooOperation.CheckAccessRights] = new[] { "operation", "raise_exception" },
+            [OdooOperation.SearchRead] = new[] { OdooArgument.Domain, OdooArgument.Fields, OdooArgument.Offset, OdooArgument.Limit, OdooArgument.Order },
+            [OdooOperation.Search] = new[] { OdooArgument.Domain, OdooArgument.Offset, OdooArgument.Limit, OdooArgument.Order },
+            [OdooOperation.SearchCount] = new[] { OdooArgument.Domain, OdooArgument.Limit },
+            [OdooOperation.Create] = new[] { OdooArgument.ValsList },
+            [OdooOperation.FieldsGet] = new[] { OdooArgument.AllFields, OdooArgument.Attributes },
+            [OdooOperation.NameSearch] = new[] { OdooArgument.Name, OdooArgument.Domain, OdooArgument.Operator, OdooArgument.Limit },
+            [OdooOperation.NameCreate] = new[] { OdooArgument.Name },
+            [OdooOperation.DefaultGet] = new[] { OdooArgument.Fields },
+            [OdooOperation.ReadGroup] = new[] { OdooArgument.Domain, OdooArgument.Fields, OdooArgument.GroupBy, OdooArgument.Offset, OdooArgument.Limit, OdooArgument.OrderBy, OdooArgument.Lazy },
+            [OdooOperation.CheckAccessRights] = new[] { OdooArgument.Operation, OdooArgument.RaiseException },
         };
 
         /// <summary>
@@ -34,9 +34,9 @@ namespace OdooJsonRpcClient.Request
         /// </summary>
         internal static readonly Dictionary<string, string[]> RecordMethodArguments = new Dictionary<string, string[]>
         {
-            [OdooOperation.Read] = new[] { "fields", "load" },
-            [OdooOperation.Update] = new[] { "vals" },
-            [OdooOperation.Copy] = new[] { "default" },
+            [OdooOperation.Read] = new[] { OdooArgument.Fields, OdooArgument.Load },
+            [OdooOperation.Update] = new[] { OdooArgument.Vals },
+            [OdooOperation.Copy] = new[] { OdooArgument.Default },
         };
 
         /// <summary>
@@ -60,7 +60,7 @@ namespace OdooJsonRpcClient.Request
                 return new OdooJsonApiRequest
                 {
                     Url = config.ApiUrl + "/web/database/list",
-                    Body = new Dictionary<string, object> { ["jsonrpc"] = "2.0", ["id"] = request.Id, ["method"] = "call", ["params"] = new Dictionary<string, object>() },
+                    Body = new Dictionary<string, object> { [OdooJsonRpcKey.JsonRpc] = OdooJsonRpcKey.Version, [OdooJsonRpcKey.Id] = request.Id, [OdooJsonRpcKey.Method] = OdooJsonRpcKey.Call, [OdooJsonRpcKey.Params] = new Dictionary<string, object>() },
                     JsonRpcEnvelope = true
                 };
 
@@ -98,7 +98,7 @@ namespace OdooJsonRpcClient.Request
                 // record method: first positional argument are record ids
                 if (positional.Count > 0)
                 {
-                    body["ids"] = ToIds(positional[0]);
+                    body[OdooArgument.Ids] = ToIds(positional[0]);
                     positional.RemoveAt(0);
                 }
 
@@ -113,9 +113,9 @@ namespace OdooJsonRpcClient.Request
                     body[names[i]] = positional[i];
 
             // create of one record: JSON API takes only a list and returns a list of ids
-            if (method == OdooOperation.Create && body.TryGetValue("vals_list", out var values) && !IsList(values))
+            if (method == OdooOperation.Create && body.TryGetValue(OdooArgument.ValsList, out var values) && !IsList(values))
             {
-                body["vals_list"] = new[] { values };
+                body[OdooArgument.ValsList] = new[] { values };
                 call.Answer = OdooJsonApiAnswer.FirstId;
             }
 

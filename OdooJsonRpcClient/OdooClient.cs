@@ -564,9 +564,9 @@ namespace OdooJsonRpcClient
         {
             var domain = query?.Filters != null ? query.Filters.ToArray() : new object[0];
             var kwargs = new Dictionary<string, object>();
-            if (query?.Offset != null) kwargs["offset"] = query.Offset;
-            if (query?.Limit != null) kwargs["limit"] = query.Limit;
-            if (!string.IsNullOrWhiteSpace(query?.Order)) kwargs["order"] = query.Order;
+            if (query?.Offset != null) kwargs[OdooArgument.Offset] = query.Offset;
+            if (query?.Limit != null) kwargs[OdooArgument.Limit] = query.Limit;
+            if (!string.IsNullOrWhiteSpace(query?.Order)) kwargs[OdooArgument.Order] = query.Order;
 
             return await ExecuteAsync<long[]>(uid => OdooRequestModel.Call(Config, uid, tableName, OdooOperation.Search, new object[] { domain }, kwargs, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
@@ -576,7 +576,7 @@ namespace OdooJsonRpcClient
         {
             var tableName = OdooExtensions.GetOdooTableName<T>();
             var kwargs = new Dictionary<string, object>();
-            if (query?.ReturnFields != null && query.ReturnFields.Count > 0) kwargs["fields"] = query.ReturnFields.ToArray();
+            if (query?.ReturnFields != null && query.ReturnFields.Count > 0) kwargs[OdooArgument.Fields] = query.ReturnFields.ToArray();
 
             return await ExecuteAsync<T[]>(uid => OdooRequestModel.Call(Config, uid, tableName, OdooOperation.Read, new object[] { ids }, kwargs, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
@@ -584,7 +584,7 @@ namespace OdooJsonRpcClient
         public async Task<OdooResult<OdooDictionaryModel[]>> ReadAsync(string tableName, long[] ids, OdooQuery query = null, OdooContext context = null, CancellationToken cancellationToken = default)
         {
             var kwargs = new Dictionary<string, object>();
-            if (query?.ReturnFields != null && query.ReturnFields.Count > 0) kwargs["fields"] = query.ReturnFields.ToArray();
+            if (query?.ReturnFields != null && query.ReturnFields.Count > 0) kwargs[OdooArgument.Fields] = query.ReturnFields.ToArray();
 
             return await ExecuteAsync<OdooDictionaryModel[]>(uid => OdooRequestModel.Call(Config, uid, tableName, OdooOperation.Read, new object[] { ids }, kwargs, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
@@ -627,7 +627,7 @@ namespace OdooJsonRpcClient
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetModelAsync.Attributes"]/*'/>
         public async Task<OdooResult<Dictionary<string, OdooPropertyInfo>>> GetModelAsync(string tableName, string[] attributes, CancellationToken cancellationToken = default)
         {
-            var kwargs = new Dictionary<string, object> { ["attributes"] = attributes ?? new string[0] };
+            var kwargs = new Dictionary<string, object> { [OdooArgument.Attributes] = attributes ?? new string[0] };
             return await ExecuteAsync<Dictionary<string, OdooPropertyInfo>>(uid => OdooRequestModel.Call(Config, uid, tableName, OdooOperation.FieldsGet, new object[0], kwargs), cancellationToken).ConfigureAwait(false);
         }
 
@@ -640,7 +640,7 @@ namespace OdooJsonRpcClient
         {
             var domain = filter != null ? filter.ToArray() : new object[0];
             var args = new object[] { domain, fields ?? new string[0], groupBy ?? new string[0] };
-            var kwargs = new Dictionary<string, object> { ["lazy"] = lazy };
+            var kwargs = new Dictionary<string, object> { [OdooArgument.Lazy] = lazy };
             return await ExecuteAsync<OdooDictionaryModel[]>(uid => OdooRequestModel.Call(Config, uid, tableName, OdooOperation.ReadGroup, args, kwargs, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
 
@@ -653,7 +653,7 @@ namespace OdooJsonRpcClient
             if (result.Failed)
                 return OdooResult<OdooDictionaryModel[]>.FailedResult(result);
 
-            return result.ToResult(result.Value.Select(pair => OdooModelMapper.ToOdooDictionaryModel(tableName, new[] { "id", "display_name" }, pair)).ToArray());
+            return result.ToResult(result.Value.Select(pair => OdooModelMapper.ToOdooDictionaryModel(tableName, new[] { OdooArgument.Id, OdooArgument.DisplayName }, pair)).ToArray());
         }
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="NameCreateAsync"]/*'/>
@@ -663,7 +663,7 @@ namespace OdooJsonRpcClient
             if (result.Failed)
                 return OdooResult<OdooDictionaryModel>.FailedResult(result);
 
-            return result.ToResult(OdooModelMapper.ToOdooDictionaryModel(tableName, new[] { "id", "display_name" }, result.Value));
+            return result.ToResult(OdooModelMapper.ToOdooDictionaryModel(tableName, new[] { OdooArgument.Id, OdooArgument.DisplayName }, result.Value));
         }
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="CopyAsync.Model"]/*'/>

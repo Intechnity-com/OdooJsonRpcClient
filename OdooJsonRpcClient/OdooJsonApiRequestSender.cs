@@ -93,16 +93,16 @@ namespace OdooJsonRpcClient
             switch (answer)
             {
                 case OdooJsonApiAnswer.UserId:
-                    return value["uid"] ?? JValue.CreateNull();
+                    return value[OdooJsonRpcKey.Uid] ?? JValue.CreateNull();
 
                 case OdooJsonApiAnswer.Version:
-                    var info = value["version_info"] as JArray;
+                    var info = value[OdooJsonRpcKey.JsonApiVersionInfo] as JArray;
                     return new JObject
                     {
-                        ["server_version"] = value["version"],
-                        ["server_version_info"] = info,
-                        ["server_serie"] = info != null && info.Count > 1 ? $"{info[0]}.{info[1]}" : null,
-                        ["protocol_version"] = 1
+                        [OdooJsonRpcKey.ServerVersion] = value[OdooJsonRpcKey.JsonApiVersion],
+                        [OdooJsonRpcKey.ServerVersionInfo] = info,
+                        [OdooJsonRpcKey.ServerSerie] = info != null && info.Count > 1 ? $"{info[0]}.{info[1]}" : null,
+                        [OdooJsonRpcKey.ProtocolVersion] = 1
                     };
 
                 case OdooJsonApiAnswer.FirstId:

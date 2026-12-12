@@ -55,7 +55,7 @@ namespace OdooJsonRpcClient.Request
         {
             // search_read (not read): records without access are skipped instead of failing the whole query;
             // active_test off: archived records referenced by foreign keys are returned too (like many2one values of the main query)
-            var includeContext = new OdooContext(context ?? client.Config.Context) { [OdooArgument.ActiveTest] = false };
+            var includeContext = new OdooContext(context ?? client.Config.Context) { [OdooContextKey.ActiveTest] = false };
             var result = await client.GetAsync<TTarget>(new OdooIncludeSearchQuery<TTarget>(_query, ids, Children, _selectSimplifiedModel), includeContext, cancellationToken).ConfigureAwait(false);
 
             return result.Succeed
