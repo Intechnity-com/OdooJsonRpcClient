@@ -1,8 +1,8 @@
 ﻿# OdooJsonRpcClient
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Intechnity-com/OdooJsonRpcClient/blob/master/LICENSE.md)
-[![NuGet package](https://img.shields.io/nuget/v/OdooJsonRpcClient?color=blue&logo=NuGet&label=NuGet%20Package)](https://www.nuget.org/packages/OdooJsonRpcClient)
-[![Nuget](https://img.shields.io/nuget/dt/OdooJsonRpcClient?logo=NuGet&label=Downloads)](https://www.nuget.org/packages/OdooJsonRpcClient)
+[![NuGet package](https://img.shields.io/nuget/v/PortaCapena.OdooJsonRpcClient?color=blue&logo=NuGet&label=NuGet%20Package)](https://www.nuget.org/packages/PortaCapena.OdooJsonRpcClient)
+[![Nuget](https://img.shields.io/nuget/dt/PortaCapena.OdooJsonRpcClient?logo=NuGet&label=Downloads)](https://www.nuget.org/packages/PortaCapena.OdooJsonRpcClient)
 [![example workflow](https://github.com/Intechnity-com/OdooJsonRpcClient/actions/workflows/pr_build.yml/badge.svg?branch=master&event=push)](https://github.com/Intechnity-com/OdooJsonRpcClient/actions/workflows/pr_build.yml)
 [![example workflow](https://github.com/Intechnity-com/OdooJsonRpcClient/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/Intechnity-com/OdooJsonRpcClient/actions/workflows/codeql-analysis.yml)
 ![badge](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Intechnity-com/OdooJsonRpcClient/badges/code-coverage.json)
@@ -13,10 +13,10 @@ OdooJsonRpcClient is a C# library (.NET Standard) for communication with Odoo.
 ## Installation
 
 Use the package manager console, nuget package manager or check on
-[NuGet.org](https://www.nuget.org/packages/OdooJsonRpcClient/)
+[NuGet.org](https://www.nuget.org/packages/PortaCapena.OdooJsonRpcClient/)
 
 ```bash
-Install-Package OdooJsonRpcClient
+Install-Package PortaCapena.OdooJsonRpcClient
 ```
 
 
@@ -54,9 +54,9 @@ var model = OdooModelMapper.GetDotNetModel(tableName, modelResult.Value);
 Method `GetModelAsync` returns model with odoo specification.
 Method `GetDotNetModel()` from class `OdooModelMapper` returns string of class declaration that U can create and paste to Your project. Please don't use the models from the example project. Models are different depending on odoo version and added extensions.
 
-Models can also be generated to files with the `odoo-models` tool (package `OdooJsonRpcClient.Tool`):
+Models can also be generated to files with the `odoo-models` tool (package `PortaCapena.OdooJsonRpcClient.Tool`):
 ```bash
-dotnet tool install --global OdooJsonRpcClient.Tool
+dotnet tool install --global PortaCapena.OdooJsonRpcClient.Tool
 odoo-models --url http://localhost:8069 --db my-db --user admin --password admin --model product.product --model res.partner --output Models --namespace MyApp.Odoo
 ```
 
@@ -280,7 +280,7 @@ foreach (var group in perCustomer.Value)
 
 
 ### Dependency injection
-Package `OdooJsonRpcClient.DependencyInjection` registers the client and repositories of every model, with `HttpClient` from `IHttpClientFactory`:
+Package `PortaCapena.OdooJsonRpcClient.DependencyInjection` registers the client and repositories of every model, with `HttpClient` from `IHttpClientFactory`:
 ```C#
 services.AddOdooClient(new OdooConfig(url, db, user, password));
 
@@ -482,7 +482,7 @@ var pdf = Convert.FromBase64String(invoice.Value.InvoicePdfReportFile);
 
 
 ## Migration from PortaCapena.OdooJsonRpcClient (1.x)
-Since 2.0 the package and namespaces have no `PortaCapena` prefix. Replace the package `PortaCapena.OdooJsonRpcClient` with `OdooJsonRpcClient`, then replace `PortaCapena.OdooJsonRpcClient` with `OdooJsonRpcClient` in `using` directives.
+Since 2.0 the namespaces have no `PortaCapena` prefix (the package id stays `PortaCapena.OdooJsonRpcClient`). Replace `PortaCapena.OdooJsonRpcClient` with `OdooJsonRpcClient` in `using` directives.
 
 Renamed:
 - `IOdooAtributtesModel` → `IOdooAttributesModel`, `OdooAtributtesModelExtensions` → `OdooAttributesModelExtensions`
