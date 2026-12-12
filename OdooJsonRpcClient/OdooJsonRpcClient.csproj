@@ -11,7 +11,7 @@
     <PackageIcon>ic_project.png</PackageIcon>
     <PackageIconUrl />
     <RepositoryUrl>https://github.com/Intechnity-com/OdooJsonRpcClient</RepositoryUrl>
-    <Copyright>Patryk Bujalla</Copyright>
+    <Copyright>Intechnity</Copyright>
     <PackageTags>Odoo JsonRpc Client</PackageTags>
     <Description>JsonRpc Odoo Client</Description>
     <Version>2.0.0</Version>

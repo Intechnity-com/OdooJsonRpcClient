@@ -66,18 +66,6 @@ namespace OdooJsonRpcClient.Example.Api
         }
 
         [Fact]
-        public async Task Static_api_with_explicit_user_id_works()
-        {
-            var login = await OdooClient.LoginAsync(JsonApiTestConfig);
-            login.Succeed.Should().BeTrue();
-
-            var result = await OdooClient.GetAsync<IntegrationPartnerOdooModel>(JsonApiTestConfig, login.Value, OdooQuery<IntegrationPartnerOdooModel>.Create().Take(3));
-
-            result.Succeed.Should().BeTrue();
-            result.Value.Should().HaveCount(3);
-        }
-
-        [Fact]
         public async Task Version_is_returned()
         {
             var result = await new OdooClient(JsonApiTestConfig).GetVersionAsync();

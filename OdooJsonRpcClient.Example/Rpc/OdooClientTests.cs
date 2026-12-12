@@ -512,13 +512,14 @@ namespace OdooJsonRpcClient.Example.Rpc
         {
             try
             {
-                var loginResult = await OdooClient.LoginAsync(TestConfig);
+                var client = new OdooClient(TestConfig);
+                var loginResult = await client.LoginAsync();
 
                 var param = new OdooRequestParams(TestConfig.ApiUrlJson, "object", "execute", TestConfig.DbName, loginResult.Value, TestConfig.Password, "sale.order", OdooOperation.OnChange,
                     new Dictionary<string, int>() { { "onchange_pricelist_id", 17 } }, 135);
                 var request = new OdooRequestModel(param);
 
-                var result = OdooClient.CallAsync(request);
+                var result = await client.CallAsync(request);
 
             }
             catch (Exception e)

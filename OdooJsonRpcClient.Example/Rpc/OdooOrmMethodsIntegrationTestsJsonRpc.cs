@@ -182,11 +182,9 @@ namespace OdooJsonRpcClient.Example.Rpc
         public async Task GetDatabases_lists_test_database()
         {
             var instance = await new OdooClient(TestConfig).GetDatabasesAsync();
-            var shared = await OdooClient.GetDatabasesAsync(TestConfig);
 
             instance.Succeed.Should().BeTrue(instance.Message);
             instance.Value.Should().Contain(TestConfig.DbName);
-            shared.Value.Should().Equal(instance.Value);
         }
 
         [Fact]

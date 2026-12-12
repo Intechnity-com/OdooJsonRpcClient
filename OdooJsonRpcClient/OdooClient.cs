@@ -59,6 +59,12 @@ namespace OdooJsonRpcClient
             _httpClient = httpClient ?? DefaultHttpClient;
         }
 
+        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="ForUser"]/*'/>
+        public OdooClient ForUser(string userName, string password)
+        {
+            return new OdooClient(Config.WithUser(userName, password), _httpClient);
+        }
+
         #region Get
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetAsync.Model"]/*'/>
@@ -67,35 +73,11 @@ namespace OdooJsonRpcClient
             var tableName = OdooExtensions.GetOdooTableName<T>();
             return await ExecuteAsync<T[]>(uid => OdooRequestModel.SearchRead(Config, uid, tableName, query, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetAsync.Model.UserUid"]/*'/>
-        public async Task<OdooResult<T[]>> GetAsync<T>(int userUid, OdooQuery query = null, OdooContext context = null, CancellationToken cancellationToken = default) where T : IOdooModel, new()
-        {
-            var request = OdooRequestModel.SearchRead(Config, userUid, OdooExtensions.GetOdooTableName<T>(), query, SelectContext(context));
-            return await SendAsync<T[]>(request, cancellationToken).ConfigureAwait(false);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetAsync.Model.Static"]/*'/>
-        public static async Task<OdooResult<T[]>> GetAsync<T>(OdooConfig odooConfig, int userUid, OdooQuery query = null, OdooContext context = null, CancellationToken cancellationToken = default) where T : IOdooModel, new()
-        {
-            var request = OdooRequestModel.SearchRead(odooConfig, userUid, OdooExtensions.GetOdooTableName<T>(), query, context);
-            return await SendAsync<T[]>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
-        }
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetAsync.Table"]/*'/>
         public async Task<OdooResult<OdooDictionaryModel[]>> GetAsync(string tableName, OdooQuery query = null, OdooContext context = null, CancellationToken cancellationToken = default)
         {
             return await ExecuteAsync<OdooDictionaryModel[]>(uid => OdooRequestModel.SearchRead(Config, uid, tableName, query, SelectContext(context)), cancellationToken).ConfigureAwait(false);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetAsync.Table.UserUid"]/*'/>
-        public async Task<OdooResult<OdooDictionaryModel[]>> GetAsync(string tableName, int userUid, OdooQuery query = null, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            var request = OdooRequestModel.SearchRead(Config, userUid, tableName, query, SelectContext(context));
-            return await SendAsync<OdooDictionaryModel[]>(request, cancellationToken).ConfigureAwait(false);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetAsync.Table.Static"]/*'/>
-        public static async Task<OdooResult<OdooDictionaryModel[]>> GetAsync(string tableName, OdooConfig odooConfig, int userUid, OdooQuery query = null, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            var request = OdooRequestModel.SearchRead(odooConfig, userUid, tableName, query, context);
-            return await SendAsync<OdooDictionaryModel[]>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
         }
 
         #endregion
@@ -108,18 +90,6 @@ namespace OdooJsonRpcClient
             var tableName = OdooExtensions.GetOdooTableName<T>();
             return await ExecuteAsync<long>(uid => OdooRequestModel.SearchCount(Config, uid, tableName, query, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetCountAsync.UserUid"]/*'/>
-        public async Task<OdooResult<long>> GetCountAsync<T>(int userUid, OdooQuery query = null, OdooContext context = null, CancellationToken cancellationToken = default) where T : IOdooModel, new()
-        {
-            var request = OdooRequestModel.SearchCount(Config, userUid, OdooExtensions.GetOdooTableName<T>(), query, SelectContext(context));
-            return await SendAsync<long>(request, cancellationToken).ConfigureAwait(false);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetCountAsync.Static"]/*'/>
-        public static async Task<OdooResult<long>> GetCountAsync<T>(OdooConfig odooConfig, int userUid, OdooQuery query = null, OdooContext context = null, CancellationToken cancellationToken = default) where T : IOdooModel, new()
-        {
-            var request = OdooRequestModel.SearchCount(odooConfig, userUid, OdooExtensions.GetOdooTableName<T>(), query, context);
-            return await SendAsync<long>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
-        }
 
         #endregion
 
@@ -131,23 +101,11 @@ namespace OdooJsonRpcClient
             var tableName = model.OdooTableName();
             return await ExecuteAsync<long>(uid => OdooRequestModel.Create(Config, uid, tableName, model, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="CreateAsync.Model.Static"]/*'/>
-        public static async Task<OdooResult<long>> CreateAsync(OdooConfig odooConfig, int userUid, IOdooCreateModel model, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            var request = OdooRequestModel.Create(odooConfig, userUid, model.OdooTableName(), model, context);
-            return await SendAsync<long>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
-        }
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="CreateAsync.Dictionary"]/*'/>
         public async Task<OdooResult<long>> CreateAsync(OdooDictionaryModel model, OdooContext context = null, CancellationToken cancellationToken = default)
         {
             var tableName = GetTableName(model);
             return await ExecuteAsync<long>(uid => OdooRequestModel.Create(Config, uid, tableName, model, SelectContext(context)), cancellationToken).ConfigureAwait(false);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="CreateAsync.Dictionary.Static"]/*'/>
-        public static async Task<OdooResult<long>> CreateAsync(OdooConfig odooConfig, int userUid, OdooDictionaryModel model, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            var request = OdooRequestModel.Create(odooConfig, userUid, GetTableName(model), model, context);
-            return await SendAsync<long>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
         }
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="CreateAsync.Models"]/*'/>
@@ -157,26 +115,12 @@ namespace OdooJsonRpcClient
             var tableName = GetSingleTableName(list.Select(x => x.OdooTableName()));
             return await ExecuteAsync<long[]>(uid => OdooRequestModel.Create(Config, uid, tableName, list, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="CreateAsync.Models.Static"]/*'/>
-        public static async Task<OdooResult<long[]>> CreateAsync(OdooConfig odooConfig, int userUid, IEnumerable<IOdooCreateModel> models, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            var list = RequireNotEmpty(models, nameof(models));
-            var request = OdooRequestModel.Create(odooConfig, userUid, GetSingleTableName(list.Select(x => x.OdooTableName())), list, context);
-            return await SendAsync<long[]>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
-        }
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="CreateAsync.Dictionaries"]/*'/>
         public async Task<OdooResult<long[]>> CreateAsync(IEnumerable<OdooDictionaryModel> models, OdooContext context = null, CancellationToken cancellationToken = default)
         {
             var list = RequireNotEmpty(models, nameof(models));
             var tableName = GetSingleTableName(list.Select(x => GetTableName(x)));
             return await ExecuteAsync<long[]>(uid => OdooRequestModel.Create(Config, uid, tableName, list, SelectContext(context)), cancellationToken).ConfigureAwait(false);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="CreateAsync.Dictionaries.Static"]/*'/>
-        public static async Task<OdooResult<long[]>> CreateAsync(OdooConfig odooConfig, int userUid, IEnumerable<OdooDictionaryModel> models, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            var list = RequireNotEmpty(models, nameof(models));
-            var request = OdooRequestModel.Create(odooConfig, userUid, GetSingleTableName(list.Select(x => GetTableName(x))), list, context);
-            return await SendAsync<long[]>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
         }
 
         #endregion
@@ -188,22 +132,10 @@ namespace OdooJsonRpcClient
         {
             return await ExecuteAsync<T>(uid => OdooRequestModel.Action(Config, uid, tableName, action, param, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="ActionAsync.Static"]/*'/>
-        public static async Task<OdooResult<T>> ActionAsync<T>(OdooConfig odooConfig, int userUid, string tableName, string action, object model, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            var request = OdooRequestModel.Action(odooConfig, userUid, tableName, action, model, context);
-            return await SendAsync<T>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
-        }
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="ActionCollectionAsync"]/*'/>
         public async Task<OdooResult<T>> ActionCollectionAsync<T>(string tableName, string action, object param, OdooContext context = null, CancellationToken cancellationToken = default)
         {
             return await ExecuteAsync<T>(uid => OdooRequestModel.ActionCollection(Config, uid, tableName, action, param, SelectContext(context)), cancellationToken).ConfigureAwait(false);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="ActionCollectionAsync.Static"]/*'/>
-        public static async Task<OdooResult<T>> ActionCollectionAsync<T>(OdooConfig odooConfig, int userUid, string tableName, string action, object model, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            var request = OdooRequestModel.ActionCollection(odooConfig, userUid, tableName, action, model, context);
-            return await SendAsync<T>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
         }
 
         #endregion
@@ -215,20 +147,10 @@ namespace OdooJsonRpcClient
         {
             return UpdateRangeAsync(model, new[] { id }, context, cancellationToken);
         }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="UpdateAsync.Model.Static"]/*'/>
-        public static Task<OdooResult<bool>> UpdateAsync(OdooConfig odooConfig, int userUid, IOdooCreateModel model, long id, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            return UpdateRangeAsync(odooConfig, userUid, model, new[] { id }, context, cancellationToken);
-        }
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="UpdateAsync.Dictionary"]/*'/>
         public Task<OdooResult<bool>> UpdateAsync(OdooDictionaryModel model, long id, OdooContext context = null, CancellationToken cancellationToken = default)
         {
             return UpdateRangeAsync(model, new[] { id }, context, cancellationToken);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="UpdateAsync.Dictionary.Static"]/*'/>
-        public static Task<OdooResult<bool>> UpdateAsync(OdooConfig odooConfig, int userUid, OdooDictionaryModel model, long id, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            return UpdateRangeAsync(odooConfig, userUid, model, new[] { id }, context, cancellationToken);
         }
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="UpdateRangeAsync.Model"]/*'/>
@@ -237,23 +159,11 @@ namespace OdooJsonRpcClient
             var tableName = model.OdooTableName();
             return await ExecuteAsync<bool>(uid => OdooRequestModel.Update(Config, uid, tableName, ids, model, SelectContext(context)), cancellationToken).ConfigureAwait(false);
         }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="UpdateRangeAsync.Model.Static"]/*'/>
-        public static async Task<OdooResult<bool>> UpdateRangeAsync(OdooConfig odooConfig, int userUid, IOdooCreateModel model, long[] ids, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            var request = OdooRequestModel.Update(odooConfig, userUid, model.OdooTableName(), ids, model, context);
-            return await SendAsync<bool>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
-        }
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="UpdateRangeAsync.Dictionary"]/*'/>
         public async Task<OdooResult<bool>> UpdateRangeAsync(OdooDictionaryModel model, long[] ids, OdooContext context = null, CancellationToken cancellationToken = default)
         {
             var tableName = GetTableName(model);
             return await ExecuteAsync<bool>(uid => OdooRequestModel.Update(Config, uid, tableName, ids, model, SelectContext(context)), cancellationToken).ConfigureAwait(false);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="UpdateRangeAsync.Dictionary.Static"]/*'/>
-        public static async Task<OdooResult<bool>> UpdateRangeAsync(OdooConfig odooConfig, int userUid, OdooDictionaryModel model, long[] ids, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            var request = OdooRequestModel.Update(odooConfig, userUid, GetTableName(model), ids, model, context);
-            return await SendAsync<bool>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
         }
 
         #endregion
@@ -271,11 +181,6 @@ namespace OdooJsonRpcClient
         {
             return DeleteRangeAsync(tableName, new[] { id }, context, cancellationToken);
         }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="DeleteAsync.Static"]/*'/>
-        public static Task<OdooResult<bool>> DeleteAsync(OdooConfig odooConfig, int userUid, string tableName, long id, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            return DeleteRangeAsync(odooConfig, userUid, tableName, new[] { id }, context, cancellationToken);
-        }
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="DeleteRangeAsync.Models"]/*'/>
         public async Task<OdooResult<bool>> DeleteRangeAsync(IOdooModel[] models, OdooContext context = null, CancellationToken cancellationToken = default)
@@ -288,12 +193,6 @@ namespace OdooJsonRpcClient
         public async Task<OdooResult<bool>> DeleteRangeAsync(string tableName, long[] ids, OdooContext context = null, CancellationToken cancellationToken = default)
         {
             return await ExecuteAsync<bool>(uid => OdooRequestModel.Delete(Config, uid, tableName, ids, SelectContext(context)), cancellationToken).ConfigureAwait(false);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="DeleteRangeAsync.Static"]/*'/>
-        public static async Task<OdooResult<bool>> DeleteRangeAsync(OdooConfig odooConfig, int userUid, string tableName, long[] ids, OdooContext context = null, CancellationToken cancellationToken = default)
-        {
-            var request = OdooRequestModel.Delete(odooConfig, userUid, tableName, ids, context);
-            return await SendAsync<bool>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
         }
 
         #endregion
@@ -321,11 +220,6 @@ namespace OdooJsonRpcClient
 
             return result;
         }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="LoginAsync.Static"]/*'/>
-        public static Task<OdooResult<int>> LoginAsync(OdooConfig odooConfig, CancellationToken cancellationToken = default)
-        {
-            return LoginAsync(DefaultHttpClient, odooConfig, cancellationToken);
-        }
 
         private static async Task<OdooResult<int>> LoginAsync(HttpClient httpClient, OdooConfig odooConfig, CancellationToken cancellationToken)
         {
@@ -346,20 +240,9 @@ namespace OdooJsonRpcClient
         #region Build C# Model
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetModelAsync"]/*'/>
-        public Task<OdooResult<Dictionary<string, OdooPropertyInfo>>> GetModelAsync(string tableName)
-        {
-            return GetModelAsync(tableName, CancellationToken.None);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetModelAsync.CancellationToken"]/*'/>
-        public async Task<OdooResult<Dictionary<string, OdooPropertyInfo>>> GetModelAsync(string tableName, CancellationToken cancellationToken)
+        public async Task<OdooResult<Dictionary<string, OdooPropertyInfo>>> GetModelAsync(string tableName, CancellationToken cancellationToken = default)
         {
             return await ExecuteAsync<Dictionary<string, OdooPropertyInfo>>(uid => OdooRequestModel.ModelFields(Config, uid, tableName), cancellationToken).ConfigureAwait(false);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetModelAsync.Static"]/*'/>
-        public static async Task<OdooResult<Dictionary<string, OdooPropertyInfo>>> GetModelAsync(OdooConfig odooConfig, int userUid, string tableName, CancellationToken cancellationToken = default)
-        {
-            var request = OdooRequestModel.ModelFields(odooConfig, userUid, tableName);
-            return await SendAsync<Dictionary<string, OdooPropertyInfo>>(DefaultHttpClient, request, odooConfig.Timeout, cancellationToken).ConfigureAwait(false);
         }
 
         #endregion
@@ -371,26 +254,21 @@ namespace OdooJsonRpcClient
         {
             return SendAsync<OdooVersion>(OdooRequestModel.Version(Config), cancellationToken);
         }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetVersionAsync.Static"]/*'/>
-        public static Task<OdooResult<OdooVersion>> GetVersionAsync(OdooConfig odooConfig, CancellationToken cancellationToken = default)
-        {
-            return SendAsync<OdooVersion>(DefaultHttpClient, OdooRequestModel.Version(odooConfig), odooConfig.Timeout, cancellationToken);
-        }
 
         #endregion
 
         #region Transport
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="CallAndDeserializeAsync"]/*'/>
-        public static Task<OdooResult<T>> CallAndDeserializeAsync<T>(OdooRequestModel request, CancellationToken cancellationToken = default)
+        public Task<OdooResult<T>> CallAndDeserializeAsync<T>(OdooRequestModel request, CancellationToken cancellationToken = default)
         {
-            return SendAsync<T>(DefaultHttpClient, request, default, cancellationToken);
+            return SendAsync<T>(_httpClient, request, Config.Timeout, cancellationToken);
         }
 
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="CallAsync"]/*'/>
-        public static Task<HttpResponseMessage> CallAsync(OdooRequestModel requestModel, CancellationToken cancellationToken = default)
+        public Task<HttpResponseMessage> CallAsync(OdooRequestModel requestModel, CancellationToken cancellationToken = default)
         {
-            return PostAsync(DefaultHttpClient, requestModel, cancellationToken);
+            return PostAsync(_httpClient, requestModel, cancellationToken);
         }
 
         /// <summary>
@@ -696,11 +574,6 @@ namespace OdooJsonRpcClient
         public Task<OdooResult<string[]>> GetDatabasesAsync(CancellationToken cancellationToken = default)
         {
             return SendAsync<string[]>(OdooRequestModel.DatabaseList(Config), cancellationToken);
-        }
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="GetDatabasesAsync.Static"]/*'/>
-        public static Task<OdooResult<string[]>> GetDatabasesAsync(OdooConfig odooConfig, CancellationToken cancellationToken = default)
-        {
-            return SendAsync<string[]>(DefaultHttpClient, OdooRequestModel.DatabaseList(odooConfig), odooConfig.Timeout, cancellationToken);
         }
 
         #endregion

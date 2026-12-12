@@ -287,6 +287,12 @@ services.AddOdooClient(new OdooConfig(url, db, user, password));
 public InvoiceService(IOdooRepository<AccountMoveOdooModel> invoices) { }
 ```
 
+To call as another user use `repository.ForUser(userName, apiKey)` or inject `IOdooClientFactory`:
+```C#
+var client = odooClientFactory.Create(userName, apiKey);
+var invoices = new OdooRepository<AccountMoveOdooModel>(client);
+```
+
 
 
 
@@ -296,6 +302,12 @@ public InvoiceService(IOdooRepository<AccountMoveOdooModel> invoices) { }
 
 ## OdooClient
 OdooRepository is a wrapper for OdooClient. This class give option for building more advanced requests or not implemented in this library.
+
+Client for another user with the same settings and HttpClient:
+```C#
+var userClient = client.ForUser("jan", "api-key");
+var userInvoices = invoiceRepository.ForUser("jan", "api-key");
+```
 
 
 
@@ -476,6 +488,10 @@ Renamed:
 - `IOdooAtributtesModel` → `IOdooAttributesModel`, `OdooAtributtesModelExtensions` → `OdooAttributesModelExtensions`
 - `OdooOperation.OnChage` (`"onchage"`) → `OdooOperation.OnChange` (`"onchange"`)
 - static `OdooClient.ValidateServerCertificate` → `OdooConfig.ValidateServerCertificate`, static `OdooClient.BasicAuthenticationUsernamePassword` → `OdooConfig.BasicAuthentication` (set per connection)
+
+Removed:
+- static `OdooClient` methods taking `OdooConfig` / `userUid` and instance overloads taking `userUid` - use an `OdooClient` instance (it logs in itself), `client.ForUser(userName, password)` for other users; `CallAsync` / `CallAndDeserializeAsync` are now instance methods
+- separate `CancellationToken` overloads - `cancellationToken` is now an optional last parameter
 
 
 ## Contributing

@@ -17,6 +17,15 @@ public class InvoiceService
 }
 ```
 
+Create a client for another user (settings and HttpClient from the registration):
+```C#
+public InvoiceService(IOdooClientFactory odooClientFactory)
+{
+    var client = odooClientFactory.Create(userName, apiKey);
+    var invoices = new OdooRepository<AccountMoveOdooModel>(client);
+}
+```
+
 `AddOdooClient` returns `IHttpClientBuilder`, so the HttpClient can be configured further:
 ```C#
 services.AddOdooClient(config)

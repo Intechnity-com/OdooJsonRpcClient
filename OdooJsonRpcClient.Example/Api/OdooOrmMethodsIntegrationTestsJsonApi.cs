@@ -184,11 +184,9 @@ namespace OdooJsonRpcClient.Example.Api
         public async Task GetDatabases_lists_test_database()
         {
             var instance = await new OdooClient(JsonApiTestConfig).GetDatabasesAsync();
-            var shared = await OdooClient.GetDatabasesAsync(JsonApiTestConfig);
 
             instance.Succeed.Should().BeTrue(instance.Message);
             instance.Value.Should().Contain(JsonApiTestConfig.DbName);
-            shared.Value.Should().Equal(instance.Value);
         }
 
         [Fact]
