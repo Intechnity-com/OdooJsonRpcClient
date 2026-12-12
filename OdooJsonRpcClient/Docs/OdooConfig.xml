@@ -114,4 +114,19 @@ var config = new OdooConfig("https://my-company.odoo.com", "my-db", "admin", "ap
     <summary>Wait before repeating a read request after a connection error (<see cref="RetryCount"/>). Default 100 ms.</summary>
   </member>
 
+  <member name="ValidateServerCertificate">
+    <summary>
+      Set to false to accept an invalid server certificate, e.g. on a test system without valid SSL certificate. Default true.
+      Applies to the built-in HttpClient and to handlers from <see cref="OdooClient.CreateHttpMessageHandler"/>
+      (not to a HttpClient with own handler passed to the client).
+    </summary>
+  </member>
+
+  <member name="BasicAuthentication">
+    <summary>
+      User name and password of HTTP Basic Authentication (e.g. htaccess in front of Odoo), as <c>username:password</c>.
+      Sent with JSON-RPC requests; the JSON API uses the Authorization header for the API key.
+    </summary>
+  </member>
+
 </docs>
