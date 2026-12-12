@@ -348,7 +348,7 @@ namespace OdooJsonRpcClient
                 message.Content = new StringContent(json, Encoding.UTF8, "application/json");
                 message.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 message.Headers.ExpectContinue = false;
-                message.Properties[OdooConfig.HttpRequestProperty] = requestModel.Config;
+                OdooHttpRequestConfig.Set(message, requestModel.Config);
 
                 var basicAuthentication = requestModel.Config?.BasicAuthentication;
                 if (!string.IsNullOrEmpty(basicAuthentication))
@@ -378,7 +378,7 @@ namespace OdooJsonRpcClient
         private static bool ServerCertificateValidation(HttpRequestMessage httpRequestMessage, X509Certificate2 x509Certificate2, X509Chain x509Chain, SslPolicyErrors sslPolicyErrors)
         {
             // OdooConfig.ValidateServerCertificate of the client that sent the request
-            var config = httpRequestMessage?.Properties.TryGetValue(OdooConfig.HttpRequestProperty, out var value) == true ? value as OdooConfig : null;
+            var config = OdooHttpRequestConfig.Get(httpRequestMessage);
             return sslPolicyErrors == SslPolicyErrors.None || config?.ValidateServerCertificate == false;
         }
 

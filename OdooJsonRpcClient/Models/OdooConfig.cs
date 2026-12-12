@@ -36,9 +36,6 @@ namespace OdooJsonRpcClient.Models
         /// <include file='../Docs/OdooConfig.xml' path='docs/member[@name="BasicAuthentication"]/*'/>
         public string BasicAuthentication { get; set; }
 
-        /// <summary>Key of <c>HttpRequestMessage.Properties</c> with the config of the request (read by the certificate check).</summary>
-        internal const string HttpRequestProperty = "OdooJsonRpcClient.OdooConfig";
-
 
         /// <include file='../Docs/OdooConfig.xml' path='docs/member[@name="ctor"]/*'/>
         public OdooConfig(string apiUrl, string dbName, string userName, string password, TimeSpan timeout = default(TimeSpan), Consts.OdooApiProtocol protocol = Consts.OdooApiProtocol.JsonRpc)

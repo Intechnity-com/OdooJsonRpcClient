@@ -273,6 +273,7 @@
       Pass the result to <see cref="Converters.OdooModelMapper.GetDotNetModel"/> to generate a C# model class.
     </summary>
     <param name="tableName">Odoo model name, e.g. <c>res.partner</c>.</param>
+    <param name="cancellationToken">Cancels the request.</param>
     <returns>Field name -> definition (type, relation, required, selection values...), or failed result.</returns>
   </member>
 
