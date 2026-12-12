@@ -3,9 +3,9 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <Authors>Patryk Bujalla</Authors>
-    <Company>Patryk Bujalla</Company>
-    <PackageProjectUrl>https://github.com/patricoos/PortaCapena.OdooJsonRpcClient</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/patricoos/PortaCapena.OdooJsonRpcClient</RepositoryUrl>
+    <Company>Intechnity</Company>
+    <PackageProjectUrl>https://github.com/Intechnity-com/OdooJsonRpcClient</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Intechnity-com/OdooJsonRpcClient</RepositoryUrl>
     <Copyright>Patryk Bujalla</Copyright>
     <PackageTags>Odoo JsonRpc Client DependencyInjection HttpClientFactory</PackageTags>
     <Description>Registers Odoo JsonRpc client and repositories in Microsoft dependency injection, with HttpClient from IHttpClientFactory.</Description>

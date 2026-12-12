@@ -9,9 +9,9 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>odoo-models</ToolCommandName>
     <Authors>Patryk Bujalla</Authors>
-    <Company>Patryk Bujalla</Company>
-    <PackageProjectUrl>https://github.com/patricoos/PortaCapena.OdooJsonRpcClient</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/patricoos/PortaCapena.OdooJsonRpcClient</RepositoryUrl>
+    <Company>Intechnity</Company>
+    <PackageProjectUrl>https://github.com/Intechnity-com/OdooJsonRpcClient</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Intechnity-com/OdooJsonRpcClient</RepositoryUrl>
     <Copyright>Patryk Bujalla</Copyright>
     <PackageTags>Odoo JsonRpc Client model generator dotnet-tool</PackageTags>
     <Description>Generates C# models of Odoo tables for OdooJsonRpcClient: dotnet odoo-models --url ... --db ... --user ... --model sale.order</Description>
