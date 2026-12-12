@@ -280,12 +280,12 @@ namespace OdooJsonRpcClient.Tests.Client
         [InlineData(true, SslPolicyErrors.None, true)]
         [InlineData(true, SslPolicyErrors.RemoteCertificateChainErrors, false)]
         [InlineData(false, SslPolicyErrors.RemoteCertificateChainErrors, true)]
-        public void Server_certificate_is_checked_by_config_of_the_request(bool validate, SslPolicyErrors errors, bool expected)
+        public async Task Server_certificate_is_checked_by_config_of_the_request(bool validate, SslPolicyErrors errors, bool expected)
         {
-            var config = _server.CreateConfig();
-            config.ValidateServerCertificate = validate;
-            var request = new HttpRequestMessage(HttpMethod.Post, config.ApiUrlJson);
-            request.Properties["OdooJsonRpcClient.OdooConfig"] = config;
+            var client = _server.CreateClient();
+            client.Config.ValidateServerCertificate = validate;
+            await client.GetVersionAsync();
+            var request = _server.Requests.Single().Message;
 
             using var handler = OdooClient.CreateHttpMessageHandler();
 
