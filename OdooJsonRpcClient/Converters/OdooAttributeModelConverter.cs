@@ -12,7 +12,7 @@ namespace OdooJsonRpcClient.Converters
     {
         public override bool CanConvert(Type objectType)
         {
-            return typeof(IOdooAtributtesModel).IsAssignableFrom(objectType)
+            return typeof(IOdooAttributesModel).IsAssignableFrom(objectType)
                 && objectType.IsClass
                 && !objectType.IsAbstract
                 && OdooPropertyAttributes.UsesOdooProperty(objectType);

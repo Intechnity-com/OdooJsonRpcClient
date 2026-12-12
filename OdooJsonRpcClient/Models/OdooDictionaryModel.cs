@@ -38,19 +38,19 @@ namespace OdooJsonRpcClient.Models
         }
 
         /// <include file='../Docs/OdooDictionaryModel.xml' path='docs/member[@name="Create.Model"]/*'/>
-        public static OdooDictionaryModel<T> Create<T>() where T : IOdooAtributtesModel, new()
+        public static OdooDictionaryModel<T> Create<T>() where T : IOdooAttributesModel, new()
         {
             return new OdooDictionaryModel<T>();
         }
 
         /// <include file='../Docs/OdooDictionaryModel.xml' path='docs/member[@name="Create.Initializer"]/*'/>
-        public static OdooDictionaryModel<T> Create<T>(Expression<Func<T>> expression) where T : IOdooAtributtesModel, new()
+        public static OdooDictionaryModel<T> Create<T>(Expression<Func<T>> expression) where T : IOdooAttributesModel, new()
         {
             return new OdooDictionaryModel<T>().Add(expression);
         }
 
         /// <include file='../Docs/OdooDictionaryModel.xml' path='docs/member[@name="Create.Property"]/*'/>
-        public static OdooDictionaryModel Create<T>(Expression<Func<T, object>> expression, object value) where T : IOdooAtributtesModel, new()
+        public static OdooDictionaryModel Create<T>(Expression<Func<T, object>> expression, object value) where T : IOdooAttributesModel, new()
         {
             return new OdooDictionaryModel<T>().Add(expression, value);
         }
@@ -58,7 +58,7 @@ namespace OdooJsonRpcClient.Models
         //TODO: Rename to set / addOrUpdate ?
 
         /// <include file='../Docs/OdooDictionaryModel.xml' path='docs/member[@name="Add.Property"]/*'/>
-        public OdooDictionaryModel Add<T>(Expression<Func<T, object>> expression, object value) where T : IOdooAtributtesModel
+        public OdooDictionaryModel Add<T>(Expression<Func<T, object>> expression, object value) where T : IOdooAttributesModel
         {
             if (TableName == null && TryGetOdooTableName(expression, out var tableName))
                 TableName = tableName;
@@ -67,7 +67,7 @@ namespace OdooJsonRpcClient.Models
         }
 
         /// <include file='../Docs/OdooDictionaryModel.xml' path='docs/member[@name="Add.Initializer"]/*'/>
-        public OdooDictionaryModel Add<T>(Expression<Func<T>> expression) where T : IOdooAtributtesModel, new()
+        public OdooDictionaryModel Add<T>(Expression<Func<T>> expression) where T : IOdooAttributesModel, new()
         {
             if (TableName == null && TryGetOdooTableName(expression, out var tableName))
                 TableName = tableName;
@@ -79,13 +79,13 @@ namespace OdooJsonRpcClient.Models
 
         /// <include file='../Docs/OdooDictionaryModel.xml' path='docs/member[@name="AddFromExpression"]/*'/>
         [Obsolete("Use " + nameof(AddFromExpression))]
-        protected void AddFromExpresion<T>(Expression<Func<T>> expression) where T : IOdooAtributtesModel, new()
+        protected void AddFromExpresion<T>(Expression<Func<T>> expression) where T : IOdooAttributesModel, new()
         {
             AddFromExpression(expression);
         }
 
         /// <include file='../Docs/OdooDictionaryModel.xml' path='docs/member[@name="AddFromExpression"]/*'/>
-        protected void AddFromExpression<T>(Expression<Func<T>> expression) where T : IOdooAtributtesModel, new()
+        protected void AddFromExpression<T>(Expression<Func<T>> expression) where T : IOdooAttributesModel, new()
         {
             if (!(expression.Body is MemberInitExpression body))
                 throw new ArgumentException($"Invalid Func - expected object initializer, e.g. () => new {typeof(T).Name} {{ Name = \"value\" }}", nameof(expression));

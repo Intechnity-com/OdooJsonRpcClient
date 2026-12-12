@@ -1,6 +1,6 @@
 ﻿namespace OdooJsonRpcClient.Models
 {
-    public interface IOdooCreateModel : IOdooAtributtesModel
+    public interface IOdooCreateModel : IOdooAttributesModel
     {
     }
 }
