@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using OdooJsonRpcClient.Consts;
 using System.Linq;
 
 namespace OdooJsonRpcClient.Models
@@ -9,50 +10,50 @@ namespace OdooJsonRpcClient.Models
         /// <include file='../Docs/OdooContext.xml' path='docs/member[@name="Language"]/*'/>
         public string Language
         {
-            get => TryGetValue("lang", out var result) ? result as string : default;
-            set => SetValue("lang", value);
+            get => TryGetValue(OdooContextKey.Lang, out var result) ? result as string : default;
+            set => SetValue(OdooContextKey.Lang, value);
         }
 
         /// <include file='../Docs/OdooContext.xml' path='docs/member[@name="Timezone"]/*'/>
         public string Timezone
         {
-            get => TryGetValue("tz", out var result) ? result as string : default;
-            set => SetValue("tz", value);
+            get => TryGetValue(OdooContextKey.Tz, out var result) ? result as string : default;
+            set => SetValue(OdooContextKey.Tz, value);
         }
 
         /// <include file='../Docs/OdooContext.xml' path='docs/member[@name="Tag"]/*'/>
         public string Tag
         {
-            get => TryGetValue("tag", out var result) ? result as string : default;
-            set => SetValue("tag", value);
+            get => TryGetValue(OdooContextKey.Tag, out var result) ? result as string : default;
+            set => SetValue(OdooContextKey.Tag, value);
         }
 
         /// <include file='../Docs/OdooContext.xml' path='docs/member[@name="ActiveModel"]/*'/>
         public string ActiveModel
         {
-            get => TryGetValue("active_model", out var result) ? result as string : default;
-            set => SetValue("active_model", value);
+            get => TryGetValue(OdooContextKey.ActiveModel, out var result) ? result as string : default;
+            set => SetValue(OdooContextKey.ActiveModel, value);
         }
 
         /// <include file='../Docs/OdooContext.xml' path='docs/member[@name="DefaultIsCompany"]/*'/>
         public bool? DefaultIsCompany
         {
-            get => TryGetValue("default_is_company", out var result) ? result as bool? : default;
-            set => SetValue("default_is_company", value);
+            get => TryGetValue(OdooContextKey.DefaultIsCompany, out var result) ? result as bool? : default;
+            set => SetValue(OdooContextKey.DefaultIsCompany, value);
         }
 
         /// <include file='../Docs/OdooContext.xml' path='docs/member[@name="ForceCompany"]/*'/>
         public long? ForceCompany
         {
-            get => TryGetValue("force_company", out var result) ? ToNullableLong(result) : default;
-            set => SetValue("force_company", value);
+            get => TryGetValue(OdooContextKey.ForceCompany, out var result) ? ToNullableLong(result) : default;
+            set => SetValue(OdooContextKey.ForceCompany, value);
         }
 
         /// <include file='../Docs/OdooContext.xml' path='docs/member[@name="AllowedCompanyId"]/*'/>
         public long? AllowedCompanyId
         {
-            get => TryGetValue("allowed_company_ids", out var result) ? ToNullableLong((result as System.Collections.IEnumerable)?.Cast<object>().FirstOrDefault()) : default;
-            set => SetValue("allowed_company_ids", value.HasValue ? new long[] { value.Value } : default);
+            get => TryGetValue(OdooContextKey.AllowedCompanyIds, out var result) ? ToNullableLong((result as System.Collections.IEnumerable)?.Cast<object>().FirstOrDefault()) : default;
+            set => SetValue(OdooContextKey.AllowedCompanyIds, value.HasValue ? new long[] { value.Value } : default);
         }
 
 
