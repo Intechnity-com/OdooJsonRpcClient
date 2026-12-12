@@ -15,7 +15,7 @@ namespace OdooJsonRpcClient.Extensions
         private static readonly ConcurrentDictionary<Type, string> TableNameCache = new ConcurrentDictionary<Type, string>();
         private static readonly ConcurrentDictionary<(Type, string), string> PropertyNameCache = new ConcurrentDictionary<(Type, string), string>();
 
-        public static string GetOdooTableName<T>() where T : IOdooAtributtesModel
+        public static string GetOdooTableName<T>() where T : IOdooAttributesModel
         {
             return GetOdooTableName(typeof(T));
         }
@@ -41,7 +41,7 @@ namespace OdooJsonRpcClient.Extensions
         /// Returns odoo field name (value of <see cref="OdooPropertyAttribute"/> or <see cref="JsonPropertyAttribute"/>) for .NET property name,
         /// or null when the property has no such attribute.
         /// </summary>
-        public static string GetOdooPropertyName<T>(string name) where T : IOdooAtributtesModel
+        public static string GetOdooPropertyName<T>(string name) where T : IOdooAttributesModel
         {
             if (name == null) throw new ArgumentNullException(nameof(name));
 

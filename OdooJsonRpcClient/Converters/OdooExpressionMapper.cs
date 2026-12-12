@@ -14,7 +14,7 @@ namespace OdooJsonRpcClient.Converters
         /// <summary>
         /// Returns odoo field name (value of <c>[OdooProperty]</c> / <c>[JsonProperty]</c>) of property selected by expression, e.g. <c>x => x.PartnerId</c> gives <c>partner_id</c>.
         /// </summary>
-        internal static string GetOdooPropertyName<T>(LambdaExpression expression) where T : IOdooAtributtesModel
+        internal static string GetOdooPropertyName<T>(LambdaExpression expression) where T : IOdooAttributesModel
         {
             var propertyName = GetPropertyName(expression);
             if (propertyName == null)
@@ -27,7 +27,7 @@ namespace OdooJsonRpcClient.Converters
             return odooName;
         }
 
-        internal static string GetOdooPropertyName<T>(Expression<Func<T, object>> expression) where T : IOdooAtributtesModel
+        internal static string GetOdooPropertyName<T>(Expression<Func<T, object>> expression) where T : IOdooAttributesModel
         {
             return GetOdooPropertyName<T>((LambdaExpression)expression);
         }
@@ -36,7 +36,7 @@ namespace OdooJsonRpcClient.Converters
         /// Returns odoo field path of property selected by expression, also through navigation properties with <c>[OdooInclude]</c>:
         /// <c>x =&gt; x.Name</c> gives <c>name</c>, <c>x =&gt; x.Partner.Country.Code</c> gives <c>partner_id.country_id.code</c>.
         /// </summary>
-        internal static string GetOdooPropertyPath<T>(LambdaExpression expression) where T : IOdooAtributtesModel
+        internal static string GetOdooPropertyPath<T>(LambdaExpression expression) where T : IOdooAttributesModel
         {
             return GetOdooPropertyPath(expression);
         }
@@ -67,7 +67,7 @@ namespace OdooJsonRpcClient.Converters
             return string.Join(".", fields);
         }
 
-        internal static string GetOdooPropertyPath<T>(Expression<Func<T, object>> expression) where T : IOdooAtributtesModel
+        internal static string GetOdooPropertyPath<T>(Expression<Func<T, object>> expression) where T : IOdooAttributesModel
         {
             return GetOdooPropertyPath<T>((LambdaExpression)expression);
         }

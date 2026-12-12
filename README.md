@@ -472,6 +472,10 @@ var pdf = Convert.FromBase64String(invoice.Value.InvoicePdfReportFile);
 ## Migration from PortaCapena.OdooJsonRpcClient (1.x)
 Since 2.0 the package and namespaces have no `PortaCapena` prefix. Replace the package `PortaCapena.OdooJsonRpcClient` with `OdooJsonRpcClient`, then replace `PortaCapena.OdooJsonRpcClient` with `OdooJsonRpcClient` in `using` directives.
 
+Renamed:
+- `IOdooAtributtesModel` → `IOdooAttributesModel`, `OdooAtributtesModelExtensions` → `OdooAttributesModelExtensions`
+- `OdooOperation.OnChage` (`"onchage"`) → `OdooOperation.OnChange` (`"onchange"`)
+
 
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.

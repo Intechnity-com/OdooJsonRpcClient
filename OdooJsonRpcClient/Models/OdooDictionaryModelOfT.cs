@@ -5,7 +5,7 @@ using OdooJsonRpcClient.Extensions;
 namespace OdooJsonRpcClient.Models
 {
     /// <include file='../Docs/OdooDictionaryModel.xml' path='docs/member[@name="OdooDictionaryModelOfT"]/*'/>
-    public class OdooDictionaryModel<T> : OdooDictionaryModel where T : IOdooAtributtesModel, new()
+    public class OdooDictionaryModel<T> : OdooDictionaryModel where T : IOdooAttributesModel, new()
     {
         /// <include file='../Docs/OdooDictionaryModel.xml' path='docs/member[@name="OfT.ctor"]/*'/>
         public OdooDictionaryModel()

@@ -5,7 +5,7 @@ using OdooJsonRpcClient.Converters;
 namespace OdooJsonRpcClient.Models
 {
     [JsonConverter(typeof(OdooModelConverter))]
-    public class OdooPropertyInfo : IOdooAtributtesModel
+    public class OdooPropertyInfo : IOdooAttributesModel
     {
         [JsonProperty("type")]
         public string Type { get; set; }

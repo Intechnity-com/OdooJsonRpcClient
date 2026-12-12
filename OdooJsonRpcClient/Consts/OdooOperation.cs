@@ -17,7 +17,7 @@
         public const string SearchCount = "search_count";
         public const string GetMetadata = "get_metadata";
 
-        public const string OnChage = "onchage";
+        public const string OnChange = "onchange";
 
         public const string ReadGroup = "read_group";
         public const string NameSearch = "name_search";

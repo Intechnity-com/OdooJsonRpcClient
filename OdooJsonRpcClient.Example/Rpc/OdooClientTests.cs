@@ -514,7 +514,7 @@ namespace OdooJsonRpcClient.Example.Rpc
             {
                 var loginResult = await OdooClient.LoginAsync(TestConfig);
 
-                var param = new OdooRequestParams(TestConfig.ApiUrlJson, "object", "execute", TestConfig.DbName, loginResult.Value, TestConfig.Password, "sale.order", OdooOperation.OnChage,
+                var param = new OdooRequestParams(TestConfig.ApiUrlJson, "object", "execute", TestConfig.DbName, loginResult.Value, TestConfig.Password, "sale.order", OdooOperation.OnChange,
                     new Dictionary<string, int>() { { "onchange_pricelist_id", 17 } }, 135);
                 var request = new OdooRequestModel(param);
 
