@@ -72,6 +72,7 @@ namespace OdooJsonRpcClient
             message.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
             message.Headers.UserAgent.ParseAdd("OdooJsonRpcClient");
             message.Headers.ExpectContinue = false;
+            message.Properties[OdooConfig.HttpRequestProperty] = config;
 
             if (!string.IsNullOrEmpty(config.Password))
                 message.Headers.Authorization = new AuthenticationHeaderValue("bearer", config.Password);

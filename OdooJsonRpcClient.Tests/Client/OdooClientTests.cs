@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Security;
 using System.Threading;
 using System.Threading.Tasks;
 using FluentAssertions;
@@ -261,20 +262,34 @@ namespace OdooJsonRpcClient.Tests.Client
         [Fact]
         public async Task Basic_authentication_header_is_sent_when_configured()
         {
-            var client = _server.CreateClient();
-            try
-            {
-                OdooClient.BasicAuthenticationUsernamePassword = "user:pass";
-                await client.GetVersionAsync();
-            }
-            finally
-            {
-                OdooClient.BasicAuthenticationUsernamePassword = null;
-            }
+            var config = _server.CreateConfig();
+            config.BasicAuthentication = "user:pass";
+            var client = new OdooClient(config, new HttpClient(_server));
+            var other = _server.CreateClient();
 
-            var auth = _server.Requests.Single().Message.Headers.Authorization;
+            await client.GetVersionAsync();
+            await other.GetVersionAsync();
+
+            var auth = _server.Requests[0].Message.Headers.Authorization;
             auth.Scheme.Should().Be("Basic");
             auth.Parameter.Should().Be(Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("user:pass")));
+            _server.Requests[1].Message.Headers.Authorization.Should().BeNull("Basic Authentication is set per config");
+        }
+
+        [Theory]
+        [InlineData(true, SslPolicyErrors.None, true)]
+        [InlineData(true, SslPolicyErrors.RemoteCertificateChainErrors, false)]
+        [InlineData(false, SslPolicyErrors.RemoteCertificateChainErrors, true)]
+        public void Server_certificate_is_checked_by_config_of_the_request(bool validate, SslPolicyErrors errors, bool expected)
+        {
+            var config = _server.CreateConfig();
+            config.ValidateServerCertificate = validate;
+            var request = new HttpRequestMessage(HttpMethod.Post, config.ApiUrlJson);
+            request.Properties["OdooJsonRpcClient.OdooConfig"] = config;
+
+            using var handler = OdooClient.CreateHttpMessageHandler();
+
+            handler.ServerCertificateCustomValidationCallback(request, null, null, errors).Should().Be(expected);
         }
 
         [Fact]

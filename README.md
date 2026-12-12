@@ -475,6 +475,7 @@ Since 2.0 the package and namespaces have no `PortaCapena` prefix. Replace the p
 Renamed:
 - `IOdooAtributtesModel` → `IOdooAttributesModel`, `OdooAtributtesModelExtensions` → `OdooAttributesModelExtensions`
 - `OdooOperation.OnChage` (`"onchage"`) → `OdooOperation.OnChange` (`"onchange"`)
+- static `OdooClient.ValidateServerCertificate` → `OdooConfig.ValidateServerCertificate`, static `OdooClient.BasicAuthenticationUsernamePassword` → `OdooConfig.BasicAuthentication` (set per connection)
 
 
 ## Contributing

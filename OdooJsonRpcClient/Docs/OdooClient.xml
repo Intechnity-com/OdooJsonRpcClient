@@ -26,21 +26,6 @@
     <summary>Connection settings (url, database, credentials, timeout) and default <see cref="OdooContext"/> used by this client.</summary>
   </member>
 
-  <member name="ValidateServerCertificate">
-    <summary>
-      Can be set to false, if server certificate shall not be validated.
-      Useful for test systems without valid SSL certificate.
-      Applies to clients using the built-in HttpClient (not to a HttpClient passed to the constructor).
-    </summary>
-  </member>
-
-  <member name="BasicAuthenticationUsernamePassword">
-    <summary>
-      Username and Password for Basic Authentication (htaccess).
-      Syntax: username:password
-    </summary>
-  </member>
-
   <member name="ctor">
     <summary>Creates client that sends requests using the shared built-in HttpClient.</summary>
     <param name="config">Connection settings.</param>
@@ -54,7 +39,7 @@
     </summary>
     <remarks>
       <see cref="OdooConfig.Timeout"/> is applied per request, so <c>HttpClient.Timeout</c> of the given client should not be shorter.
-      <see cref="ValidateServerCertificate"/> does not apply to a given client - configure its handler instead.
+      <see cref="Models.OdooConfig.ValidateServerCertificate"/> applies to a given client only when its handler comes from <see cref="CreateHttpMessageHandler"/>.
     </remarks>
     <param name="config">Connection settings.</param>
     <param name="httpClient">HttpClient used to send requests, or null for the built-in one.</param>
@@ -63,7 +48,7 @@
 
   <member name="CreateHttpMessageHandler">
     <summary>
-      Creates handler with settings of the built-in HttpClient: no automatic redirects and certificate check by <see cref="ValidateServerCertificate"/>.
+      Creates handler with settings of the built-in HttpClient: no automatic redirects and certificate check by <see cref="Models.OdooConfig.ValidateServerCertificate"/> of the client sending the request.
       Use it as primary handler of a HttpClient given to the client, e.g. with IHttpClientFactory.
     </summary>
     <returns>New handler.</returns>

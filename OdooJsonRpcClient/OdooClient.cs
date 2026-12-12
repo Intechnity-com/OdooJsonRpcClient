@@ -41,12 +41,6 @@ namespace OdooJsonRpcClient
         /// <include file='Docs/OdooClient.xml' path='docs/member[@name="Config"]/*'/>
         public OdooConfig Config { get; }
 
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="ValidateServerCertificate"]/*'/>
-        public static bool ValidateServerCertificate { get; set; } = true;
-
-        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="BasicAuthenticationUsernamePassword"]/*'/>
-        public static string BasicAuthenticationUsernamePassword { get; set; }
-
         static OdooClient()
         {
             System.Net.ServicePointManager.Expect100Continue = false;
@@ -476,8 +470,9 @@ namespace OdooJsonRpcClient
                 message.Content = new StringContent(json, Encoding.UTF8, "application/json");
                 message.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 message.Headers.ExpectContinue = false;
+                message.Properties[OdooConfig.HttpRequestProperty] = requestModel.Config;
 
-                var basicAuthentication = BasicAuthenticationUsernamePassword;
+                var basicAuthentication = requestModel.Config?.BasicAuthentication;
                 if (!string.IsNullOrEmpty(basicAuthentication))
                     message.Headers.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes(basicAuthentication)));
 
@@ -504,7 +499,9 @@ namespace OdooJsonRpcClient
 
         private static bool ServerCertificateValidation(HttpRequestMessage httpRequestMessage, X509Certificate2 x509Certificate2, X509Chain x509Chain, SslPolicyErrors sslPolicyErrors)
         {
-            return !ValidateServerCertificate || sslPolicyErrors == SslPolicyErrors.None;
+            // OdooConfig.ValidateServerCertificate of the client that sent the request
+            var config = httpRequestMessage?.Properties.TryGetValue(OdooConfig.HttpRequestProperty, out var value) == true ? value as OdooConfig : null;
+            return sslPolicyErrors == SslPolicyErrors.None || config?.ValidateServerCertificate == false;
         }
 
         #endregion
