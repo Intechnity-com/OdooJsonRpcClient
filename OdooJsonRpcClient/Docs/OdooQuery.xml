@@ -423,7 +423,7 @@
 
   <member name="OdooGroupQueryBuilder">
     <summary>
-      Aggregates per group of <see cref="OdooQueryBuilder{T}.GroupBy{TKey}"/>, executed by Odoo <c>read_group</c> with the query filters and context.
+      Aggregates per group of <c>GroupBy</c>, executed by Odoo <c>read_group</c> with the query filters and context.
       Order, offset, limit and includes are ignored.
     </summary>
     <typeparam name="T">Model class with <see cref="Attributes.OdooTableAttribute"/>.</typeparam>

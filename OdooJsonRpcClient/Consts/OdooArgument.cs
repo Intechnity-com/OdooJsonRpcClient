@@ -11,6 +11,8 @@ namespace OdooJsonRpcClient.Consts
         public const string Fields = "fields";
         public const string AllFields = "allfields";
         public const string Attributes = "attributes";
+        public const string Type = "type";
+        public const string Selection = "selection";
         public const string Offset = "offset";
         public const string Limit = "limit";
         public const string Order = "order";

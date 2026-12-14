@@ -108,6 +108,10 @@ namespace OdooJsonRpcClient
         public Task<OdooResult<TResult>> ActionAsync<TResult>(string action, object args, OdooContext context = null, CancellationToken cancellationToken = default)
             => OdooClient.ActionAsync<TResult>(TableName, action, args, context, cancellationToken);
 
+        /// <include file='Docs/OdooRepository.xml' path='docs/member[@name="ValidateModelAsync"]/*'/>
+        public Task<OdooResult<string[]>> ValidateModelAsync(CancellationToken cancellationToken = default)
+            => OdooClient.ValidateModelAsync<T>(cancellationToken);
+
         /// <summary>
         /// Dictionary models without table name are sent to this repository's table.
         /// </summary>

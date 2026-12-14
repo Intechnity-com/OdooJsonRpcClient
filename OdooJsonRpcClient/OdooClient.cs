@@ -509,6 +509,12 @@ namespace OdooJsonRpcClient
             return await ExecuteAsync<Dictionary<string, OdooPropertyInfo>>(uid => OdooRequestModel.Call(Config, uid, tableName, OdooOperation.FieldsGet, new object[0], kwargs), cancellationToken).ConfigureAwait(false);
         }
 
+        /// <include file='Docs/OdooClient.xml' path='docs/member[@name="ValidateModelAsync"]/*'/>
+        public Task<OdooResult<string[]>> ValidateModelAsync<T>(CancellationToken cancellationToken = default) where T : IOdooModel, new()
+        {
+            return OdooModelValidator.ValidateAsync<T>(this, cancellationToken);
+        }
+
         #endregion
 
         #region Group / names / copy

@@ -1,5 +1,7 @@
 ﻿using System;
 using Newtonsoft.Json;
+using OdooJsonRpcClient.Attributes;
+using OdooJsonRpcClient.Consts;
 using OdooJsonRpcClient.Converters;
 
 namespace OdooJsonRpcClient.Models
@@ -82,76 +84,57 @@ namespace OdooJsonRpcClient.Models
 
         public static OdooValueTypeEnum ToOdooValueTypeEnum(string value)
         {
-            switch (value)
-            {
-                case "binary":
-                    return OdooValueTypeEnum.Binary;
-                case "boolean":
-                    return OdooValueTypeEnum.Boolean;
-                case "char":
-                case "json":
-                    return OdooValueTypeEnum.Char;
-                case "date":
-                    return OdooValueTypeEnum.Date;
-                case "datetime":
-                    return OdooValueTypeEnum.Datetime;
-                case "float":
-                    return OdooValueTypeEnum.Float;
-                case "integer":
-                    return OdooValueTypeEnum.Integer;
-                case "many2many":
-                    return OdooValueTypeEnum.Many2Many;
-                case "many2one":
-                    return OdooValueTypeEnum.Many2One;
-                case "many2one_reference":
-                    return OdooValueTypeEnum.Many2OneReference;
-                case "one2many":
-                    return OdooValueTypeEnum.One2Many;
-                case "selection":
-                    return OdooValueTypeEnum.Selection;
-                case "text":
-                    return OdooValueTypeEnum.Text;
-                case "html":
-                    return OdooValueTypeEnum.Html;
-                case "related":
-                    return OdooValueTypeEnum.Reference;
-                case "one2one":
-                    return OdooValueTypeEnum.One2One;
-                case "monetary":
-                    return OdooValueTypeEnum.Monetary;
-                case "properties":
-                    return OdooValueTypeEnum.Properties;
-                case "properties_definition":
-                    return OdooValueTypeEnum.PropertiesDefinition;
-            }
-            throw new Exception($"Cannot unmarshal Enum '{nameof(OdooValueTypeEnum)}' - '{value}'");
+            // json values are read as text
+            if (value == OdooFieldType.Json)
+                return OdooValueTypeEnum.Char;
+
+            return (OdooValueTypeEnum)OdooModelMapper.ConvertToDotNetEnum(typeof(OdooValueTypeEnum), value);
         }
     }
 
 
     public enum OdooValueTypeEnum
     {
+        [OdooEnum(OdooFieldType.Binary)]
         Binary,
+        [OdooEnum(OdooFieldType.Boolean)]
         Boolean,
+        [OdooEnum(OdooFieldType.Char)]
         Char,
+        [OdooEnum(OdooFieldType.Date)]
         Date,
+        [OdooEnum(OdooFieldType.Datetime)]
         Datetime,
+        [OdooEnum(OdooFieldType.Float)]
         Float,
+        [OdooEnum(OdooFieldType.Integer)]
         Integer,
 
+        [OdooEnum(OdooFieldType.Monetary)]
         Monetary,
 
+        [OdooEnum(OdooFieldType.Many2Many)]
         Many2Many,
+        [OdooEnum(OdooFieldType.Many2One)]
         Many2One,
+        [OdooEnum(OdooFieldType.Many2OneReference)]
         Many2OneReference,
+        [OdooEnum(OdooFieldType.One2Many)]
         One2Many,
+        [OdooEnum(OdooFieldType.One2One)]
         One2One,
+        [OdooEnum(OdooFieldType.Related)]
         Reference,
 
+        [OdooEnum(OdooFieldType.Selection)]
         Selection,
+        [OdooEnum(OdooFieldType.Text)]
         Text,
+        [OdooEnum(OdooFieldType.Html)]
         Html,
+        [OdooEnum(OdooFieldType.PropertiesDefinition)]
         PropertiesDefinition,
+        [OdooEnum(OdooFieldType.Properties)]
         Properties
     };
 }

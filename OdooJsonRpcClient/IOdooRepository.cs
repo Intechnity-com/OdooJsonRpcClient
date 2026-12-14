@@ -35,5 +35,8 @@ namespace OdooJsonRpcClient
         Task<OdooResult<bool>> DeleteAsync(long id, OdooContext context = null, CancellationToken cancellationToken = default);
         /// <include file='Docs/OdooRepository.xml' path='docs/member[@name="DeleteRangeAsync"]/*'/>
         Task<OdooResult<bool>> DeleteRangeAsync(T[] models, OdooContext context = null, CancellationToken cancellationToken = default);
+
+        /// <include file='Docs/OdooRepository.xml' path='docs/member[@name="ValidateModelAsync"]/*'/>
+        Task<OdooResult<string[]>> ValidateModelAsync(CancellationToken cancellationToken = default);
     }
 }
