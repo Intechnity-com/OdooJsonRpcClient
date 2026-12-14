@@ -56,6 +56,8 @@ services:
         condition: service_completed_successfully
     environment:
       <<: *db-env
+      # Odoo drops a connection whose request does not arrive within 2 s (default) - too short on busy CI runners
+      ODOO_HTTP_SOCKET_TIMEOUT: 30
     ports:
       - "8070:8069"
     volumes:
