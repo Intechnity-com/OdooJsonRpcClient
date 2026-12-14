@@ -22,8 +22,8 @@ namespace OdooJsonRpcClient.Request
         public static async Task<OdooResult<OdooGroup<TKey, TValue>[]>> GroupAsync<T, TKey, TValue>(OdooQueryBuilderState<T> state, string groupBy, string field, string function, CancellationToken cancellationToken) where T : class, IOdooModel, new()
         {
             var groupByFields = groupBy != null ? new[] { groupBy } : new string[0];
-            // without an aggregate Odoo would aggregate every numeric field - the group field is enough to count
-            var fields = field != null ? new[] { $"{field}:{function}" } : groupByFields;
+            // without an aggregate Odoo would aggregate every numeric field - the group field (without date period, e.g. ":month") is enough to count
+            var fields = field != null ? new[] { $"{field}:{function}" } : groupByFields.Select(x => x.Split(':')[0]).ToArray();
 
             var result = await state.Client.ReadGroupAsync(OdooExtensions.GetOdooTableName<T>(), state.Query.Filters, fields, groupByFields, false, state.Context, cancellationToken).ConfigureAwait(false);
             if (result.Failed)

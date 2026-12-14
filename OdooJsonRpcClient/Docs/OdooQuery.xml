@@ -402,6 +402,25 @@
     <returns>Builder of the aggregate per group.</returns>
   </member>
 
+  <member name="GroupBy.DateGroup">
+    <summary>
+      Groups matching records by a date or datetime field per day, week, month, quarter or year in Odoo
+      (<c>read_group</c> with <c>field:month</c>), e.g. invoices per month:
+      <c>Query().GroupBy(x =&gt; x.InvoiceDate, OdooDateGroup.Month).SumAsync(x =&gt; x.AmountTotal)</c>.
+    </summary>
+    <param name="key">Date or datetime property of <typeparamref name="T"/> to group by.</param>
+    <param name="dateGroup">Period of a group.</param>
+    <typeparam name="TKey">Type of the property.</typeparam>
+    <returns>
+      Builder of the aggregate per group. The key is the period label from Odoo, e.g. <c>December 2026</c>
+      (translated with the context language); records without date have null key.
+    </returns>
+  </member>
+
+  <member name="OdooDateGroup">
+    <summary>Period of groups of <c>GroupBy(x =&gt; x.Date, OdooDateGroup.Month)</c>.</summary>
+  </member>
+
   <member name="OdooGroupQueryBuilder">
     <summary>
       Aggregates per group of <see cref="OdooQueryBuilder{T}.GroupBy{TKey}"/>, executed by Odoo <c>read_group</c> with the query filters and context.

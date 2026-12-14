@@ -42,7 +42,7 @@ services:
       ODOO_DB: db-test-19
       ODOO_LANGUAGES: en_US,nl_NL
       ODOO_INIT_ARGS: --with-demo
-      ODOO_MODULES: base,contacts,sale_management,purchase,stock
+      ODOO_MODULES: base,contacts,sale_management,purchase,stock,crm
     volumes:
       - odoo-web-data:/var/lib/odoo
       - ./seed.py:/seed/seed.py:ro

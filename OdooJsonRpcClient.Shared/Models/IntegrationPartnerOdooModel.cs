@@ -36,5 +36,11 @@ namespace OdooJsonRpcClient.Shared.Models
 
         [OdooProperty("category_id")]
         public long[] CategoryId { get; set; }
+
+        [OdooProperty("write_date")]
+        public System.DateTime? WriteDate { get; set; }
+
+        [OdooProperty("company_id")]
+        public long? CompanyId { get; set; }
     }
 }

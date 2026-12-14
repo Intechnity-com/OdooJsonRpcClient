@@ -42,5 +42,14 @@ namespace OdooJsonRpcClient.Shared.Models
 
         [OdooProperty("amount_total")]
         public decimal AmountTotal { get; set; }
+
+        [OdooProperty("amount_residual")]
+        public decimal AmountResidual { get; set; }
+
+        [OdooProperty("payment_state")]
+        public string PaymentState { get; set; }
+
+        [OdooProperty("invoice_date")]
+        public System.DateTime? InvoiceDate { get; set; }
     }
 }
