@@ -215,6 +215,13 @@ namespace OdooJsonRpcClient.Request
             return new OdooGroupQueryBuilder<T, TKey>(State, OdooExpressionMapper.GetOdooPropertyName<T>(key));
         }
 
+        /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="GroupBy.DateGroup"]/*'/>
+        public OdooGroupQueryBuilder<T, string> GroupBy<TKey>(Expression<Func<T, TKey>> key, OdooDateGroup dateGroup)
+        {
+            var field = OdooExpressionMapper.GetOdooPropertyName<T>(key);
+            return new OdooGroupQueryBuilder<T, string>(State, $"{field}:{dateGroup.OdooValue()}");
+        }
+
         /// <include file='../Docs/OdooQuery.xml' path='docs/member[@name="SumAsync"]/*'/>
         public Task<OdooResult<TValue>> SumAsync<TValue>(Expression<Func<T, TValue>> field, CancellationToken cancellationToken = default)
         {

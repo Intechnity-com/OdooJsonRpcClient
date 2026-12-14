@@ -276,6 +276,10 @@ var perCustomer = await repository.Query()
 
 foreach (var group in perCustomer.Value)
     Console.WriteLine($"{group.Key}: {group.Value} ({group.Count} invoices)");
+
+var perMonth = await repository.Query()
+               .GroupBy(x => x.InvoiceDate, OdooDateGroup.Month)   // also Day, Week, Quarter, Year
+               .SumAsync(x => x.AmountTotal);          // group.Key is e.g. "December 2026"
 ```
 
 

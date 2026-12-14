@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using FluentAssertions;
@@ -13,16 +14,14 @@ namespace OdooJsonRpcClient.Tests.Request
     {
         private readonly FakeOdooServer _server = new FakeOdooServer();
 
-        private OdooRepository<TestPartnerOdooModel> CreateRepository(params object[] groups)
-        {
-            _server.OnObjectCall = r => FakeOdooServer.Result(groups);
-            return new OdooRepository<TestPartnerOdooModel>(_server.CreateClient());
-        }
-
         [Fact]
         public async Task Sum_sends_read_group_with_filters_and_returns_value()
         {
-            var repository = CreateRepository(new { __count = 3, balance = 150.5 });
+            _server.OnObjectCall = r => FakeOdooServer.Result(new object[]
+            {
+                new { __count = 3, balance = 150.5 }
+            });
+            var repository = new OdooRepository<TestPartnerOdooModel>(_server.CreateClient());
 
             var result = await repository.Query()
                 .Where(x => x.IsCompany, OdooOperator.EqualsTo, true)
@@ -42,7 +41,11 @@ namespace OdooJsonRpcClient.Tests.Request
         [InlineData("max")]
         public async Task Other_aggregates_send_their_function(string function)
         {
-            var repository = CreateRepository(new { __count = 2, credit_limit = 10.0 });
+            _server.OnObjectCall = r => FakeOdooServer.Result(new object[]
+            {
+                new { __count = 2, credit_limit = 10.0 }
+            });
+            var repository = new OdooRepository<TestPartnerOdooModel>(_server.CreateClient());
             var query = repository.Query();
 
             var result = function == "avg" ? await query.AverageAsync(x => x.CreditLimit)
@@ -56,7 +59,11 @@ namespace OdooJsonRpcClient.Tests.Request
         [Fact]
         public async Task Sum_of_no_records_is_default()
         {
-            var repository = CreateRepository(new { __count = 0, balance = false });
+            _server.OnObjectCall = r => FakeOdooServer.Result(new object[]
+            {
+                new { __count = 0, balance = false }
+            });
+            var repository = new OdooRepository<TestPartnerOdooModel>(_server.CreateClient());
 
             var result = await repository.Query().SumAsync(x => x.Balance);
 
@@ -67,9 +74,12 @@ namespace OdooJsonRpcClient.Tests.Request
         [Fact]
         public async Task Group_by_many2one_returns_id_as_key()
         {
-            var repository = CreateRepository(
+            _server.OnObjectCall = r => FakeOdooServer.Result(new object[]
+            {
                 new { __count = 2, country_id = new object[] { 20, "Poland" }, balance = 100.0 },
-                new { __count = 1, country_id = false, balance = 5.0 });
+                new { __count = 1, country_id = false, balance = 5.0 }
+            });
+            var repository = new OdooRepository<TestPartnerOdooModel>(_server.CreateClient());
 
             var result = await repository.Query().GroupBy(x => x.CountryId).SumAsync(x => x.Balance);
 
@@ -81,12 +91,35 @@ namespace OdooJsonRpcClient.Tests.Request
         [Fact]
         public async Task Group_by_selection_returns_enum_key()
         {
-            var repository = CreateRepository(new { __count = 4, type = "contact" }, new { __count = 1, type = "invoice" });
+            _server.OnObjectCall = r => FakeOdooServer.Result(new object[]
+            {
+                new { __count = 4, type = "contact" },
+                new { __count = 1, type = "invoice" }
+            });
+            var repository = new OdooRepository<TestPartnerOdooModel>(_server.CreateClient());
 
             var result = await repository.Query().GroupBy(x => x.Type).CountAsync();
 
             result.Value.Select(x => (x.Key, x.Value)).Should().Equal((TestPartnerTypeOdooEnum.Contact, 4L), (TestPartnerTypeOdooEnum.InvoiceAddress, 1L));
             _server.ObjectCalls.Single().ModelArgs.ToString(Formatting.None).Should().Be("[[],[\"type\"],[\"type\"]]");
+        }
+
+        [Fact]
+        public async Task Group_by_date_sends_period_and_returns_label_key()
+        {
+            _server.OnObjectCall = r => FakeOdooServer.Result(new object[]
+            {
+                new Dictionary<string,
+                object> { ["__count"] = 2, ["create_date:month"] = "November 2026" },
+                new Dictionary<string,
+                object> { ["__count"] = 1, ["create_date:month"] = false }
+            });
+            var repository = new OdooRepository<TestPartnerOdooModel>(_server.CreateClient());
+
+            var result = await repository.Query().GroupBy(x => x.CreateDate, OdooDateGroup.Month).CountAsync();
+
+            result.Value.Select(x => (x.Key, x.Value)).Should().Equal(("November 2026", 2L), (null, 1L));
+            _server.ObjectCalls.Single().ModelArgs.ToString(Formatting.None).Should().Be("[[],[\"create_date\"],[\"create_date:month\"]]");
         }
 
         [Fact]

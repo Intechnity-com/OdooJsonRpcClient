@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using FluentAssertions;
@@ -53,6 +54,28 @@ namespace OdooJsonRpcClient.Example.Rpc
             var expected = invoices.Value.GroupBy(x => x.PartnerId).Select(x => (x.Key, (long)x.Count(), x.Sum(i => i.AmountTotal)));
             sums.Value.Select(x => (x.Key, x.Count, x.Value)).Should().BeEquivalentTo(expected);
             counts.Value.Select(x => (x.Key, x.Value)).Should().BeEquivalentTo(sums.Value.Select(x => (x.Key, x.Count)));
+        }
+
+        [Fact]
+        public async Task Group_by_month_matches_records()
+        {
+            var invoices = await Repository.Query().Where(x => x.MoveType == "out_invoice" && x.InvoiceDate != null).ToListAsync();
+
+            invoices.Succeed.Should().BeTrue(invoices.Message);
+
+            var months = await Repository.Query()
+                .Where(x => x.MoveType == "out_invoice" && x.InvoiceDate != null)
+                .GroupBy(x => x.InvoiceDate, OdooDateGroup.Month)
+                .SumAsync(x => x.AmountTotal);
+
+            months.Succeed.Should().BeTrue(months.Message);
+
+            var expected = invoices.Value
+                .GroupBy(x => x.InvoiceDate.Value.ToString("MMMM yyyy", CultureInfo.InvariantCulture))
+                .Select(x => (x.Key, (long)x.Count(), x.Sum(i => i.AmountTotal)));
+
+            invoices.Value.Should().NotBeEmpty();
+            months.Value.Select(x => (x.Key, x.Count, x.Value)).Should().BeEquivalentTo(expected);
         }
 
         [Fact]
