@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -514,60 +513,60 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
 
     public enum StatusAccountMoveOdooEnum
     {
-        [EnumMember(Value = "draft")]
+        [OdooEnum("draft")]
         Draft = 1,
 
-        [EnumMember(Value = "posted")]
+        [OdooEnum("posted")]
         Posted = 2,
 
-        [EnumMember(Value = "cancel")]
+        [OdooEnum("cancel")]
         Cancelled = 3,
     }
 
 
     public enum TypeAccountMoveOdooEnum
     {
-        [EnumMember(Value = "entry")]
+        [OdooEnum("entry")]
         JournalEntry = 1,
 
-        [EnumMember(Value = "out_invoice")]
+        [OdooEnum("out_invoice")]
         CustomerInvoice = 2,
 
-        [EnumMember(Value = "out_refund")]
+        [OdooEnum("out_refund")]
         CustomerCreditNote = 3,
 
-        [EnumMember(Value = "in_invoice")]
+        [OdooEnum("in_invoice")]
         VendorBill = 4,
 
-        [EnumMember(Value = "in_refund")]
+        [OdooEnum("in_refund")]
         VendorCreditNote = 5,
 
-        [EnumMember(Value = "out_receipt")]
+        [OdooEnum("out_receipt")]
         SalesReceipt = 6,
 
-        [EnumMember(Value = "in_receipt")]
+        [OdooEnum("in_receipt")]
         PurchaseReceipt = 7,
     }
 
 
     public enum PaymentStatusAccountMoveOdooEnum
     {
-        [EnumMember(Value = "not_paid")]
+        [OdooEnum("not_paid")]
         NotPaid = 1,
 
-        [EnumMember(Value = "in_payment")]
+        [OdooEnum("in_payment")]
         InPayment = 2,
 
-        [EnumMember(Value = "paid")]
+        [OdooEnum("paid")]
         Paid = 3,
 
-        [EnumMember(Value = "partial")]
+        [OdooEnum("partial")]
         PartiallyPaid = 4,
 
-        [EnumMember(Value = "reversed")]
+        [OdooEnum("reversed")]
         Reversed = 5,
 
-        [EnumMember(Value = "invoicing_legacy")]
+        [OdooEnum("invoicing_legacy")]
         InvoicingAppLegacy = 6,
     }
 
@@ -575,7 +574,7 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Type of QR-code to be generated for the payment of this invoice, when printing it. If left blank, the first available and usable method will be used.
     public enum PaymentQRCodeAccountMoveOdooEnum
     {
-        [EnumMember(Value = "sct_qr")]
+        [OdooEnum("sct_qr")]
         SEPACreditTransferQR = 1,
     }
 
@@ -583,54 +582,54 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // The aggregated state of all the EDIs of this move
     public enum ElectronicInvoicingAccountMoveOdooEnum
     {
-        [EnumMember(Value = "to_send")]
+        [OdooEnum("to_send")]
         ToSend = 1,
 
-        [EnumMember(Value = "sent")]
+        [OdooEnum("sent")]
         Sent = 2,
 
-        [EnumMember(Value = "to_cancel")]
+        [OdooEnum("to_cancel")]
         ToCancel = 3,
 
-        [EnumMember(Value = "cancelled")]
+        [OdooEnum("cancelled")]
         Cancelled = 4,
     }
 
 
     public enum ExtractStateAccountMoveOdooEnum
     {
-        [EnumMember(Value = "no_extract_requested")]
+        [OdooEnum("no_extract_requested")]
         NoExtractRequested = 1,
 
-        [EnumMember(Value = "not_enough_credit")]
+        [OdooEnum("not_enough_credit")]
         NotEnoughCredit = 2,
 
-        [EnumMember(Value = "error_status")]
+        [OdooEnum("error_status")]
         AnErrorOccurred = 3,
 
-        [EnumMember(Value = "waiting_extraction")]
+        [OdooEnum("waiting_extraction")]
         WaitingExtraction = 4,
 
-        [EnumMember(Value = "extract_not_ready")]
+        [OdooEnum("extract_not_ready")]
         WaitingExtractionButItIsNotReady = 5,
 
-        [EnumMember(Value = "waiting_validation")]
+        [OdooEnum("waiting_validation")]
         WaitingValidation = 6,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         CompletedFlow = 7,
     }
 
 
     public enum AssetTypeAccountMoveOdooEnum
     {
-        [EnumMember(Value = "sale")]
+        [OdooEnum("sale")]
         SaleRevenueRecognition = 1,
 
-        [EnumMember(Value = "purchase")]
+        [OdooEnum("purchase")]
         PurchaseAsset = 2,
 
-        [EnumMember(Value = "expense")]
+        [OdooEnum("expense")]
         DeferredExpense = 3,
     }
 
@@ -641,13 +640,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Planned: Future activities.
     public enum ActivityStateAccountMoveOdooEnum
     {
-        [EnumMember(Value = "overdue")]
+        [OdooEnum("overdue")]
         Overdue = 1,
 
-        [EnumMember(Value = "today")]
+        [OdooEnum("today")]
         Today = 2,
 
-        [EnumMember(Value = "planned")]
+        [OdooEnum("planned")]
         Planned = 3,
     }
 
@@ -655,10 +654,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Type of the exception activity on record.
     public enum ActivityExceptionDecorationAccountMoveOdooEnum
     {
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Alert = 1,
 
-        [EnumMember(Value = "danger")]
+        [OdooEnum("danger")]
         Error = 2,
     }
 

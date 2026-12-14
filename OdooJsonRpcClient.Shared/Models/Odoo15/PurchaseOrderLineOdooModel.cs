@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -149,35 +148,35 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // A service is a non-material product you provide.
     public enum ProductTypePurchaseOrderLineOdooEnum
     {
-        [EnumMember(Value = "consu")]
+        [OdooEnum("consu")]
         Consumable = 1,
 
-        [EnumMember(Value = "service")]
+        [OdooEnum("service")]
         Service = 2,
 
-        [EnumMember(Value = "product")]
+        [OdooEnum("product")]
         StorableProduct = 3,
     }
 
 
     public enum StatusPurchaseOrderLineOdooEnum
     {
-        [EnumMember(Value = "draft")]
+        [OdooEnum("draft")]
         RFQ = 1,
 
-        [EnumMember(Value = "sent")]
+        [OdooEnum("sent")]
         RFQSent = 2,
 
-        [EnumMember(Value = "to approve")]
+        [OdooEnum("to approve")]
         ToApprove = 3,
 
-        [EnumMember(Value = "purchase")]
+        [OdooEnum("purchase")]
         PurchaseOrder = 4,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Locked = 5,
 
-        [EnumMember(Value = "cancel")]
+        [OdooEnum("cancel")]
         Cancelled = 6,
     }
 
@@ -188,10 +187,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // 
     public enum ReceivedQtyMethodPurchaseOrderLineOdooEnum
     {
-        [EnumMember(Value = "manual")]
+        [OdooEnum("manual")]
         Manual = 1,
 
-        [EnumMember(Value = "stock_moves")]
+        [OdooEnum("stock_moves")]
         StockMoves = 2,
     }
 
@@ -199,10 +198,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Technical field for UX purpose.
     public enum DisplayTypePurchaseOrderLineOdooEnum
     {
-        [EnumMember(Value = "line_section")]
+        [OdooEnum("line_section")]
         Section = 1,
 
-        [EnumMember(Value = "line_note")]
+        [OdooEnum("line_note")]
         Note = 2,
     }
 

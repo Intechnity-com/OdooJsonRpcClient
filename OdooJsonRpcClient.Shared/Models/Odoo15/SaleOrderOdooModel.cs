@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -293,35 +292,35 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
 
     public enum StatusOdooEnum
     {
-        [EnumMember(Value = "draft")]
+        [OdooEnum("draft")]
         Quotation = 1,
 
-        [EnumMember(Value = "sent")]
+        [OdooEnum("sent")]
         QuotationSent = 2,
 
-        [EnumMember(Value = "sale")]
+        [OdooEnum("sale")]
         SalesOrder = 3,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Locked = 4,
 
-        [EnumMember(Value = "cancel")]
+        [OdooEnum("cancel")]
         Cancelled = 5,
     }
 
 
     public enum InvoiceStatusOdooEnum
     {
-        [EnumMember(Value = "upselling")]
+        [OdooEnum("upselling")]
         UpsellingOpportunity = 1,
 
-        [EnumMember(Value = "invoiced")]
+        [OdooEnum("invoiced")]
         FullyInvoiced = 2,
 
-        [EnumMember(Value = "to invoice")]
+        [OdooEnum("to invoice")]
         ToInvoice = 3,
 
-        [EnumMember(Value = "no")]
+        [OdooEnum("no")]
         NothingToInvoice = 4,
     }
 }

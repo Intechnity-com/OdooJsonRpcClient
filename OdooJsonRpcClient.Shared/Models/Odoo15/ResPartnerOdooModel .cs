@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -488,7 +487,7 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // All the emails and documents sent to this contact will be translated in this language.
     public enum LanguageResPartnerOdooEnum
     {
-        [EnumMember(Value = "en_US")]
+        [OdooEnum("en_US")]
         EnglishUS = 1,
     }
 
@@ -498,1776 +497,1776 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Anywhere else, time values are computed according to the time offset of your web client.
     public enum TimezoneResPartnerOdooEnum
     {
-        [EnumMember(Value = "Africa/Abidjan")]
+        [OdooEnum("Africa/Abidjan")]
         AfricaAbidjan = 1,
 
-        [EnumMember(Value = "Africa/Accra")]
+        [OdooEnum("Africa/Accra")]
         AfricaAccra = 2,
 
-        [EnumMember(Value = "Africa/Addis_Ababa")]
+        [OdooEnum("Africa/Addis_Ababa")]
         AfricaAddisAbaba = 3,
 
-        [EnumMember(Value = "Africa/Algiers")]
+        [OdooEnum("Africa/Algiers")]
         AfricaAlgiers = 4,
 
-        [EnumMember(Value = "Africa/Asmara")]
+        [OdooEnum("Africa/Asmara")]
         AfricaAsmara = 5,
 
-        [EnumMember(Value = "Africa/Asmera")]
+        [OdooEnum("Africa/Asmera")]
         AfricaAsmera = 6,
 
-        [EnumMember(Value = "Africa/Bamako")]
+        [OdooEnum("Africa/Bamako")]
         AfricaBamako = 7,
 
-        [EnumMember(Value = "Africa/Bangui")]
+        [OdooEnum("Africa/Bangui")]
         AfricaBangui = 8,
 
-        [EnumMember(Value = "Africa/Banjul")]
+        [OdooEnum("Africa/Banjul")]
         AfricaBanjul = 9,
 
-        [EnumMember(Value = "Africa/Bissau")]
+        [OdooEnum("Africa/Bissau")]
         AfricaBissau = 10,
 
-        [EnumMember(Value = "Africa/Blantyre")]
+        [OdooEnum("Africa/Blantyre")]
         AfricaBlantyre = 11,
 
-        [EnumMember(Value = "Africa/Brazzaville")]
+        [OdooEnum("Africa/Brazzaville")]
         AfricaBrazzaville = 12,
 
-        [EnumMember(Value = "Africa/Bujumbura")]
+        [OdooEnum("Africa/Bujumbura")]
         AfricaBujumbura = 13,
 
-        [EnumMember(Value = "Africa/Cairo")]
+        [OdooEnum("Africa/Cairo")]
         AfricaCairo = 14,
 
-        [EnumMember(Value = "Africa/Casablanca")]
+        [OdooEnum("Africa/Casablanca")]
         AfricaCasablanca = 15,
 
-        [EnumMember(Value = "Africa/Ceuta")]
+        [OdooEnum("Africa/Ceuta")]
         AfricaCeuta = 16,
 
-        [EnumMember(Value = "Africa/Conakry")]
+        [OdooEnum("Africa/Conakry")]
         AfricaConakry = 17,
 
-        [EnumMember(Value = "Africa/Dakar")]
+        [OdooEnum("Africa/Dakar")]
         AfricaDakar = 18,
 
-        [EnumMember(Value = "Africa/Dar_es_Salaam")]
+        [OdooEnum("Africa/Dar_es_Salaam")]
         AfricaDarEsSalaam = 19,
 
-        [EnumMember(Value = "Africa/Djibouti")]
+        [OdooEnum("Africa/Djibouti")]
         AfricaDjibouti = 20,
 
-        [EnumMember(Value = "Africa/Douala")]
+        [OdooEnum("Africa/Douala")]
         AfricaDouala = 21,
 
-        [EnumMember(Value = "Africa/El_Aaiun")]
+        [OdooEnum("Africa/El_Aaiun")]
         AfricaElAaiun = 22,
 
-        [EnumMember(Value = "Africa/Freetown")]
+        [OdooEnum("Africa/Freetown")]
         AfricaFreetown = 23,
 
-        [EnumMember(Value = "Africa/Gaborone")]
+        [OdooEnum("Africa/Gaborone")]
         AfricaGaborone = 24,
 
-        [EnumMember(Value = "Africa/Harare")]
+        [OdooEnum("Africa/Harare")]
         AfricaHarare = 25,
 
-        [EnumMember(Value = "Africa/Johannesburg")]
+        [OdooEnum("Africa/Johannesburg")]
         AfricaJohannesburg = 26,
 
-        [EnumMember(Value = "Africa/Juba")]
+        [OdooEnum("Africa/Juba")]
         AfricaJuba = 27,
 
-        [EnumMember(Value = "Africa/Kampala")]
+        [OdooEnum("Africa/Kampala")]
         AfricaKampala = 28,
 
-        [EnumMember(Value = "Africa/Khartoum")]
+        [OdooEnum("Africa/Khartoum")]
         AfricaKhartoum = 29,
 
-        [EnumMember(Value = "Africa/Kigali")]
+        [OdooEnum("Africa/Kigali")]
         AfricaKigali = 30,
 
-        [EnumMember(Value = "Africa/Kinshasa")]
+        [OdooEnum("Africa/Kinshasa")]
         AfricaKinshasa = 31,
 
-        [EnumMember(Value = "Africa/Lagos")]
+        [OdooEnum("Africa/Lagos")]
         AfricaLagos = 32,
 
-        [EnumMember(Value = "Africa/Libreville")]
+        [OdooEnum("Africa/Libreville")]
         AfricaLibreville = 33,
 
-        [EnumMember(Value = "Africa/Lome")]
+        [OdooEnum("Africa/Lome")]
         AfricaLome = 34,
 
-        [EnumMember(Value = "Africa/Luanda")]
+        [OdooEnum("Africa/Luanda")]
         AfricaLuanda = 35,
 
-        [EnumMember(Value = "Africa/Lubumbashi")]
+        [OdooEnum("Africa/Lubumbashi")]
         AfricaLubumbashi = 36,
 
-        [EnumMember(Value = "Africa/Lusaka")]
+        [OdooEnum("Africa/Lusaka")]
         AfricaLusaka = 37,
 
-        [EnumMember(Value = "Africa/Malabo")]
+        [OdooEnum("Africa/Malabo")]
         AfricaMalabo = 38,
 
-        [EnumMember(Value = "Africa/Maputo")]
+        [OdooEnum("Africa/Maputo")]
         AfricaMaputo = 39,
 
-        [EnumMember(Value = "Africa/Maseru")]
+        [OdooEnum("Africa/Maseru")]
         AfricaMaseru = 40,
 
-        [EnumMember(Value = "Africa/Mbabane")]
+        [OdooEnum("Africa/Mbabane")]
         AfricaMbabane = 41,
 
-        [EnumMember(Value = "Africa/Mogadishu")]
+        [OdooEnum("Africa/Mogadishu")]
         AfricaMogadishu = 42,
 
-        [EnumMember(Value = "Africa/Monrovia")]
+        [OdooEnum("Africa/Monrovia")]
         AfricaMonrovia = 43,
 
-        [EnumMember(Value = "Africa/Nairobi")]
+        [OdooEnum("Africa/Nairobi")]
         AfricaNairobi = 44,
 
-        [EnumMember(Value = "Africa/Ndjamena")]
+        [OdooEnum("Africa/Ndjamena")]
         AfricaNdjamena = 45,
 
-        [EnumMember(Value = "Africa/Niamey")]
+        [OdooEnum("Africa/Niamey")]
         AfricaNiamey = 46,
 
-        [EnumMember(Value = "Africa/Nouakchott")]
+        [OdooEnum("Africa/Nouakchott")]
         AfricaNouakchott = 47,
 
-        [EnumMember(Value = "Africa/Ouagadougou")]
+        [OdooEnum("Africa/Ouagadougou")]
         AfricaOuagadougou = 48,
 
-        [EnumMember(Value = "Africa/Porto-Novo")]
+        [OdooEnum("Africa/Porto-Novo")]
         AfricaPortoNovo = 49,
 
-        [EnumMember(Value = "Africa/Sao_Tome")]
+        [OdooEnum("Africa/Sao_Tome")]
         AfricaSaoTome = 50,
 
-        [EnumMember(Value = "Africa/Timbuktu")]
+        [OdooEnum("Africa/Timbuktu")]
         AfricaTimbuktu = 51,
 
-        [EnumMember(Value = "Africa/Tripoli")]
+        [OdooEnum("Africa/Tripoli")]
         AfricaTripoli = 52,
 
-        [EnumMember(Value = "Africa/Tunis")]
+        [OdooEnum("Africa/Tunis")]
         AfricaTunis = 53,
 
-        [EnumMember(Value = "Africa/Windhoek")]
+        [OdooEnum("Africa/Windhoek")]
         AfricaWindhoek = 54,
 
-        [EnumMember(Value = "America/Adak")]
+        [OdooEnum("America/Adak")]
         AmericaAdak = 55,
 
-        [EnumMember(Value = "America/Anchorage")]
+        [OdooEnum("America/Anchorage")]
         AmericaAnchorage = 56,
 
-        [EnumMember(Value = "America/Anguilla")]
+        [OdooEnum("America/Anguilla")]
         AmericaAnguilla = 57,
 
-        [EnumMember(Value = "America/Antigua")]
+        [OdooEnum("America/Antigua")]
         AmericaAntigua = 58,
 
-        [EnumMember(Value = "America/Araguaina")]
+        [OdooEnum("America/Araguaina")]
         AmericaAraguaina = 59,
 
-        [EnumMember(Value = "America/Argentina/Buenos_Aires")]
+        [OdooEnum("America/Argentina/Buenos_Aires")]
         AmericaArgentinaBuenosAires = 60,
 
-        [EnumMember(Value = "America/Argentina/Catamarca")]
+        [OdooEnum("America/Argentina/Catamarca")]
         AmericaArgentinaCatamarca = 61,
 
-        [EnumMember(Value = "America/Argentina/ComodRivadavia")]
+        [OdooEnum("America/Argentina/ComodRivadavia")]
         AmericaArgentinaComodrivadavia = 62,
 
-        [EnumMember(Value = "America/Argentina/Cordoba")]
+        [OdooEnum("America/Argentina/Cordoba")]
         AmericaArgentinaCordoba = 63,
 
-        [EnumMember(Value = "America/Argentina/Jujuy")]
+        [OdooEnum("America/Argentina/Jujuy")]
         AmericaArgentinaJujuy = 64,
 
-        [EnumMember(Value = "America/Argentina/La_Rioja")]
+        [OdooEnum("America/Argentina/La_Rioja")]
         AmericaArgentinaLaRioja = 65,
 
-        [EnumMember(Value = "America/Argentina/Mendoza")]
+        [OdooEnum("America/Argentina/Mendoza")]
         AmericaArgentinaMendoza = 66,
 
-        [EnumMember(Value = "America/Argentina/Rio_Gallegos")]
+        [OdooEnum("America/Argentina/Rio_Gallegos")]
         AmericaArgentinaRioGallegos = 67,
 
-        [EnumMember(Value = "America/Argentina/Salta")]
+        [OdooEnum("America/Argentina/Salta")]
         AmericaArgentinaSalta = 68,
 
-        [EnumMember(Value = "America/Argentina/San_Juan")]
+        [OdooEnum("America/Argentina/San_Juan")]
         AmericaArgentinaSanJuan = 69,
 
-        [EnumMember(Value = "America/Argentina/San_Luis")]
+        [OdooEnum("America/Argentina/San_Luis")]
         AmericaArgentinaSanLuis = 70,
 
-        [EnumMember(Value = "America/Argentina/Tucuman")]
+        [OdooEnum("America/Argentina/Tucuman")]
         AmericaArgentinaTucuman = 71,
 
-        [EnumMember(Value = "America/Argentina/Ushuaia")]
+        [OdooEnum("America/Argentina/Ushuaia")]
         AmericaArgentinaUshuaia = 72,
 
-        [EnumMember(Value = "America/Aruba")]
+        [OdooEnum("America/Aruba")]
         AmericaAruba = 73,
 
-        [EnumMember(Value = "America/Asuncion")]
+        [OdooEnum("America/Asuncion")]
         AmericaAsuncion = 74,
 
-        [EnumMember(Value = "America/Atikokan")]
+        [OdooEnum("America/Atikokan")]
         AmericaAtikokan = 75,
 
-        [EnumMember(Value = "America/Atka")]
+        [OdooEnum("America/Atka")]
         AmericaAtka = 76,
 
-        [EnumMember(Value = "America/Bahia")]
+        [OdooEnum("America/Bahia")]
         AmericaBahia = 77,
 
-        [EnumMember(Value = "America/Bahia_Banderas")]
+        [OdooEnum("America/Bahia_Banderas")]
         AmericaBahiaBanderas = 78,
 
-        [EnumMember(Value = "America/Barbados")]
+        [OdooEnum("America/Barbados")]
         AmericaBarbados = 79,
 
-        [EnumMember(Value = "America/Belem")]
+        [OdooEnum("America/Belem")]
         AmericaBelem = 80,
 
-        [EnumMember(Value = "America/Belize")]
+        [OdooEnum("America/Belize")]
         AmericaBelize = 81,
 
-        [EnumMember(Value = "America/Blanc-Sablon")]
+        [OdooEnum("America/Blanc-Sablon")]
         AmericaBlancSablon = 82,
 
-        [EnumMember(Value = "America/Boa_Vista")]
+        [OdooEnum("America/Boa_Vista")]
         AmericaBoaVista = 83,
 
-        [EnumMember(Value = "America/Bogota")]
+        [OdooEnum("America/Bogota")]
         AmericaBogota = 84,
 
-        [EnumMember(Value = "America/Boise")]
+        [OdooEnum("America/Boise")]
         AmericaBoise = 85,
 
-        [EnumMember(Value = "America/Buenos_Aires")]
+        [OdooEnum("America/Buenos_Aires")]
         AmericaBuenosAires = 86,
 
-        [EnumMember(Value = "America/Cambridge_Bay")]
+        [OdooEnum("America/Cambridge_Bay")]
         AmericaCambridgeBay = 87,
 
-        [EnumMember(Value = "America/Campo_Grande")]
+        [OdooEnum("America/Campo_Grande")]
         AmericaCampoGrande = 88,
 
-        [EnumMember(Value = "America/Cancun")]
+        [OdooEnum("America/Cancun")]
         AmericaCancun = 89,
 
-        [EnumMember(Value = "America/Caracas")]
+        [OdooEnum("America/Caracas")]
         AmericaCaracas = 90,
 
-        [EnumMember(Value = "America/Catamarca")]
+        [OdooEnum("America/Catamarca")]
         AmericaCatamarca = 91,
 
-        [EnumMember(Value = "America/Cayenne")]
+        [OdooEnum("America/Cayenne")]
         AmericaCayenne = 92,
 
-        [EnumMember(Value = "America/Cayman")]
+        [OdooEnum("America/Cayman")]
         AmericaCayman = 93,
 
-        [EnumMember(Value = "America/Chicago")]
+        [OdooEnum("America/Chicago")]
         AmericaChicago = 94,
 
-        [EnumMember(Value = "America/Chihuahua")]
+        [OdooEnum("America/Chihuahua")]
         AmericaChihuahua = 95,
 
-        [EnumMember(Value = "America/Coral_Harbour")]
+        [OdooEnum("America/Coral_Harbour")]
         AmericaCoralHarbour = 96,
 
-        [EnumMember(Value = "America/Cordoba")]
+        [OdooEnum("America/Cordoba")]
         AmericaCordoba = 97,
 
-        [EnumMember(Value = "America/Costa_Rica")]
+        [OdooEnum("America/Costa_Rica")]
         AmericaCostaRica = 98,
 
-        [EnumMember(Value = "America/Creston")]
+        [OdooEnum("America/Creston")]
         AmericaCreston = 99,
 
-        [EnumMember(Value = "America/Cuiaba")]
+        [OdooEnum("America/Cuiaba")]
         AmericaCuiaba = 100,
 
-        [EnumMember(Value = "America/Curacao")]
+        [OdooEnum("America/Curacao")]
         AmericaCuracao = 101,
 
-        [EnumMember(Value = "America/Danmarkshavn")]
+        [OdooEnum("America/Danmarkshavn")]
         AmericaDanmarkshavn = 102,
 
-        [EnumMember(Value = "America/Dawson")]
+        [OdooEnum("America/Dawson")]
         AmericaDawson = 103,
 
-        [EnumMember(Value = "America/Dawson_Creek")]
+        [OdooEnum("America/Dawson_Creek")]
         AmericaDawsonCreek = 104,
 
-        [EnumMember(Value = "America/Denver")]
+        [OdooEnum("America/Denver")]
         AmericaDenver = 105,
 
-        [EnumMember(Value = "America/Detroit")]
+        [OdooEnum("America/Detroit")]
         AmericaDetroit = 106,
 
-        [EnumMember(Value = "America/Dominica")]
+        [OdooEnum("America/Dominica")]
         AmericaDominica = 107,
 
-        [EnumMember(Value = "America/Edmonton")]
+        [OdooEnum("America/Edmonton")]
         AmericaEdmonton = 108,
 
-        [EnumMember(Value = "America/Eirunepe")]
+        [OdooEnum("America/Eirunepe")]
         AmericaEirunepe = 109,
 
-        [EnumMember(Value = "America/El_Salvador")]
+        [OdooEnum("America/El_Salvador")]
         AmericaElSalvador = 110,
 
-        [EnumMember(Value = "America/Ensenada")]
+        [OdooEnum("America/Ensenada")]
         AmericaEnsenada = 111,
 
-        [EnumMember(Value = "America/Fort_Nelson")]
+        [OdooEnum("America/Fort_Nelson")]
         AmericaFortNelson = 112,
 
-        [EnumMember(Value = "America/Fort_Wayne")]
+        [OdooEnum("America/Fort_Wayne")]
         AmericaFortWayne = 113,
 
-        [EnumMember(Value = "America/Fortaleza")]
+        [OdooEnum("America/Fortaleza")]
         AmericaFortaleza = 114,
 
-        [EnumMember(Value = "America/Glace_Bay")]
+        [OdooEnum("America/Glace_Bay")]
         AmericaGlaceBay = 115,
 
-        [EnumMember(Value = "America/Godthab")]
+        [OdooEnum("America/Godthab")]
         AmericaGodthab = 116,
 
-        [EnumMember(Value = "America/Goose_Bay")]
+        [OdooEnum("America/Goose_Bay")]
         AmericaGooseBay = 117,
 
-        [EnumMember(Value = "America/Grand_Turk")]
+        [OdooEnum("America/Grand_Turk")]
         AmericaGrandTurk = 118,
 
-        [EnumMember(Value = "America/Grenada")]
+        [OdooEnum("America/Grenada")]
         AmericaGrenada = 119,
 
-        [EnumMember(Value = "America/Guadeloupe")]
+        [OdooEnum("America/Guadeloupe")]
         AmericaGuadeloupe = 120,
 
-        [EnumMember(Value = "America/Guatemala")]
+        [OdooEnum("America/Guatemala")]
         AmericaGuatemala = 121,
 
-        [EnumMember(Value = "America/Guayaquil")]
+        [OdooEnum("America/Guayaquil")]
         AmericaGuayaquil = 122,
 
-        [EnumMember(Value = "America/Guyana")]
+        [OdooEnum("America/Guyana")]
         AmericaGuyana = 123,
 
-        [EnumMember(Value = "America/Halifax")]
+        [OdooEnum("America/Halifax")]
         AmericaHalifax = 124,
 
-        [EnumMember(Value = "America/Havana")]
+        [OdooEnum("America/Havana")]
         AmericaHavana = 125,
 
-        [EnumMember(Value = "America/Hermosillo")]
+        [OdooEnum("America/Hermosillo")]
         AmericaHermosillo = 126,
 
-        [EnumMember(Value = "America/Indiana/Indianapolis")]
+        [OdooEnum("America/Indiana/Indianapolis")]
         AmericaIndianaIndianapolis = 127,
 
-        [EnumMember(Value = "America/Indiana/Knox")]
+        [OdooEnum("America/Indiana/Knox")]
         AmericaIndianaKnox = 128,
 
-        [EnumMember(Value = "America/Indiana/Marengo")]
+        [OdooEnum("America/Indiana/Marengo")]
         AmericaIndianaMarengo = 129,
 
-        [EnumMember(Value = "America/Indiana/Petersburg")]
+        [OdooEnum("America/Indiana/Petersburg")]
         AmericaIndianaPetersburg = 130,
 
-        [EnumMember(Value = "America/Indiana/Tell_City")]
+        [OdooEnum("America/Indiana/Tell_City")]
         AmericaIndianaTellCity = 131,
 
-        [EnumMember(Value = "America/Indiana/Vevay")]
+        [OdooEnum("America/Indiana/Vevay")]
         AmericaIndianaVevay = 132,
 
-        [EnumMember(Value = "America/Indiana/Vincennes")]
+        [OdooEnum("America/Indiana/Vincennes")]
         AmericaIndianaVincennes = 133,
 
-        [EnumMember(Value = "America/Indiana/Winamac")]
+        [OdooEnum("America/Indiana/Winamac")]
         AmericaIndianaWinamac = 134,
 
-        [EnumMember(Value = "America/Indianapolis")]
+        [OdooEnum("America/Indianapolis")]
         AmericaIndianapolis = 135,
 
-        [EnumMember(Value = "America/Inuvik")]
+        [OdooEnum("America/Inuvik")]
         AmericaInuvik = 136,
 
-        [EnumMember(Value = "America/Iqaluit")]
+        [OdooEnum("America/Iqaluit")]
         AmericaIqaluit = 137,
 
-        [EnumMember(Value = "America/Jamaica")]
+        [OdooEnum("America/Jamaica")]
         AmericaJamaica = 138,
 
-        [EnumMember(Value = "America/Jujuy")]
+        [OdooEnum("America/Jujuy")]
         AmericaJujuy = 139,
 
-        [EnumMember(Value = "America/Juneau")]
+        [OdooEnum("America/Juneau")]
         AmericaJuneau = 140,
 
-        [EnumMember(Value = "America/Kentucky/Louisville")]
+        [OdooEnum("America/Kentucky/Louisville")]
         AmericaKentuckyLouisville = 141,
 
-        [EnumMember(Value = "America/Kentucky/Monticello")]
+        [OdooEnum("America/Kentucky/Monticello")]
         AmericaKentuckyMonticello = 142,
 
-        [EnumMember(Value = "America/Knox_IN")]
+        [OdooEnum("America/Knox_IN")]
         AmericaKnoxIN = 143,
 
-        [EnumMember(Value = "America/Kralendijk")]
+        [OdooEnum("America/Kralendijk")]
         AmericaKralendijk = 144,
 
-        [EnumMember(Value = "America/La_Paz")]
+        [OdooEnum("America/La_Paz")]
         AmericaLaPaz = 145,
 
-        [EnumMember(Value = "America/Lima")]
+        [OdooEnum("America/Lima")]
         AmericaLima = 146,
 
-        [EnumMember(Value = "America/Los_Angeles")]
+        [OdooEnum("America/Los_Angeles")]
         AmericaLosAngeles = 147,
 
-        [EnumMember(Value = "America/Louisville")]
+        [OdooEnum("America/Louisville")]
         AmericaLouisville = 148,
 
-        [EnumMember(Value = "America/Lower_Princes")]
+        [OdooEnum("America/Lower_Princes")]
         AmericaLowerPrinces = 149,
 
-        [EnumMember(Value = "America/Maceio")]
+        [OdooEnum("America/Maceio")]
         AmericaMaceio = 150,
 
-        [EnumMember(Value = "America/Managua")]
+        [OdooEnum("America/Managua")]
         AmericaManagua = 151,
 
-        [EnumMember(Value = "America/Manaus")]
+        [OdooEnum("America/Manaus")]
         AmericaManaus = 152,
 
-        [EnumMember(Value = "America/Marigot")]
+        [OdooEnum("America/Marigot")]
         AmericaMarigot = 153,
 
-        [EnumMember(Value = "America/Martinique")]
+        [OdooEnum("America/Martinique")]
         AmericaMartinique = 154,
 
-        [EnumMember(Value = "America/Matamoros")]
+        [OdooEnum("America/Matamoros")]
         AmericaMatamoros = 155,
 
-        [EnumMember(Value = "America/Mazatlan")]
+        [OdooEnum("America/Mazatlan")]
         AmericaMazatlan = 156,
 
-        [EnumMember(Value = "America/Mendoza")]
+        [OdooEnum("America/Mendoza")]
         AmericaMendoza = 157,
 
-        [EnumMember(Value = "America/Menominee")]
+        [OdooEnum("America/Menominee")]
         AmericaMenominee = 158,
 
-        [EnumMember(Value = "America/Merida")]
+        [OdooEnum("America/Merida")]
         AmericaMerida = 159,
 
-        [EnumMember(Value = "America/Metlakatla")]
+        [OdooEnum("America/Metlakatla")]
         AmericaMetlakatla = 160,
 
-        [EnumMember(Value = "America/Mexico_City")]
+        [OdooEnum("America/Mexico_City")]
         AmericaMexicoCity = 161,
 
-        [EnumMember(Value = "America/Miquelon")]
+        [OdooEnum("America/Miquelon")]
         AmericaMiquelon = 162,
 
-        [EnumMember(Value = "America/Moncton")]
+        [OdooEnum("America/Moncton")]
         AmericaMoncton = 163,
 
-        [EnumMember(Value = "America/Monterrey")]
+        [OdooEnum("America/Monterrey")]
         AmericaMonterrey = 164,
 
-        [EnumMember(Value = "America/Montevideo")]
+        [OdooEnum("America/Montevideo")]
         AmericaMontevideo = 165,
 
-        [EnumMember(Value = "America/Montreal")]
+        [OdooEnum("America/Montreal")]
         AmericaMontreal = 166,
 
-        [EnumMember(Value = "America/Montserrat")]
+        [OdooEnum("America/Montserrat")]
         AmericaMontserrat = 167,
 
-        [EnumMember(Value = "America/Nassau")]
+        [OdooEnum("America/Nassau")]
         AmericaNassau = 168,
 
-        [EnumMember(Value = "America/New_York")]
+        [OdooEnum("America/New_York")]
         AmericaNewYork = 169,
 
-        [EnumMember(Value = "America/Nipigon")]
+        [OdooEnum("America/Nipigon")]
         AmericaNipigon = 170,
 
-        [EnumMember(Value = "America/Nome")]
+        [OdooEnum("America/Nome")]
         AmericaNome = 171,
 
-        [EnumMember(Value = "America/Noronha")]
+        [OdooEnum("America/Noronha")]
         AmericaNoronha = 172,
 
-        [EnumMember(Value = "America/North_Dakota/Beulah")]
+        [OdooEnum("America/North_Dakota/Beulah")]
         AmericaNorthDakotaBeulah = 173,
 
-        [EnumMember(Value = "America/North_Dakota/Center")]
+        [OdooEnum("America/North_Dakota/Center")]
         AmericaNorthDakotaCenter = 174,
 
-        [EnumMember(Value = "America/North_Dakota/New_Salem")]
+        [OdooEnum("America/North_Dakota/New_Salem")]
         AmericaNorthDakotaNewSalem = 175,
 
-        [EnumMember(Value = "America/Ojinaga")]
+        [OdooEnum("America/Ojinaga")]
         AmericaOjinaga = 176,
 
-        [EnumMember(Value = "America/Panama")]
+        [OdooEnum("America/Panama")]
         AmericaPanama = 177,
 
-        [EnumMember(Value = "America/Pangnirtung")]
+        [OdooEnum("America/Pangnirtung")]
         AmericaPangnirtung = 178,
 
-        [EnumMember(Value = "America/Paramaribo")]
+        [OdooEnum("America/Paramaribo")]
         AmericaParamaribo = 179,
 
-        [EnumMember(Value = "America/Phoenix")]
+        [OdooEnum("America/Phoenix")]
         AmericaPhoenix = 180,
 
-        [EnumMember(Value = "America/Port-au-Prince")]
+        [OdooEnum("America/Port-au-Prince")]
         AmericaPortAuPrince = 181,
 
-        [EnumMember(Value = "America/Port_of_Spain")]
+        [OdooEnum("America/Port_of_Spain")]
         AmericaPortOfSpain = 182,
 
-        [EnumMember(Value = "America/Porto_Acre")]
+        [OdooEnum("America/Porto_Acre")]
         AmericaPortoAcre = 183,
 
-        [EnumMember(Value = "America/Porto_Velho")]
+        [OdooEnum("America/Porto_Velho")]
         AmericaPortoVelho = 184,
 
-        [EnumMember(Value = "America/Puerto_Rico")]
+        [OdooEnum("America/Puerto_Rico")]
         AmericaPuertoRico = 185,
 
-        [EnumMember(Value = "America/Punta_Arenas")]
+        [OdooEnum("America/Punta_Arenas")]
         AmericaPuntaArenas = 186,
 
-        [EnumMember(Value = "America/Rainy_River")]
+        [OdooEnum("America/Rainy_River")]
         AmericaRainyRiver = 187,
 
-        [EnumMember(Value = "America/Rankin_Inlet")]
+        [OdooEnum("America/Rankin_Inlet")]
         AmericaRankinInlet = 188,
 
-        [EnumMember(Value = "America/Recife")]
+        [OdooEnum("America/Recife")]
         AmericaRecife = 189,
 
-        [EnumMember(Value = "America/Regina")]
+        [OdooEnum("America/Regina")]
         AmericaRegina = 190,
 
-        [EnumMember(Value = "America/Resolute")]
+        [OdooEnum("America/Resolute")]
         AmericaResolute = 191,
 
-        [EnumMember(Value = "America/Rio_Branco")]
+        [OdooEnum("America/Rio_Branco")]
         AmericaRioBranco = 192,
 
-        [EnumMember(Value = "America/Rosario")]
+        [OdooEnum("America/Rosario")]
         AmericaRosario = 193,
 
-        [EnumMember(Value = "America/Santa_Isabel")]
+        [OdooEnum("America/Santa_Isabel")]
         AmericaSantaIsabel = 194,
 
-        [EnumMember(Value = "America/Santarem")]
+        [OdooEnum("America/Santarem")]
         AmericaSantarem = 195,
 
-        [EnumMember(Value = "America/Santiago")]
+        [OdooEnum("America/Santiago")]
         AmericaSantiago = 196,
 
-        [EnumMember(Value = "America/Santo_Domingo")]
+        [OdooEnum("America/Santo_Domingo")]
         AmericaSantoDomingo = 197,
 
-        [EnumMember(Value = "America/Sao_Paulo")]
+        [OdooEnum("America/Sao_Paulo")]
         AmericaSaoPaulo = 198,
 
-        [EnumMember(Value = "America/Scoresbysund")]
+        [OdooEnum("America/Scoresbysund")]
         AmericaScoresbysund = 199,
 
-        [EnumMember(Value = "America/Shiprock")]
+        [OdooEnum("America/Shiprock")]
         AmericaShiprock = 200,
 
-        [EnumMember(Value = "America/Sitka")]
+        [OdooEnum("America/Sitka")]
         AmericaSitka = 201,
 
-        [EnumMember(Value = "America/St_Barthelemy")]
+        [OdooEnum("America/St_Barthelemy")]
         AmericaStBarthelemy = 202,
 
-        [EnumMember(Value = "America/St_Johns")]
+        [OdooEnum("America/St_Johns")]
         AmericaStJohns = 203,
 
-        [EnumMember(Value = "America/St_Kitts")]
+        [OdooEnum("America/St_Kitts")]
         AmericaStKitts = 204,
 
-        [EnumMember(Value = "America/St_Lucia")]
+        [OdooEnum("America/St_Lucia")]
         AmericaStLucia = 205,
 
-        [EnumMember(Value = "America/St_Thomas")]
+        [OdooEnum("America/St_Thomas")]
         AmericaStThomas = 206,
 
-        [EnumMember(Value = "America/St_Vincent")]
+        [OdooEnum("America/St_Vincent")]
         AmericaStVincent = 207,
 
-        [EnumMember(Value = "America/Swift_Current")]
+        [OdooEnum("America/Swift_Current")]
         AmericaSwiftCurrent = 208,
 
-        [EnumMember(Value = "America/Tegucigalpa")]
+        [OdooEnum("America/Tegucigalpa")]
         AmericaTegucigalpa = 209,
 
-        [EnumMember(Value = "America/Thule")]
+        [OdooEnum("America/Thule")]
         AmericaThule = 210,
 
-        [EnumMember(Value = "America/Thunder_Bay")]
+        [OdooEnum("America/Thunder_Bay")]
         AmericaThunderBay = 211,
 
-        [EnumMember(Value = "America/Tijuana")]
+        [OdooEnum("America/Tijuana")]
         AmericaTijuana = 212,
 
-        [EnumMember(Value = "America/Toronto")]
+        [OdooEnum("America/Toronto")]
         AmericaToronto = 213,
 
-        [EnumMember(Value = "America/Tortola")]
+        [OdooEnum("America/Tortola")]
         AmericaTortola = 214,
 
-        [EnumMember(Value = "America/Vancouver")]
+        [OdooEnum("America/Vancouver")]
         AmericaVancouver = 215,
 
-        [EnumMember(Value = "America/Virgin")]
+        [OdooEnum("America/Virgin")]
         AmericaVirgin = 216,
 
-        [EnumMember(Value = "America/Whitehorse")]
+        [OdooEnum("America/Whitehorse")]
         AmericaWhitehorse = 217,
 
-        [EnumMember(Value = "America/Winnipeg")]
+        [OdooEnum("America/Winnipeg")]
         AmericaWinnipeg = 218,
 
-        [EnumMember(Value = "America/Yakutat")]
+        [OdooEnum("America/Yakutat")]
         AmericaYakutat = 219,
 
-        [EnumMember(Value = "America/Yellowknife")]
+        [OdooEnum("America/Yellowknife")]
         AmericaYellowknife = 220,
 
-        [EnumMember(Value = "Antarctica/Casey")]
+        [OdooEnum("Antarctica/Casey")]
         AntarcticaCasey = 221,
 
-        [EnumMember(Value = "Antarctica/Davis")]
+        [OdooEnum("Antarctica/Davis")]
         AntarcticaDavis = 222,
 
-        [EnumMember(Value = "Antarctica/DumontDUrville")]
+        [OdooEnum("Antarctica/DumontDUrville")]
         AntarcticaDumontdurville = 223,
 
-        [EnumMember(Value = "Antarctica/Macquarie")]
+        [OdooEnum("Antarctica/Macquarie")]
         AntarcticaMacquarie = 224,
 
-        [EnumMember(Value = "Antarctica/Mawson")]
+        [OdooEnum("Antarctica/Mawson")]
         AntarcticaMawson = 225,
 
-        [EnumMember(Value = "Antarctica/McMurdo")]
+        [OdooEnum("Antarctica/McMurdo")]
         AntarcticaMcmurdo = 226,
 
-        [EnumMember(Value = "Antarctica/Palmer")]
+        [OdooEnum("Antarctica/Palmer")]
         AntarcticaPalmer = 227,
 
-        [EnumMember(Value = "Antarctica/Rothera")]
+        [OdooEnum("Antarctica/Rothera")]
         AntarcticaRothera = 228,
 
-        [EnumMember(Value = "Antarctica/South_Pole")]
+        [OdooEnum("Antarctica/South_Pole")]
         AntarcticaSouthPole = 229,
 
-        [EnumMember(Value = "Antarctica/Syowa")]
+        [OdooEnum("Antarctica/Syowa")]
         AntarcticaSyowa = 230,
 
-        [EnumMember(Value = "Antarctica/Troll")]
+        [OdooEnum("Antarctica/Troll")]
         AntarcticaTroll = 231,
 
-        [EnumMember(Value = "Antarctica/Vostok")]
+        [OdooEnum("Antarctica/Vostok")]
         AntarcticaVostok = 232,
 
-        [EnumMember(Value = "Arctic/Longyearbyen")]
+        [OdooEnum("Arctic/Longyearbyen")]
         ArcticLongyearbyen = 233,
 
-        [EnumMember(Value = "Asia/Aden")]
+        [OdooEnum("Asia/Aden")]
         AsiaAden = 234,
 
-        [EnumMember(Value = "Asia/Almaty")]
+        [OdooEnum("Asia/Almaty")]
         AsiaAlmaty = 235,
 
-        [EnumMember(Value = "Asia/Amman")]
+        [OdooEnum("Asia/Amman")]
         AsiaAmman = 236,
 
-        [EnumMember(Value = "Asia/Anadyr")]
+        [OdooEnum("Asia/Anadyr")]
         AsiaAnadyr = 237,
 
-        [EnumMember(Value = "Asia/Aqtau")]
+        [OdooEnum("Asia/Aqtau")]
         AsiaAqtau = 238,
 
-        [EnumMember(Value = "Asia/Aqtobe")]
+        [OdooEnum("Asia/Aqtobe")]
         AsiaAqtobe = 239,
 
-        [EnumMember(Value = "Asia/Ashgabat")]
+        [OdooEnum("Asia/Ashgabat")]
         AsiaAshgabat = 240,
 
-        [EnumMember(Value = "Asia/Ashkhabad")]
+        [OdooEnum("Asia/Ashkhabad")]
         AsiaAshkhabad = 241,
 
-        [EnumMember(Value = "Asia/Atyrau")]
+        [OdooEnum("Asia/Atyrau")]
         AsiaAtyrau = 242,
 
-        [EnumMember(Value = "Asia/Baghdad")]
+        [OdooEnum("Asia/Baghdad")]
         AsiaBaghdad = 243,
 
-        [EnumMember(Value = "Asia/Bahrain")]
+        [OdooEnum("Asia/Bahrain")]
         AsiaBahrain = 244,
 
-        [EnumMember(Value = "Asia/Baku")]
+        [OdooEnum("Asia/Baku")]
         AsiaBaku = 245,
 
-        [EnumMember(Value = "Asia/Bangkok")]
+        [OdooEnum("Asia/Bangkok")]
         AsiaBangkok = 246,
 
-        [EnumMember(Value = "Asia/Barnaul")]
+        [OdooEnum("Asia/Barnaul")]
         AsiaBarnaul = 247,
 
-        [EnumMember(Value = "Asia/Beirut")]
+        [OdooEnum("Asia/Beirut")]
         AsiaBeirut = 248,
 
-        [EnumMember(Value = "Asia/Bishkek")]
+        [OdooEnum("Asia/Bishkek")]
         AsiaBishkek = 249,
 
-        [EnumMember(Value = "Asia/Brunei")]
+        [OdooEnum("Asia/Brunei")]
         AsiaBrunei = 250,
 
-        [EnumMember(Value = "Asia/Calcutta")]
+        [OdooEnum("Asia/Calcutta")]
         AsiaCalcutta = 251,
 
-        [EnumMember(Value = "Asia/Chita")]
+        [OdooEnum("Asia/Chita")]
         AsiaChita = 252,
 
-        [EnumMember(Value = "Asia/Choibalsan")]
+        [OdooEnum("Asia/Choibalsan")]
         AsiaChoibalsan = 253,
 
-        [EnumMember(Value = "Asia/Chongqing")]
+        [OdooEnum("Asia/Chongqing")]
         AsiaChongqing = 254,
 
-        [EnumMember(Value = "Asia/Chungking")]
+        [OdooEnum("Asia/Chungking")]
         AsiaChungking = 255,
 
-        [EnumMember(Value = "Asia/Colombo")]
+        [OdooEnum("Asia/Colombo")]
         AsiaColombo = 256,
 
-        [EnumMember(Value = "Asia/Dacca")]
+        [OdooEnum("Asia/Dacca")]
         AsiaDacca = 257,
 
-        [EnumMember(Value = "Asia/Damascus")]
+        [OdooEnum("Asia/Damascus")]
         AsiaDamascus = 258,
 
-        [EnumMember(Value = "Asia/Dhaka")]
+        [OdooEnum("Asia/Dhaka")]
         AsiaDhaka = 259,
 
-        [EnumMember(Value = "Asia/Dili")]
+        [OdooEnum("Asia/Dili")]
         AsiaDili = 260,
 
-        [EnumMember(Value = "Asia/Dubai")]
+        [OdooEnum("Asia/Dubai")]
         AsiaDubai = 261,
 
-        [EnumMember(Value = "Asia/Dushanbe")]
+        [OdooEnum("Asia/Dushanbe")]
         AsiaDushanbe = 262,
 
-        [EnumMember(Value = "Asia/Famagusta")]
+        [OdooEnum("Asia/Famagusta")]
         AsiaFamagusta = 263,
 
-        [EnumMember(Value = "Asia/Gaza")]
+        [OdooEnum("Asia/Gaza")]
         AsiaGaza = 264,
 
-        [EnumMember(Value = "Asia/Harbin")]
+        [OdooEnum("Asia/Harbin")]
         AsiaHarbin = 265,
 
-        [EnumMember(Value = "Asia/Hebron")]
+        [OdooEnum("Asia/Hebron")]
         AsiaHebron = 266,
 
-        [EnumMember(Value = "Asia/Ho_Chi_Minh")]
+        [OdooEnum("Asia/Ho_Chi_Minh")]
         AsiaHoChiMinh = 267,
 
-        [EnumMember(Value = "Asia/Hong_Kong")]
+        [OdooEnum("Asia/Hong_Kong")]
         AsiaHongKong = 268,
 
-        [EnumMember(Value = "Asia/Hovd")]
+        [OdooEnum("Asia/Hovd")]
         AsiaHovd = 269,
 
-        [EnumMember(Value = "Asia/Irkutsk")]
+        [OdooEnum("Asia/Irkutsk")]
         AsiaIrkutsk = 270,
 
-        [EnumMember(Value = "Asia/Istanbul")]
+        [OdooEnum("Asia/Istanbul")]
         AsiaIstanbul = 271,
 
-        [EnumMember(Value = "Asia/Jakarta")]
+        [OdooEnum("Asia/Jakarta")]
         AsiaJakarta = 272,
 
-        [EnumMember(Value = "Asia/Jayapura")]
+        [OdooEnum("Asia/Jayapura")]
         AsiaJayapura = 273,
 
-        [EnumMember(Value = "Asia/Jerusalem")]
+        [OdooEnum("Asia/Jerusalem")]
         AsiaJerusalem = 274,
 
-        [EnumMember(Value = "Asia/Kabul")]
+        [OdooEnum("Asia/Kabul")]
         AsiaKabul = 275,
 
-        [EnumMember(Value = "Asia/Kamchatka")]
+        [OdooEnum("Asia/Kamchatka")]
         AsiaKamchatka = 276,
 
-        [EnumMember(Value = "Asia/Karachi")]
+        [OdooEnum("Asia/Karachi")]
         AsiaKarachi = 277,
 
-        [EnumMember(Value = "Asia/Kashgar")]
+        [OdooEnum("Asia/Kashgar")]
         AsiaKashgar = 278,
 
-        [EnumMember(Value = "Asia/Kathmandu")]
+        [OdooEnum("Asia/Kathmandu")]
         AsiaKathmandu = 279,
 
-        [EnumMember(Value = "Asia/Katmandu")]
+        [OdooEnum("Asia/Katmandu")]
         AsiaKatmandu = 280,
 
-        [EnumMember(Value = "Asia/Khandyga")]
+        [OdooEnum("Asia/Khandyga")]
         AsiaKhandyga = 281,
 
-        [EnumMember(Value = "Asia/Kolkata")]
+        [OdooEnum("Asia/Kolkata")]
         AsiaKolkata = 282,
 
-        [EnumMember(Value = "Asia/Krasnoyarsk")]
+        [OdooEnum("Asia/Krasnoyarsk")]
         AsiaKrasnoyarsk = 283,
 
-        [EnumMember(Value = "Asia/Kuala_Lumpur")]
+        [OdooEnum("Asia/Kuala_Lumpur")]
         AsiaKualaLumpur = 284,
 
-        [EnumMember(Value = "Asia/Kuching")]
+        [OdooEnum("Asia/Kuching")]
         AsiaKuching = 285,
 
-        [EnumMember(Value = "Asia/Kuwait")]
+        [OdooEnum("Asia/Kuwait")]
         AsiaKuwait = 286,
 
-        [EnumMember(Value = "Asia/Macao")]
+        [OdooEnum("Asia/Macao")]
         AsiaMacao = 287,
 
-        [EnumMember(Value = "Asia/Macau")]
+        [OdooEnum("Asia/Macau")]
         AsiaMacau = 288,
 
-        [EnumMember(Value = "Asia/Magadan")]
+        [OdooEnum("Asia/Magadan")]
         AsiaMagadan = 289,
 
-        [EnumMember(Value = "Asia/Makassar")]
+        [OdooEnum("Asia/Makassar")]
         AsiaMakassar = 290,
 
-        [EnumMember(Value = "Asia/Manila")]
+        [OdooEnum("Asia/Manila")]
         AsiaManila = 291,
 
-        [EnumMember(Value = "Asia/Muscat")]
+        [OdooEnum("Asia/Muscat")]
         AsiaMuscat = 292,
 
-        [EnumMember(Value = "Asia/Nicosia")]
+        [OdooEnum("Asia/Nicosia")]
         AsiaNicosia = 293,
 
-        [EnumMember(Value = "Asia/Novokuznetsk")]
+        [OdooEnum("Asia/Novokuznetsk")]
         AsiaNovokuznetsk = 294,
 
-        [EnumMember(Value = "Asia/Novosibirsk")]
+        [OdooEnum("Asia/Novosibirsk")]
         AsiaNovosibirsk = 295,
 
-        [EnumMember(Value = "Asia/Omsk")]
+        [OdooEnum("Asia/Omsk")]
         AsiaOmsk = 296,
 
-        [EnumMember(Value = "Asia/Oral")]
+        [OdooEnum("Asia/Oral")]
         AsiaOral = 297,
 
-        [EnumMember(Value = "Asia/Phnom_Penh")]
+        [OdooEnum("Asia/Phnom_Penh")]
         AsiaPhnomPenh = 298,
 
-        [EnumMember(Value = "Asia/Pontianak")]
+        [OdooEnum("Asia/Pontianak")]
         AsiaPontianak = 299,
 
-        [EnumMember(Value = "Asia/Pyongyang")]
+        [OdooEnum("Asia/Pyongyang")]
         AsiaPyongyang = 300,
 
-        [EnumMember(Value = "Asia/Qatar")]
+        [OdooEnum("Asia/Qatar")]
         AsiaQatar = 301,
 
-        [EnumMember(Value = "Asia/Qostanay")]
+        [OdooEnum("Asia/Qostanay")]
         AsiaQostanay = 302,
 
-        [EnumMember(Value = "Asia/Qyzylorda")]
+        [OdooEnum("Asia/Qyzylorda")]
         AsiaQyzylorda = 303,
 
-        [EnumMember(Value = "Asia/Rangoon")]
+        [OdooEnum("Asia/Rangoon")]
         AsiaRangoon = 304,
 
-        [EnumMember(Value = "Asia/Riyadh")]
+        [OdooEnum("Asia/Riyadh")]
         AsiaRiyadh = 305,
 
-        [EnumMember(Value = "Asia/Saigon")]
+        [OdooEnum("Asia/Saigon")]
         AsiaSaigon = 306,
 
-        [EnumMember(Value = "Asia/Sakhalin")]
+        [OdooEnum("Asia/Sakhalin")]
         AsiaSakhalin = 307,
 
-        [EnumMember(Value = "Asia/Samarkand")]
+        [OdooEnum("Asia/Samarkand")]
         AsiaSamarkand = 308,
 
-        [EnumMember(Value = "Asia/Seoul")]
+        [OdooEnum("Asia/Seoul")]
         AsiaSeoul = 309,
 
-        [EnumMember(Value = "Asia/Shanghai")]
+        [OdooEnum("Asia/Shanghai")]
         AsiaShanghai = 310,
 
-        [EnumMember(Value = "Asia/Singapore")]
+        [OdooEnum("Asia/Singapore")]
         AsiaSingapore = 311,
 
-        [EnumMember(Value = "Asia/Srednekolymsk")]
+        [OdooEnum("Asia/Srednekolymsk")]
         AsiaSrednekolymsk = 312,
 
-        [EnumMember(Value = "Asia/Taipei")]
+        [OdooEnum("Asia/Taipei")]
         AsiaTaipei = 313,
 
-        [EnumMember(Value = "Asia/Tashkent")]
+        [OdooEnum("Asia/Tashkent")]
         AsiaTashkent = 314,
 
-        [EnumMember(Value = "Asia/Tbilisi")]
+        [OdooEnum("Asia/Tbilisi")]
         AsiaTbilisi = 315,
 
-        [EnumMember(Value = "Asia/Tehran")]
+        [OdooEnum("Asia/Tehran")]
         AsiaTehran = 316,
 
-        [EnumMember(Value = "Asia/Tel_Aviv")]
+        [OdooEnum("Asia/Tel_Aviv")]
         AsiaTelAviv = 317,
 
-        [EnumMember(Value = "Asia/Thimbu")]
+        [OdooEnum("Asia/Thimbu")]
         AsiaThimbu = 318,
 
-        [EnumMember(Value = "Asia/Thimphu")]
+        [OdooEnum("Asia/Thimphu")]
         AsiaThimphu = 319,
 
-        [EnumMember(Value = "Asia/Tokyo")]
+        [OdooEnum("Asia/Tokyo")]
         AsiaTokyo = 320,
 
-        [EnumMember(Value = "Asia/Tomsk")]
+        [OdooEnum("Asia/Tomsk")]
         AsiaTomsk = 321,
 
-        [EnumMember(Value = "Asia/Ujung_Pandang")]
+        [OdooEnum("Asia/Ujung_Pandang")]
         AsiaUjungPandang = 322,
 
-        [EnumMember(Value = "Asia/Ulaanbaatar")]
+        [OdooEnum("Asia/Ulaanbaatar")]
         AsiaUlaanbaatar = 323,
 
-        [EnumMember(Value = "Asia/Ulan_Bator")]
+        [OdooEnum("Asia/Ulan_Bator")]
         AsiaUlanBator = 324,
 
-        [EnumMember(Value = "Asia/Urumqi")]
+        [OdooEnum("Asia/Urumqi")]
         AsiaUrumqi = 325,
 
-        [EnumMember(Value = "Asia/Ust-Nera")]
+        [OdooEnum("Asia/Ust-Nera")]
         AsiaUstNera = 326,
 
-        [EnumMember(Value = "Asia/Vientiane")]
+        [OdooEnum("Asia/Vientiane")]
         AsiaVientiane = 327,
 
-        [EnumMember(Value = "Asia/Vladivostok")]
+        [OdooEnum("Asia/Vladivostok")]
         AsiaVladivostok = 328,
 
-        [EnumMember(Value = "Asia/Yakutsk")]
+        [OdooEnum("Asia/Yakutsk")]
         AsiaYakutsk = 329,
 
-        [EnumMember(Value = "Asia/Yangon")]
+        [OdooEnum("Asia/Yangon")]
         AsiaYangon = 330,
 
-        [EnumMember(Value = "Asia/Yekaterinburg")]
+        [OdooEnum("Asia/Yekaterinburg")]
         AsiaYekaterinburg = 331,
 
-        [EnumMember(Value = "Asia/Yerevan")]
+        [OdooEnum("Asia/Yerevan")]
         AsiaYerevan = 332,
 
-        [EnumMember(Value = "Atlantic/Azores")]
+        [OdooEnum("Atlantic/Azores")]
         AtlanticAzores = 333,
 
-        [EnumMember(Value = "Atlantic/Bermuda")]
+        [OdooEnum("Atlantic/Bermuda")]
         AtlanticBermuda = 334,
 
-        [EnumMember(Value = "Atlantic/Canary")]
+        [OdooEnum("Atlantic/Canary")]
         AtlanticCanary = 335,
 
-        [EnumMember(Value = "Atlantic/Cape_Verde")]
+        [OdooEnum("Atlantic/Cape_Verde")]
         AtlanticCapeVerde = 336,
 
-        [EnumMember(Value = "Atlantic/Faeroe")]
+        [OdooEnum("Atlantic/Faeroe")]
         AtlanticFaeroe = 337,
 
-        [EnumMember(Value = "Atlantic/Faroe")]
+        [OdooEnum("Atlantic/Faroe")]
         AtlanticFaroe = 338,
 
-        [EnumMember(Value = "Atlantic/Jan_Mayen")]
+        [OdooEnum("Atlantic/Jan_Mayen")]
         AtlanticJanMayen = 339,
 
-        [EnumMember(Value = "Atlantic/Madeira")]
+        [OdooEnum("Atlantic/Madeira")]
         AtlanticMadeira = 340,
 
-        [EnumMember(Value = "Atlantic/Reykjavik")]
+        [OdooEnum("Atlantic/Reykjavik")]
         AtlanticReykjavik = 341,
 
-        [EnumMember(Value = "Atlantic/South_Georgia")]
+        [OdooEnum("Atlantic/South_Georgia")]
         AtlanticSouthGeorgia = 342,
 
-        [EnumMember(Value = "Atlantic/St_Helena")]
+        [OdooEnum("Atlantic/St_Helena")]
         AtlanticStHelena = 343,
 
-        [EnumMember(Value = "Atlantic/Stanley")]
+        [OdooEnum("Atlantic/Stanley")]
         AtlanticStanley = 344,
 
-        [EnumMember(Value = "Australia/ACT")]
+        [OdooEnum("Australia/ACT")]
         AustraliaACT = 345,
 
-        [EnumMember(Value = "Australia/Adelaide")]
+        [OdooEnum("Australia/Adelaide")]
         AustraliaAdelaide = 346,
 
-        [EnumMember(Value = "Australia/Brisbane")]
+        [OdooEnum("Australia/Brisbane")]
         AustraliaBrisbane = 347,
 
-        [EnumMember(Value = "Australia/Broken_Hill")]
+        [OdooEnum("Australia/Broken_Hill")]
         AustraliaBrokenHill = 348,
 
-        [EnumMember(Value = "Australia/Canberra")]
+        [OdooEnum("Australia/Canberra")]
         AustraliaCanberra = 349,
 
-        [EnumMember(Value = "Australia/Currie")]
+        [OdooEnum("Australia/Currie")]
         AustraliaCurrie = 350,
 
-        [EnumMember(Value = "Australia/Darwin")]
+        [OdooEnum("Australia/Darwin")]
         AustraliaDarwin = 351,
 
-        [EnumMember(Value = "Australia/Eucla")]
+        [OdooEnum("Australia/Eucla")]
         AustraliaEucla = 352,
 
-        [EnumMember(Value = "Australia/Hobart")]
+        [OdooEnum("Australia/Hobart")]
         AustraliaHobart = 353,
 
-        [EnumMember(Value = "Australia/LHI")]
+        [OdooEnum("Australia/LHI")]
         AustraliaLHI = 354,
 
-        [EnumMember(Value = "Australia/Lindeman")]
+        [OdooEnum("Australia/Lindeman")]
         AustraliaLindeman = 355,
 
-        [EnumMember(Value = "Australia/Lord_Howe")]
+        [OdooEnum("Australia/Lord_Howe")]
         AustraliaLordHowe = 356,
 
-        [EnumMember(Value = "Australia/Melbourne")]
+        [OdooEnum("Australia/Melbourne")]
         AustraliaMelbourne = 357,
 
-        [EnumMember(Value = "Australia/NSW")]
+        [OdooEnum("Australia/NSW")]
         AustraliaNSW = 358,
 
-        [EnumMember(Value = "Australia/North")]
+        [OdooEnum("Australia/North")]
         AustraliaNorth = 359,
 
-        [EnumMember(Value = "Australia/Perth")]
+        [OdooEnum("Australia/Perth")]
         AustraliaPerth = 360,
 
-        [EnumMember(Value = "Australia/Queensland")]
+        [OdooEnum("Australia/Queensland")]
         AustraliaQueensland = 361,
 
-        [EnumMember(Value = "Australia/South")]
+        [OdooEnum("Australia/South")]
         AustraliaSouth = 362,
 
-        [EnumMember(Value = "Australia/Sydney")]
+        [OdooEnum("Australia/Sydney")]
         AustraliaSydney = 363,
 
-        [EnumMember(Value = "Australia/Tasmania")]
+        [OdooEnum("Australia/Tasmania")]
         AustraliaTasmania = 364,
 
-        [EnumMember(Value = "Australia/Victoria")]
+        [OdooEnum("Australia/Victoria")]
         AustraliaVictoria = 365,
 
-        [EnumMember(Value = "Australia/West")]
+        [OdooEnum("Australia/West")]
         AustraliaWest = 366,
 
-        [EnumMember(Value = "Australia/Yancowinna")]
+        [OdooEnum("Australia/Yancowinna")]
         AustraliaYancowinna = 367,
 
-        [EnumMember(Value = "Brazil/Acre")]
+        [OdooEnum("Brazil/Acre")]
         BrazilAcre = 368,
 
-        [EnumMember(Value = "Brazil/DeNoronha")]
+        [OdooEnum("Brazil/DeNoronha")]
         BrazilDenoronha = 369,
 
-        [EnumMember(Value = "Brazil/East")]
+        [OdooEnum("Brazil/East")]
         BrazilEast = 370,
 
-        [EnumMember(Value = "Brazil/West")]
+        [OdooEnum("Brazil/West")]
         BrazilWest = 371,
 
-        [EnumMember(Value = "CET")]
+        [OdooEnum("CET")]
         CET = 372,
 
-        [EnumMember(Value = "CST6CDT")]
+        [OdooEnum("CST6CDT")]
         CST6CDT = 373,
 
-        [EnumMember(Value = "Canada/Atlantic")]
+        [OdooEnum("Canada/Atlantic")]
         CanadaAtlantic = 374,
 
-        [EnumMember(Value = "Canada/Central")]
+        [OdooEnum("Canada/Central")]
         CanadaCentral = 375,
 
-        [EnumMember(Value = "Canada/Eastern")]
+        [OdooEnum("Canada/Eastern")]
         CanadaEastern = 376,
 
-        [EnumMember(Value = "Canada/Mountain")]
+        [OdooEnum("Canada/Mountain")]
         CanadaMountain = 377,
 
-        [EnumMember(Value = "Canada/Newfoundland")]
+        [OdooEnum("Canada/Newfoundland")]
         CanadaNewfoundland = 378,
 
-        [EnumMember(Value = "Canada/Pacific")]
+        [OdooEnum("Canada/Pacific")]
         CanadaPacific = 379,
 
-        [EnumMember(Value = "Canada/Saskatchewan")]
+        [OdooEnum("Canada/Saskatchewan")]
         CanadaSaskatchewan = 380,
 
-        [EnumMember(Value = "Canada/Yukon")]
+        [OdooEnum("Canada/Yukon")]
         CanadaYukon = 381,
 
-        [EnumMember(Value = "Chile/Continental")]
+        [OdooEnum("Chile/Continental")]
         ChileContinental = 382,
 
-        [EnumMember(Value = "Chile/EasterIsland")]
+        [OdooEnum("Chile/EasterIsland")]
         ChileEasterisland = 383,
 
-        [EnumMember(Value = "Cuba")]
+        [OdooEnum("Cuba")]
         Cuba = 384,
 
-        [EnumMember(Value = "EET")]
+        [OdooEnum("EET")]
         EET = 385,
 
-        [EnumMember(Value = "EST")]
+        [OdooEnum("EST")]
         EST = 386,
 
-        [EnumMember(Value = "EST5EDT")]
+        [OdooEnum("EST5EDT")]
         EST5EDT = 387,
 
-        [EnumMember(Value = "Egypt")]
+        [OdooEnum("Egypt")]
         Egypt = 388,
 
-        [EnumMember(Value = "Eire")]
+        [OdooEnum("Eire")]
         Eire = 389,
 
-        [EnumMember(Value = "Europe/Amsterdam")]
+        [OdooEnum("Europe/Amsterdam")]
         EuropeAmsterdam = 390,
 
-        [EnumMember(Value = "Europe/Andorra")]
+        [OdooEnum("Europe/Andorra")]
         EuropeAndorra = 391,
 
-        [EnumMember(Value = "Europe/Astrakhan")]
+        [OdooEnum("Europe/Astrakhan")]
         EuropeAstrakhan = 392,
 
-        [EnumMember(Value = "Europe/Athens")]
+        [OdooEnum("Europe/Athens")]
         EuropeAthens = 393,
 
-        [EnumMember(Value = "Europe/Belfast")]
+        [OdooEnum("Europe/Belfast")]
         EuropeBelfast = 394,
 
-        [EnumMember(Value = "Europe/Belgrade")]
+        [OdooEnum("Europe/Belgrade")]
         EuropeBelgrade = 395,
 
-        [EnumMember(Value = "Europe/Berlin")]
+        [OdooEnum("Europe/Berlin")]
         EuropeBerlin = 396,
 
-        [EnumMember(Value = "Europe/Bratislava")]
+        [OdooEnum("Europe/Bratislava")]
         EuropeBratislava = 397,
 
-        [EnumMember(Value = "Europe/Brussels")]
+        [OdooEnum("Europe/Brussels")]
         EuropeBrussels = 398,
 
-        [EnumMember(Value = "Europe/Bucharest")]
+        [OdooEnum("Europe/Bucharest")]
         EuropeBucharest = 399,
 
-        [EnumMember(Value = "Europe/Budapest")]
+        [OdooEnum("Europe/Budapest")]
         EuropeBudapest = 400,
 
-        [EnumMember(Value = "Europe/Busingen")]
+        [OdooEnum("Europe/Busingen")]
         EuropeBusingen = 401,
 
-        [EnumMember(Value = "Europe/Chisinau")]
+        [OdooEnum("Europe/Chisinau")]
         EuropeChisinau = 402,
 
-        [EnumMember(Value = "Europe/Copenhagen")]
+        [OdooEnum("Europe/Copenhagen")]
         EuropeCopenhagen = 403,
 
-        [EnumMember(Value = "Europe/Dublin")]
+        [OdooEnum("Europe/Dublin")]
         EuropeDublin = 404,
 
-        [EnumMember(Value = "Europe/Gibraltar")]
+        [OdooEnum("Europe/Gibraltar")]
         EuropeGibraltar = 405,
 
-        [EnumMember(Value = "Europe/Guernsey")]
+        [OdooEnum("Europe/Guernsey")]
         EuropeGuernsey = 406,
 
-        [EnumMember(Value = "Europe/Helsinki")]
+        [OdooEnum("Europe/Helsinki")]
         EuropeHelsinki = 407,
 
-        [EnumMember(Value = "Europe/Isle_of_Man")]
+        [OdooEnum("Europe/Isle_of_Man")]
         EuropeIsleOfMan = 408,
 
-        [EnumMember(Value = "Europe/Istanbul")]
+        [OdooEnum("Europe/Istanbul")]
         EuropeIstanbul = 409,
 
-        [EnumMember(Value = "Europe/Jersey")]
+        [OdooEnum("Europe/Jersey")]
         EuropeJersey = 410,
 
-        [EnumMember(Value = "Europe/Kaliningrad")]
+        [OdooEnum("Europe/Kaliningrad")]
         EuropeKaliningrad = 411,
 
-        [EnumMember(Value = "Europe/Kiev")]
+        [OdooEnum("Europe/Kiev")]
         EuropeKiev = 412,
 
-        [EnumMember(Value = "Europe/Kirov")]
+        [OdooEnum("Europe/Kirov")]
         EuropeKirov = 413,
 
-        [EnumMember(Value = "Europe/Lisbon")]
+        [OdooEnum("Europe/Lisbon")]
         EuropeLisbon = 414,
 
-        [EnumMember(Value = "Europe/Ljubljana")]
+        [OdooEnum("Europe/Ljubljana")]
         EuropeLjubljana = 415,
 
-        [EnumMember(Value = "Europe/London")]
+        [OdooEnum("Europe/London")]
         EuropeLondon = 416,
 
-        [EnumMember(Value = "Europe/Luxembourg")]
+        [OdooEnum("Europe/Luxembourg")]
         EuropeLuxembourg = 417,
 
-        [EnumMember(Value = "Europe/Madrid")]
+        [OdooEnum("Europe/Madrid")]
         EuropeMadrid = 418,
 
-        [EnumMember(Value = "Europe/Malta")]
+        [OdooEnum("Europe/Malta")]
         EuropeMalta = 419,
 
-        [EnumMember(Value = "Europe/Mariehamn")]
+        [OdooEnum("Europe/Mariehamn")]
         EuropeMariehamn = 420,
 
-        [EnumMember(Value = "Europe/Minsk")]
+        [OdooEnum("Europe/Minsk")]
         EuropeMinsk = 421,
 
-        [EnumMember(Value = "Europe/Monaco")]
+        [OdooEnum("Europe/Monaco")]
         EuropeMonaco = 422,
 
-        [EnumMember(Value = "Europe/Moscow")]
+        [OdooEnum("Europe/Moscow")]
         EuropeMoscow = 423,
 
-        [EnumMember(Value = "Europe/Nicosia")]
+        [OdooEnum("Europe/Nicosia")]
         EuropeNicosia = 424,
 
-        [EnumMember(Value = "Europe/Oslo")]
+        [OdooEnum("Europe/Oslo")]
         EuropeOslo = 425,
 
-        [EnumMember(Value = "Europe/Paris")]
+        [OdooEnum("Europe/Paris")]
         EuropeParis = 426,
 
-        [EnumMember(Value = "Europe/Podgorica")]
+        [OdooEnum("Europe/Podgorica")]
         EuropePodgorica = 427,
 
-        [EnumMember(Value = "Europe/Prague")]
+        [OdooEnum("Europe/Prague")]
         EuropePrague = 428,
 
-        [EnumMember(Value = "Europe/Riga")]
+        [OdooEnum("Europe/Riga")]
         EuropeRiga = 429,
 
-        [EnumMember(Value = "Europe/Rome")]
+        [OdooEnum("Europe/Rome")]
         EuropeRome = 430,
 
-        [EnumMember(Value = "Europe/Samara")]
+        [OdooEnum("Europe/Samara")]
         EuropeSamara = 431,
 
-        [EnumMember(Value = "Europe/San_Marino")]
+        [OdooEnum("Europe/San_Marino")]
         EuropeSanMarino = 432,
 
-        [EnumMember(Value = "Europe/Sarajevo")]
+        [OdooEnum("Europe/Sarajevo")]
         EuropeSarajevo = 433,
 
-        [EnumMember(Value = "Europe/Saratov")]
+        [OdooEnum("Europe/Saratov")]
         EuropeSaratov = 434,
 
-        [EnumMember(Value = "Europe/Simferopol")]
+        [OdooEnum("Europe/Simferopol")]
         EuropeSimferopol = 435,
 
-        [EnumMember(Value = "Europe/Skopje")]
+        [OdooEnum("Europe/Skopje")]
         EuropeSkopje = 436,
 
-        [EnumMember(Value = "Europe/Sofia")]
+        [OdooEnum("Europe/Sofia")]
         EuropeSofia = 437,
 
-        [EnumMember(Value = "Europe/Stockholm")]
+        [OdooEnum("Europe/Stockholm")]
         EuropeStockholm = 438,
 
-        [EnumMember(Value = "Europe/Tallinn")]
+        [OdooEnum("Europe/Tallinn")]
         EuropeTallinn = 439,
 
-        [EnumMember(Value = "Europe/Tirane")]
+        [OdooEnum("Europe/Tirane")]
         EuropeTirane = 440,
 
-        [EnumMember(Value = "Europe/Tiraspol")]
+        [OdooEnum("Europe/Tiraspol")]
         EuropeTiraspol = 441,
 
-        [EnumMember(Value = "Europe/Ulyanovsk")]
+        [OdooEnum("Europe/Ulyanovsk")]
         EuropeUlyanovsk = 442,
 
-        [EnumMember(Value = "Europe/Uzhgorod")]
+        [OdooEnum("Europe/Uzhgorod")]
         EuropeUzhgorod = 443,
 
-        [EnumMember(Value = "Europe/Vaduz")]
+        [OdooEnum("Europe/Vaduz")]
         EuropeVaduz = 444,
 
-        [EnumMember(Value = "Europe/Vatican")]
+        [OdooEnum("Europe/Vatican")]
         EuropeVatican = 445,
 
-        [EnumMember(Value = "Europe/Vienna")]
+        [OdooEnum("Europe/Vienna")]
         EuropeVienna = 446,
 
-        [EnumMember(Value = "Europe/Vilnius")]
+        [OdooEnum("Europe/Vilnius")]
         EuropeVilnius = 447,
 
-        [EnumMember(Value = "Europe/Volgograd")]
+        [OdooEnum("Europe/Volgograd")]
         EuropeVolgograd = 448,
 
-        [EnumMember(Value = "Europe/Warsaw")]
+        [OdooEnum("Europe/Warsaw")]
         EuropeWarsaw = 449,
 
-        [EnumMember(Value = "Europe/Zagreb")]
+        [OdooEnum("Europe/Zagreb")]
         EuropeZagreb = 450,
 
-        [EnumMember(Value = "Europe/Zaporozhye")]
+        [OdooEnum("Europe/Zaporozhye")]
         EuropeZaporozhye = 451,
 
-        [EnumMember(Value = "Europe/Zurich")]
+        [OdooEnum("Europe/Zurich")]
         EuropeZurich = 452,
 
-        [EnumMember(Value = "GB")]
+        [OdooEnum("GB")]
         GB = 453,
 
-        [EnumMember(Value = "GB-Eire")]
+        [OdooEnum("GB-Eire")]
         GBEire = 454,
 
-        [EnumMember(Value = "GMT")]
+        [OdooEnum("GMT")]
         GMT = 455,
 
-        [EnumMember(Value = "GMT+0")]
+        [OdooEnum("GMT+0")]
         Gmtplus0 = 456,
 
-        [EnumMember(Value = "GMT-0")]
+        [OdooEnum("GMT-0")]
         GMT0 = 457,
 
 
-        [EnumMember(Value = "Greenwich")]
+        [OdooEnum("Greenwich")]
         Greenwich = 459,
 
-        [EnumMember(Value = "HST")]
+        [OdooEnum("HST")]
         HST = 460,
 
-        [EnumMember(Value = "Hongkong")]
+        [OdooEnum("Hongkong")]
         Hongkong = 461,
 
-        [EnumMember(Value = "Iceland")]
+        [OdooEnum("Iceland")]
         Iceland = 462,
 
-        [EnumMember(Value = "Indian/Antananarivo")]
+        [OdooEnum("Indian/Antananarivo")]
         IndianAntananarivo = 463,
 
-        [EnumMember(Value = "Indian/Chagos")]
+        [OdooEnum("Indian/Chagos")]
         IndianChagos = 464,
 
-        [EnumMember(Value = "Indian/Christmas")]
+        [OdooEnum("Indian/Christmas")]
         IndianChristmas = 465,
 
-        [EnumMember(Value = "Indian/Cocos")]
+        [OdooEnum("Indian/Cocos")]
         IndianCocos = 466,
 
-        [EnumMember(Value = "Indian/Comoro")]
+        [OdooEnum("Indian/Comoro")]
         IndianComoro = 467,
 
-        [EnumMember(Value = "Indian/Kerguelen")]
+        [OdooEnum("Indian/Kerguelen")]
         IndianKerguelen = 468,
 
-        [EnumMember(Value = "Indian/Mahe")]
+        [OdooEnum("Indian/Mahe")]
         IndianMahe = 469,
 
-        [EnumMember(Value = "Indian/Maldives")]
+        [OdooEnum("Indian/Maldives")]
         IndianMaldives = 470,
 
-        [EnumMember(Value = "Indian/Mauritius")]
+        [OdooEnum("Indian/Mauritius")]
         IndianMauritius = 471,
 
-        [EnumMember(Value = "Indian/Mayotte")]
+        [OdooEnum("Indian/Mayotte")]
         IndianMayotte = 472,
 
-        [EnumMember(Value = "Indian/Reunion")]
+        [OdooEnum("Indian/Reunion")]
         IndianReunion = 473,
 
-        [EnumMember(Value = "Iran")]
+        [OdooEnum("Iran")]
         Iran = 474,
 
-        [EnumMember(Value = "Israel")]
+        [OdooEnum("Israel")]
         Israel = 475,
 
-        [EnumMember(Value = "Jamaica")]
+        [OdooEnum("Jamaica")]
         Jamaica = 476,
 
-        [EnumMember(Value = "Japan")]
+        [OdooEnum("Japan")]
         Japan = 477,
 
-        [EnumMember(Value = "Kwajalein")]
+        [OdooEnum("Kwajalein")]
         Kwajalein = 478,
 
-        [EnumMember(Value = "Libya")]
+        [OdooEnum("Libya")]
         Libya = 479,
 
-        [EnumMember(Value = "MET")]
+        [OdooEnum("MET")]
         MET = 480,
 
-        [EnumMember(Value = "MST")]
+        [OdooEnum("MST")]
         MST = 481,
 
-        [EnumMember(Value = "MST7MDT")]
+        [OdooEnum("MST7MDT")]
         MST7MDT = 482,
 
-        [EnumMember(Value = "Mexico/BajaNorte")]
+        [OdooEnum("Mexico/BajaNorte")]
         MexicoBajanorte = 483,
 
-        [EnumMember(Value = "Mexico/BajaSur")]
+        [OdooEnum("Mexico/BajaSur")]
         MexicoBajasur = 484,
 
-        [EnumMember(Value = "Mexico/General")]
+        [OdooEnum("Mexico/General")]
         MexicoGeneral = 485,
 
-        [EnumMember(Value = "NZ")]
+        [OdooEnum("NZ")]
         NZ = 486,
 
-        [EnumMember(Value = "NZ-CHAT")]
+        [OdooEnum("NZ-CHAT")]
         NZCHAT = 487,
 
-        [EnumMember(Value = "Navajo")]
+        [OdooEnum("Navajo")]
         Navajo = 488,
 
-        [EnumMember(Value = "PRC")]
+        [OdooEnum("PRC")]
         PRC = 489,
 
-        [EnumMember(Value = "PST8PDT")]
+        [OdooEnum("PST8PDT")]
         PST8PDT = 490,
 
-        [EnumMember(Value = "Pacific/Apia")]
+        [OdooEnum("Pacific/Apia")]
         PacificApia = 491,
 
-        [EnumMember(Value = "Pacific/Auckland")]
+        [OdooEnum("Pacific/Auckland")]
         PacificAuckland = 492,
 
-        [EnumMember(Value = "Pacific/Bougainville")]
+        [OdooEnum("Pacific/Bougainville")]
         PacificBougainville = 493,
 
-        [EnumMember(Value = "Pacific/Chatham")]
+        [OdooEnum("Pacific/Chatham")]
         PacificChatham = 494,
 
-        [EnumMember(Value = "Pacific/Chuuk")]
+        [OdooEnum("Pacific/Chuuk")]
         PacificChuuk = 495,
 
-        [EnumMember(Value = "Pacific/Easter")]
+        [OdooEnum("Pacific/Easter")]
         PacificEaster = 496,
 
-        [EnumMember(Value = "Pacific/Efate")]
+        [OdooEnum("Pacific/Efate")]
         PacificEfate = 497,
 
-        [EnumMember(Value = "Pacific/Enderbury")]
+        [OdooEnum("Pacific/Enderbury")]
         PacificEnderbury = 498,
 
-        [EnumMember(Value = "Pacific/Fakaofo")]
+        [OdooEnum("Pacific/Fakaofo")]
         PacificFakaofo = 499,
 
-        [EnumMember(Value = "Pacific/Fiji")]
+        [OdooEnum("Pacific/Fiji")]
         PacificFiji = 500,
 
-        [EnumMember(Value = "Pacific/Funafuti")]
+        [OdooEnum("Pacific/Funafuti")]
         PacificFunafuti = 501,
 
-        [EnumMember(Value = "Pacific/Galapagos")]
+        [OdooEnum("Pacific/Galapagos")]
         PacificGalapagos = 502,
 
-        [EnumMember(Value = "Pacific/Gambier")]
+        [OdooEnum("Pacific/Gambier")]
         PacificGambier = 503,
 
-        [EnumMember(Value = "Pacific/Guadalcanal")]
+        [OdooEnum("Pacific/Guadalcanal")]
         PacificGuadalcanal = 504,
 
-        [EnumMember(Value = "Pacific/Guam")]
+        [OdooEnum("Pacific/Guam")]
         PacificGuam = 505,
 
-        [EnumMember(Value = "Pacific/Honolulu")]
+        [OdooEnum("Pacific/Honolulu")]
         PacificHonolulu = 506,
 
-        [EnumMember(Value = "Pacific/Johnston")]
+        [OdooEnum("Pacific/Johnston")]
         PacificJohnston = 507,
 
-        [EnumMember(Value = "Pacific/Kiritimati")]
+        [OdooEnum("Pacific/Kiritimati")]
         PacificKiritimati = 508,
 
-        [EnumMember(Value = "Pacific/Kosrae")]
+        [OdooEnum("Pacific/Kosrae")]
         PacificKosrae = 509,
 
-        [EnumMember(Value = "Pacific/Kwajalein")]
+        [OdooEnum("Pacific/Kwajalein")]
         PacificKwajalein = 510,
 
-        [EnumMember(Value = "Pacific/Majuro")]
+        [OdooEnum("Pacific/Majuro")]
         PacificMajuro = 511,
 
-        [EnumMember(Value = "Pacific/Marquesas")]
+        [OdooEnum("Pacific/Marquesas")]
         PacificMarquesas = 512,
 
-        [EnumMember(Value = "Pacific/Midway")]
+        [OdooEnum("Pacific/Midway")]
         PacificMidway = 513,
 
-        [EnumMember(Value = "Pacific/Nauru")]
+        [OdooEnum("Pacific/Nauru")]
         PacificNauru = 514,
 
-        [EnumMember(Value = "Pacific/Niue")]
+        [OdooEnum("Pacific/Niue")]
         PacificNiue = 515,
 
-        [EnumMember(Value = "Pacific/Norfolk")]
+        [OdooEnum("Pacific/Norfolk")]
         PacificNorfolk = 516,
 
-        [EnumMember(Value = "Pacific/Noumea")]
+        [OdooEnum("Pacific/Noumea")]
         PacificNoumea = 517,
 
-        [EnumMember(Value = "Pacific/Pago_Pago")]
+        [OdooEnum("Pacific/Pago_Pago")]
         PacificPagoPago = 518,
 
-        [EnumMember(Value = "Pacific/Palau")]
+        [OdooEnum("Pacific/Palau")]
         PacificPalau = 519,
 
-        [EnumMember(Value = "Pacific/Pitcairn")]
+        [OdooEnum("Pacific/Pitcairn")]
         PacificPitcairn = 520,
 
-        [EnumMember(Value = "Pacific/Pohnpei")]
+        [OdooEnum("Pacific/Pohnpei")]
         PacificPohnpei = 521,
 
-        [EnumMember(Value = "Pacific/Ponape")]
+        [OdooEnum("Pacific/Ponape")]
         PacificPonape = 522,
 
-        [EnumMember(Value = "Pacific/Port_Moresby")]
+        [OdooEnum("Pacific/Port_Moresby")]
         PacificPortMoresby = 523,
 
-        [EnumMember(Value = "Pacific/Rarotonga")]
+        [OdooEnum("Pacific/Rarotonga")]
         PacificRarotonga = 524,
 
-        [EnumMember(Value = "Pacific/Saipan")]
+        [OdooEnum("Pacific/Saipan")]
         PacificSaipan = 525,
 
-        [EnumMember(Value = "Pacific/Samoa")]
+        [OdooEnum("Pacific/Samoa")]
         PacificSamoa = 526,
 
-        [EnumMember(Value = "Pacific/Tahiti")]
+        [OdooEnum("Pacific/Tahiti")]
         PacificTahiti = 527,
 
-        [EnumMember(Value = "Pacific/Tarawa")]
+        [OdooEnum("Pacific/Tarawa")]
         PacificTarawa = 528,
 
-        [EnumMember(Value = "Pacific/Tongatapu")]
+        [OdooEnum("Pacific/Tongatapu")]
         PacificTongatapu = 529,
 
-        [EnumMember(Value = "Pacific/Truk")]
+        [OdooEnum("Pacific/Truk")]
         PacificTruk = 530,
 
-        [EnumMember(Value = "Pacific/Wake")]
+        [OdooEnum("Pacific/Wake")]
         PacificWake = 531,
 
-        [EnumMember(Value = "Pacific/Wallis")]
+        [OdooEnum("Pacific/Wallis")]
         PacificWallis = 532,
 
-        [EnumMember(Value = "Pacific/Yap")]
+        [OdooEnum("Pacific/Yap")]
         PacificYap = 533,
 
-        [EnumMember(Value = "Poland")]
+        [OdooEnum("Poland")]
         Poland = 534,
 
-        [EnumMember(Value = "Portugal")]
+        [OdooEnum("Portugal")]
         Portugal = 535,
 
-        [EnumMember(Value = "ROC")]
+        [OdooEnum("ROC")]
         ROC = 536,
 
-        [EnumMember(Value = "ROK")]
+        [OdooEnum("ROK")]
         ROK = 537,
 
-        [EnumMember(Value = "Singapore")]
+        [OdooEnum("Singapore")]
         Singapore = 538,
 
-        [EnumMember(Value = "Turkey")]
+        [OdooEnum("Turkey")]
         Turkey = 539,
 
-        [EnumMember(Value = "UCT")]
+        [OdooEnum("UCT")]
         UCT = 540,
 
-        [EnumMember(Value = "US/Alaska")]
+        [OdooEnum("US/Alaska")]
         USAlaska = 541,
 
-        [EnumMember(Value = "US/Aleutian")]
+        [OdooEnum("US/Aleutian")]
         USAleutian = 542,
 
-        [EnumMember(Value = "US/Arizona")]
+        [OdooEnum("US/Arizona")]
         USArizona = 543,
 
-        [EnumMember(Value = "US/Central")]
+        [OdooEnum("US/Central")]
         USCentral = 544,
 
-        [EnumMember(Value = "US/East-Indiana")]
+        [OdooEnum("US/East-Indiana")]
         USEastIndiana = 545,
 
-        [EnumMember(Value = "US/Eastern")]
+        [OdooEnum("US/Eastern")]
         USEastern = 546,
 
-        [EnumMember(Value = "US/Hawaii")]
+        [OdooEnum("US/Hawaii")]
         USHawaii = 547,
 
-        [EnumMember(Value = "US/Indiana-Starke")]
+        [OdooEnum("US/Indiana-Starke")]
         USIndianaStarke = 548,
 
-        [EnumMember(Value = "US/Michigan")]
+        [OdooEnum("US/Michigan")]
         USMichigan = 549,
 
-        [EnumMember(Value = "US/Mountain")]
+        [OdooEnum("US/Mountain")]
         USMountain = 550,
 
-        [EnumMember(Value = "US/Pacific")]
+        [OdooEnum("US/Pacific")]
         USPacific = 551,
 
-        [EnumMember(Value = "US/Samoa")]
+        [OdooEnum("US/Samoa")]
         USSamoa = 552,
 
-        [EnumMember(Value = "UTC")]
+        [OdooEnum("UTC")]
         UTC = 553,
 
-        [EnumMember(Value = "Universal")]
+        [OdooEnum("Universal")]
         Universal = 554,
 
-        [EnumMember(Value = "W-SU")]
+        [OdooEnum("W-SU")]
         WSU = 555,
 
-        [EnumMember(Value = "WET")]
+        [OdooEnum("WET")]
         WET = 556,
 
-        [EnumMember(Value = "Zulu")]
+        [OdooEnum("Zulu")]
         Zulu = 557,
 
-        [EnumMember(Value = "Etc/GMT")]
+        [OdooEnum("Etc/GMT")]
         EtcGMT = 558,
 
-        [EnumMember(Value = "Etc/GMT+0")]
+        [OdooEnum("Etc/GMT+0")]
         EtcGmtplus0 = 559,
 
-        [EnumMember(Value = "Etc/GMT+1")]
+        [OdooEnum("Etc/GMT+1")]
         EtcGmtplus1 = 560,
 
-        [EnumMember(Value = "Etc/GMT+10")]
+        [OdooEnum("Etc/GMT+10")]
         EtcGmtplus10 = 561,
 
-        [EnumMember(Value = "Etc/GMT+11")]
+        [OdooEnum("Etc/GMT+11")]
         EtcGmtplus11 = 562,
 
-        [EnumMember(Value = "Etc/GMT+12")]
+        [OdooEnum("Etc/GMT+12")]
         EtcGmtplus12 = 563,
 
-        [EnumMember(Value = "Etc/GMT+2")]
+        [OdooEnum("Etc/GMT+2")]
         EtcGmtplus2 = 564,
 
-        [EnumMember(Value = "Etc/GMT+3")]
+        [OdooEnum("Etc/GMT+3")]
         EtcGmtplus3 = 565,
 
-        [EnumMember(Value = "Etc/GMT+4")]
+        [OdooEnum("Etc/GMT+4")]
         EtcGmtplus4 = 566,
 
-        [EnumMember(Value = "Etc/GMT+5")]
+        [OdooEnum("Etc/GMT+5")]
         EtcGmtplus5 = 567,
 
-        [EnumMember(Value = "Etc/GMT+6")]
+        [OdooEnum("Etc/GMT+6")]
         EtcGmtplus6 = 568,
 
-        [EnumMember(Value = "Etc/GMT+7")]
+        [OdooEnum("Etc/GMT+7")]
         EtcGmtplus7 = 569,
 
-        [EnumMember(Value = "Etc/GMT+8")]
+        [OdooEnum("Etc/GMT+8")]
         EtcGmtplus8 = 570,
 
-        [EnumMember(Value = "Etc/GMT+9")]
+        [OdooEnum("Etc/GMT+9")]
         EtcGmtplus9 = 571,
 
-        [EnumMember(Value = "Etc/GMT-0")]
+        [OdooEnum("Etc/GMT-0")]
         EtcGMT0 = 572,
 
-        [EnumMember(Value = "Etc/GMT-1")]
+        [OdooEnum("Etc/GMT-1")]
         EtcGMT1 = 573,
 
-        [EnumMember(Value = "Etc/GMT-10")]
+        [OdooEnum("Etc/GMT-10")]
         EtcGMT10 = 574,
 
-        [EnumMember(Value = "Etc/GMT-11")]
+        [OdooEnum("Etc/GMT-11")]
         EtcGMT11 = 575,
 
-        [EnumMember(Value = "Etc/GMT-12")]
+        [OdooEnum("Etc/GMT-12")]
         EtcGMT12 = 576,
 
-        [EnumMember(Value = "Etc/GMT-13")]
+        [OdooEnum("Etc/GMT-13")]
         EtcGMT13 = 577,
 
-        [EnumMember(Value = "Etc/GMT-14")]
+        [OdooEnum("Etc/GMT-14")]
         EtcGMT14 = 578,
 
-        [EnumMember(Value = "Etc/GMT-2")]
+        [OdooEnum("Etc/GMT-2")]
         EtcGMT2 = 579,
 
-        [EnumMember(Value = "Etc/GMT-3")]
+        [OdooEnum("Etc/GMT-3")]
         EtcGMT3 = 580,
 
-        [EnumMember(Value = "Etc/GMT-4")]
+        [OdooEnum("Etc/GMT-4")]
         EtcGMT4 = 581,
 
-        [EnumMember(Value = "Etc/GMT-5")]
+        [OdooEnum("Etc/GMT-5")]
         EtcGMT5 = 582,
 
-        [EnumMember(Value = "Etc/GMT-6")]
+        [OdooEnum("Etc/GMT-6")]
         EtcGMT6 = 583,
 
-        [EnumMember(Value = "Etc/GMT-7")]
+        [OdooEnum("Etc/GMT-7")]
         EtcGMT7 = 584,
 
-        [EnumMember(Value = "Etc/GMT-8")]
+        [OdooEnum("Etc/GMT-8")]
         EtcGMT8 = 585,
 
-        [EnumMember(Value = "Etc/GMT-9")]
+        [OdooEnum("Etc/GMT-9")]
         EtcGMT9 = 586,
 
       
-        [EnumMember(Value = "Etc/Greenwich")]
+        [OdooEnum("Etc/Greenwich")]
         EtcGreenwich = 588,
 
-        [EnumMember(Value = "Etc/UCT")]
+        [OdooEnum("Etc/UCT")]
         EtcUCT = 589,
 
-        [EnumMember(Value = "Etc/UTC")]
+        [OdooEnum("Etc/UTC")]
         EtcUTC = 590,
 
-        [EnumMember(Value = "Etc/Universal")]
+        [OdooEnum("Etc/Universal")]
         EtcUniversal = 591,
 
-        [EnumMember(Value = "Etc/Zulu")]
+        [OdooEnum("Etc/Zulu")]
         EtcZulu = 592,
     }
 
@@ -2275,29 +2274,29 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Invoice & Delivery addresses are used in sales orders. Private addresses are only visible by authorized users.
     public enum AddressTypeResPartnerOdooEnum
     {
-        [EnumMember(Value = "contact")]
+        [OdooEnum("contact")]
         Contact = 1,
 
-        [EnumMember(Value = "invoice")]
+        [OdooEnum("invoice")]
         InvoiceAddress = 2,
 
-        [EnumMember(Value = "delivery")]
+        [OdooEnum("delivery")]
         DeliveryAddress = 3,
 
-        [EnumMember(Value = "other")]
+        [OdooEnum("other")]
         OtherAddress = 4,
 
-        [EnumMember(Value = "private")]
+        [OdooEnum("private")]
         PrivateAddress = 5,
     }
 
 
     public enum CompanyTypeResPartnerOdooEnum
     {
-        [EnumMember(Value = "person")]
+        [OdooEnum("person")]
         Individual = 1,
 
-        [EnumMember(Value = "company")]
+        [OdooEnum("company")]
         Company = 2,
     }
 
@@ -2308,13 +2307,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Planned: Future activities.
     public enum ActivityStateResPartnerOdooEnum
     {
-        [EnumMember(Value = "overdue")]
+        [OdooEnum("overdue")]
         Overdue = 1,
 
-        [EnumMember(Value = "today")]
+        [OdooEnum("today")]
         Today = 2,
 
-        [EnumMember(Value = "planned")]
+        [OdooEnum("planned")]
         Planned = 3,
     }
 
@@ -2322,23 +2321,23 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Type of the exception activity on record.
     public enum ActivityExceptionDecorationResPartnerOdooEnum
     {
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Alert = 1,
 
-        [EnumMember(Value = "danger")]
+        [OdooEnum("danger")]
         Error = 2,
     }
 
 
     public enum DegreeOfTrustYouHaveInThisDebtorResPartnerOdooEnum
     {
-        [EnumMember(Value = "good")]
+        [OdooEnum("good")]
         GoodDebtor = 1,
 
-        [EnumMember(Value = "normal")]
+        [OdooEnum("normal")]
         NormalDebtor = 2,
 
-        [EnumMember(Value = "bad")]
+        [OdooEnum("bad")]
         BadDebtor = 3,
     }
 
@@ -2346,13 +2345,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Selecting the "Warning" option will notify user with the message, Selecting "Blocking Message" will throw an exception with the message and block the flow. The Message has to be written in the next field.
     public enum InvoiceResPartnerOdooEnum
     {
-        [EnumMember(Value = "no-message")]
+        [OdooEnum("no-message")]
         NoMessage = 1,
 
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Warning = 2,
 
-        [EnumMember(Value = "block")]
+        [OdooEnum("block")]
         BlockingMessage = 3,
     }
 
@@ -2360,13 +2359,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Selecting the "Warning" option will notify user with the message, Selecting "Blocking Message" will throw an exception with the message and block the flow. The Message has to be written in the next field.
     public enum StockPickingResPartnerOdooEnum
     {
-        [EnumMember(Value = "no-message")]
+        [OdooEnum("no-message")]
         NoMessage = 1,
 
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Warning = 2,
 
-        [EnumMember(Value = "block")]
+        [OdooEnum("block")]
         BlockingMessage = 3,
     }
 
@@ -2374,13 +2373,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Selecting the "Warning" option will notify user with the message, Selecting "Blocking Message" will throw an exception with the message and block the flow. The Message has to be written in the next field.
     public enum PurchaseOrderResPartnerOdooEnum
     {
-        [EnumMember(Value = "no-message")]
+        [OdooEnum("no-message")]
         NoMessage = 1,
 
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Warning = 2,
 
-        [EnumMember(Value = "block")]
+        [OdooEnum("block")]
         BlockingMessage = 3,
     }
 
@@ -2388,13 +2387,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Selecting the "Warning" option will notify user with the message, Selecting "Blocking Message" will throw an exception with the message and block the flow. The Message has to be written in the next field.
     public enum SalesWarningsResPartnerOdooEnum
     {
-        [EnumMember(Value = "no-message")]
+        [OdooEnum("no-message")]
         NoMessage = 1,
 
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Warning = 2,
 
-        [EnumMember(Value = "block")]
+        [OdooEnum("block")]
         BlockingMessage = 3,
     }
 

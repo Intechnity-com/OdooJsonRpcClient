@@ -1,4 +1,4 @@
-using System.Runtime.Serialization;
+using OdooJsonRpcClient.Attributes;
 
 namespace OdooJsonRpcClient.Shared.Models.Fake
 {
@@ -7,10 +7,10 @@ namespace OdooJsonRpcClient.Shared.Models.Fake
     /// </summary>
     public enum TestProductTypeOdooEnum
     {
-        [EnumMember(Value = "consu")]
+        [OdooEnum("consu")]
         Goods = 1,
 
-        [EnumMember(Value = "service")]
+        [OdooEnum("service")]
         Service = 2,
     }
 }

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -1032,13 +1031,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Planned: Future activities.
     public enum ActivityStateProductProductOdooEnum
     {
-        [EnumMember(Value = "overdue")]
+        [OdooEnum("overdue")]
         Overdue = 1,
 
-        [EnumMember(Value = "today")]
+        [OdooEnum("today")]
         Today = 2,
 
-        [EnumMember(Value = "planned")]
+        [OdooEnum("planned")]
         Planned = 3,
     }
 
@@ -1046,10 +1045,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Type of the exception activity on record.
     public enum ActivityExceptionDecorationProductProductOdooEnum
     {
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Alert = 1,
 
-        [EnumMember(Value = "danger")]
+        [OdooEnum("danger")]
         Error = 2,
     }
 
@@ -1059,10 +1058,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     //         
     public enum InventoryValuationProductProductOdooEnum
     {
-        [EnumMember(Value = "manual_periodic")]
+        [OdooEnum("manual_periodic")]
         Manual = 1,
 
-        [EnumMember(Value = "real_time")]
+        [OdooEnum("real_time")]
         Automated = 2,
     }
 
@@ -1073,13 +1072,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     //         
     public enum CostingMethodProductProductOdooEnum
     {
-        [EnumMember(Value = "standard")]
+        [OdooEnum("standard")]
         StandardPrice = 1,
 
-        [EnumMember(Value = "fifo")]
+        [OdooEnum("fifo")]
         FirstInFirstOutFIFO = 2,
 
-        [EnumMember(Value = "average")]
+        [OdooEnum("average")]
         AverageCostAVCO = 3,
     }
 
@@ -1089,7 +1088,7 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Create a task and track hours: Create a task on the sales order validation and track the work hours.
     public enum TrackServiceProductProductOdooEnum
     {
-        [EnumMember(Value = "manual")]
+        [OdooEnum("manual")]
         ManuallySetQuantitiesOnOrder = 1,
     }
 
@@ -1097,13 +1096,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Selecting the "Warning" option will notify user with the message, Selecting "Blocking Message" will throw an exception with the message and block the flow. The Message has to be written in the next field.
     public enum SalesOrderLineProductProductOdooEnum
     {
-        [EnumMember(Value = "no-message")]
+        [OdooEnum("no-message")]
         NoMessage = 1,
 
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Warning = 2,
 
-        [EnumMember(Value = "block")]
+        [OdooEnum("block")]
         BlockingMessage = 3,
     }
 
@@ -1111,13 +1110,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Expenses and vendor bills can be re-invoiced to a customer.With this option, a validated expense can be re-invoice to a customer at its cost or sales price.
     public enum ReInvoiceExpensesProductProductOdooEnum
     {
-        [EnumMember(Value = "no")]
+        [OdooEnum("no")]
         No = 1,
 
-        [EnumMember(Value = "cost")]
+        [OdooEnum("cost")]
         AtCost = 2,
 
-        [EnumMember(Value = "sales_price")]
+        [OdooEnum("sales_price")]
         SalesPrice = 3,
     }
 
@@ -1126,10 +1125,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Delivered Quantity: Invoice quantities delivered to the customer.
     public enum InvoicingPolicyProductProductOdooEnum
     {
-        [EnumMember(Value = "order")]
+        [OdooEnum("order")]
         OrderedQuantities = 1,
 
-        [EnumMember(Value = "delivery")]
+        [OdooEnum("delivery")]
         DeliveredQuantities = 2,
     }
 
@@ -1139,13 +1138,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // A service is a non-material product you provide.
     public enum ProductTypeProductProductOdooEnum
     {
-        [EnumMember(Value = "consu")]
+        [OdooEnum("consu")]
         Consumable = 1,
 
-        [EnumMember(Value = "service")]
+        [OdooEnum("service")]
         Service = 2,
 
-        [EnumMember(Value = "product")]
+        [OdooEnum("product")]
         StorableProduct = 3,
     }
 
@@ -1153,13 +1152,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Ensure the traceability of a storable product in your warehouse.
     public enum TrackingProductProductOdooEnum
     {
-        [EnumMember(Value = "serial")]
+        [OdooEnum("serial")]
         ByUniqueSerialNumber = 1,
 
-        [EnumMember(Value = "lot")]
+        [OdooEnum("lot")]
         ByLots = 2,
 
-        [EnumMember(Value = "none")]
+        [OdooEnum("none")]
         NoTracking = 3,
     }
 
@@ -1168,10 +1167,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // On received quantities: Control bills based on received quantities.
     public enum ControlPolicyProductProductOdooEnum
     {
-        [EnumMember(Value = "purchase")]
+        [OdooEnum("purchase")]
         OnOrderedQuantities = 1,
 
-        [EnumMember(Value = "receive")]
+        [OdooEnum("receive")]
         OnReceivedQuantities = 2,
     }
 
@@ -1179,13 +1178,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Selecting the "Warning" option will notify user with the message, Selecting "Blocking Message" will throw an exception with the message and block the flow. The Message has to be written in the next field.
     public enum PurchaseOrderLineWarningProductProductOdooEnum
     {
-        [EnumMember(Value = "no-message")]
+        [OdooEnum("no-message")]
         NoMessage = 1,
 
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Warning = 2,
 
-        [EnumMember(Value = "block")]
+        [OdooEnum("block")]
         BlockingMessage = 3,
     }
 

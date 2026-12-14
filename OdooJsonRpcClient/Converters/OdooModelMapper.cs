@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
+using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
 namespace OdooJsonRpcClient.Converters
@@ -221,7 +222,7 @@ namespace OdooJsonRpcClient.Converters
 
                     if (i != 0)
                         builder.AppendLine(string.Empty);
-                    builder.AppendLine($"[EnumMember(Value = \"{item[0]}\")]");
+                    builder.AppendLine($"[OdooEnum(\"{item[0]}\")]");
                     builder.AppendLine($"{uniqueMemberName} = {i + 1},");
                 }
                 builder.AppendLine("}");
@@ -314,12 +315,11 @@ namespace OdooJsonRpcClient.Converters
 
         public static string GetOdooEnumName(FieldInfo fieldInfo)
         {
-            var enumAttribute = Attribute.GetCustomAttributes(fieldInfo)
-                .FirstOrDefault(x => x is EnumMemberAttribute) as EnumMemberAttribute;
-            if (enumAttribute != null)
-                return enumAttribute.Value;
+            var odooValue = OdooEnumValue.Find(fieldInfo);
+            if (odooValue != null)
+                return odooValue;
 
-            throw new ArgumentException($"Missing attribute: '{nameof(EnumMemberAttribute)}' for enum '{fieldInfo.FieldType.Name}' - '{fieldInfo.Name}'");
+            throw new ArgumentException($"Missing attribute: '{nameof(OdooEnumAttribute)}' for enum '{fieldInfo.FieldType.Name}' - '{fieldInfo.Name}'");
         }
 
         /// <summary>

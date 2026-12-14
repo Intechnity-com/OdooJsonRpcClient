@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -83,10 +82,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Bank account type: Normal or IBAN. Inferred from the bank account number.
     public enum TypeResPartnerBankOdooEnum
     {
-        [EnumMember(Value = "bank")]
+        [OdooEnum("bank")]
         Normal = 1,
 
-        [EnumMember(Value = "iban")]
+        [OdooEnum("iban")]
         IBAN = 2,
     }
 

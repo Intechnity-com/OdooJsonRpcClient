@@ -47,7 +47,6 @@ namespace OdooJsonRpcClient.Example.Infrastructure
         {
             var code = string.Join(Environment.NewLine,
                 "using System;",
-                "using System.Runtime.Serialization;",
                 "using OdooJsonRpcClient.Attributes;",
                 "using OdooJsonRpcClient.Models;",
                 "namespace GeneratedModels {",
