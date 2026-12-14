@@ -78,5 +78,19 @@ namespace OdooJsonRpcClient.Tests.Request
             empty.Should().Throw<ArgumentException>();
             nullPath.Should().Throw<ArgumentException>();
         }
+
+#pragma warning disable CS0618 // obsolete names kept for backward compatibility
+        [Fact]
+        public void Obsolete_names_create_the_same_filters()
+        {
+            var byName = OdooFilterMapper.ToOdooExpresion<TestPartnerOdooModel>("CountryId", OdooOperator.EqualsTo, 5);
+            var byObjects = OdooFilterMapper.ToOdooExpresion<TestPartnerOdooModel>((object)"CountryId", OdooOperator.EqualsTo, 5);
+            var byPath = OdooFilterMapper.ToOdooPathExpresion(OdooOperator.EqualsTo, "PL", "country_id", "code");
+
+            JsonConvert.SerializeObject(byName).Should().Be("[\"country_id\",\"=\",5]");
+            JsonConvert.SerializeObject(byObjects).Should().Be("[\"country_id\",\"=\",5]");
+            JsonConvert.SerializeObject(byPath).Should().Be("[\"country_id.code\",\"=\",\"PL\"]");
+        }
+#pragma warning restore CS0618
     }
 }

@@ -30,6 +30,12 @@ namespace OdooJsonRpcClient.Tests.Extensions
         }
 
         [Fact]
+        public void Description_of_undefined_value_is_its_number()
+        {
+            ((EnumWithoutAttributes)99).Description().Should().Be("99");
+        }
+
+        [Fact]
         public void OdooValue_reads_enum_member()
         {
             TestPartnerTypeOdooEnum.InvoiceAddress.OdooValue().Should().Be("invoice");

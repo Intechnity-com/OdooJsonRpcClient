@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using System.Threading.Tasks;
 using FluentAssertions;
+using Newtonsoft.Json;
 using OdooJsonRpcClient.Models;
 using OdooJsonRpcClient.Shared.Models.Fake;
 using OdooJsonRpcClient.Tests.Infrastructure;
@@ -21,6 +22,17 @@ namespace OdooJsonRpcClient.Tests.Client
         }
 
         [Fact]
+        public void Repository_can_be_created_from_config()
+        {
+            var config = _server.CreateConfig();
+
+            var repository = new OdooRepository<TestPartnerOdooModel>(config);
+
+            repository.Config.Should().BeSameAs(config);
+            repository.TableName.Should().Be("test.partner");
+        }
+
+        [Fact]
         public async Task Dictionary_without_table_name_goes_to_repository_table()
         {
             var repository = CreateRepository();
@@ -31,6 +43,17 @@ namespace OdooJsonRpcClient.Tests.Client
             await repository.CreateAsync(new[] { new OdooDictionaryModel { ["name"] = "d" } });
 
             _server.ObjectCalls.Should().HaveCount(4).And.OnlyContain(x => x.Model == "test.partner");
+        }
+
+        [Fact]
+        public async Task Enum_value_without_odoo_key_is_sent_as_number()
+        {
+            var repository = CreateRepository();
+
+            var result = await repository.CreateAsync(new OdooDictionaryModel { ["type"] = (TestPartnerTypeOdooEnum)99 });
+
+            result.Succeed.Should().BeTrue(result.Message);
+            _server.ObjectCalls.Single().ModelArgs.ToString(Formatting.None).Should().Be("[{\"type\":99}]");
         }
 
         [Fact]
@@ -52,7 +75,7 @@ namespace OdooJsonRpcClient.Tests.Client
             await repository.DeleteAsync(3);
             await repository.DeleteRangeAsync(new[] { new TestPartnerOdooModel { Id = 4 }, new TestPartnerOdooModel { Id = 5 } });
 
-            _server.ObjectCalls.Select(x => x.ModelArgs.ToString(Newtonsoft.Json.Formatting.None)).Should().Equal(new[] { "[[3]]", "[[4,5]]" }, "ids must be one positional argument - odoo spreads args into unlink(*args)");
+            _server.ObjectCalls.Select(x => x.ModelArgs.ToString(Formatting.None)).Should().Equal(new[] { "[[3]]", "[[4,5]]" }, "ids must be one positional argument - odoo spreads args into unlink(*args)");
         }
 
         [Fact]
