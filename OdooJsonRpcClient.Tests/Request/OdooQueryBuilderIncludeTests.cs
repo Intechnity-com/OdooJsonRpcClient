@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using FluentAssertions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Consts;
 using OdooJsonRpcClient.Models;
 using OdooJsonRpcClient.Shared.Models.Fake;
@@ -470,5 +471,44 @@ namespace OdooJsonRpcClient.Tests.Request
 
             act.Should().Throw<ArgumentException>().WithMessage("*navigation property*");
         }
+
+        [Fact]
+        public void Include_with_invalid_navigation_or_foreign_key_throws()
+        {
+            var repository = new OdooRepository<TestInvalidIncludeOdooModel>(_server.CreateClient());
+
+            Action withoutSetter = () => repository.Query().Include(x => x.Partner);
+            Action collectionWithoutArray = () => repository.Query().Include(x => x.Tags);
+            Action referenceWithoutId = () => repository.Query().Include(x => x.Country);
+
+            withoutSetter.Should().Throw<ArgumentException>().WithMessage("*no setter*");
+            collectionWithoutArray.Should().Throw<ArgumentException>().WithMessage("*must be long[]*");
+            referenceWithoutId.Should().Throw<ArgumentException>().WithMessage("*must be long or long?*");
+        }
+    }
+
+    [OdooTable("test.invalid.include")]
+    public class TestInvalidIncludeOdooModel : IOdooModel
+    {
+        [OdooProperty("id")]
+        public long Id { get; set; }
+
+        [OdooProperty("partner_id")]
+        public long? PartnerId { get; set; }
+
+        [OdooInclude(nameof(PartnerId))]
+        public TestPartnerOdooModel Partner { get; }
+
+        [OdooProperty("tag_ids")]
+        public long? TagIds { get; set; }
+
+        [OdooInclude(nameof(TagIds))]
+        public TestCountryOdooModel[] Tags { get; set; }
+
+        [OdooProperty("country_code")]
+        public string CountryCode { get; set; }
+
+        [OdooInclude(nameof(CountryCode))]
+        public TestCountryOdooModel Country { get; set; }
     }
 }

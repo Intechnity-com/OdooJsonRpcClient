@@ -88,6 +88,29 @@ namespace OdooJsonRpcClient.Tests.Request
             _server.ObjectCalls.Single().ModelArgs.ToString(Formatting.None).Should().Be("[[],[\"balance:sum\"],[\"country_id\"]]");
         }
 
+        [Theory]
+        [InlineData("sum")]
+        [InlineData("avg")]
+        [InlineData("min")]
+        [InlineData("max")]
+        public async Task Group_aggregates_send_their_function(string function)
+        {
+            _server.OnObjectCall = r => FakeOdooServer.Result(new object[]
+            {
+                new { __count = 2, country_id = new object[] { 20, "Poland" }, credit_limit = 10.0 }
+            });
+            var repository = new OdooRepository<TestPartnerOdooModel>(_server.CreateClient());
+            var groups = repository.Query().GroupBy(x => x.CountryId);
+
+            var result = function == "sum" ? await groups.SumAsync(x => x.CreditLimit)
+                : function == "avg" ? await groups.AverageAsync(x => x.CreditLimit)
+                : function == "min" ? await groups.MinAsync(x => x.CreditLimit)
+                : await groups.MaxAsync(x => x.CreditLimit);
+
+            result.Value.Select(x => (x.Key, x.Count, x.Value)).Should().Equal((20L, 2L, 10.0));
+            _server.ObjectCalls.Single().ModelArgs.ToString(Formatting.None).Should().Be($"[[],[\"credit_limit:{function}\"],[\"country_id\"]]");
+        }
+
         [Fact]
         public async Task Group_by_selection_returns_enum_key()
         {
