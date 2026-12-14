@@ -60,6 +60,16 @@ namespace OdooJsonRpcClient.Tests.Request
         }
 
         [Fact]
+        public void Expression_not_selecting_a_field_throws()
+        {
+            Action constant = () => OdooFilter<TestPartnerOdooModel>.Create().EqualTo(x => "a", 1);
+            Action noOdooName = () => OdooFilter<TestPartnerOdooModel>.Create().EqualTo(x => x.Name.Length, 1);
+
+            constant.Should().Throw<ArgumentException>().WithMessage("*must select a property*");
+            noOdooName.Should().Throw<ArgumentException>().WithMessage("*String.Length*has no*attribute*");
+        }
+
+        [Fact]
         public void Build_returns_same_filter()
         {
             var filter = OdooFilter.Create().EqualTo("a", 1);

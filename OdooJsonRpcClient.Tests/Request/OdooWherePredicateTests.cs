@@ -122,9 +122,13 @@ namespace OdooJsonRpcClient.Tests.Request
         {
             Action compareFields = () => OdooQuery<TestPartnerOdooModel>.Create().Where(x => x.Id == x.ParentId);
             Action method = () => OdooQuery<TestPartnerOdooModel>.Create().Where(x => x.Name.ToUpper() == "A");
+            Action stringMethod = () => OdooQuery<TestPartnerOdooModel>.Create().Where(x => x.Name.Equals("A"));
+            Action conditional = () => OdooQuery<TestPartnerOdooModel>.Create().Where(x => x.Id > 0 ? x.IsCompany : false);
 
             compareFields.Should().Throw<NotSupportedException>();
             method.Should().Throw<NotSupportedException>();
+            stringMethod.Should().Throw<NotSupportedException>().WithMessage("*Method 'Equals'*");
+            conditional.Should().Throw<NotSupportedException>().WithMessage("*Condition*");
         }
 
         [Fact]

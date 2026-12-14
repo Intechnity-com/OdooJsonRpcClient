@@ -41,5 +41,5 @@ jobs:
     - name: Odoo logs
       if: failure()
       run: |
-        docker compose -f docker/odoo15/docker-compose.yml logs --tail 200
-        docker compose -f docker/odoo19/docker-compose.yml logs --tail 200
+        docker compose -f docker/odoo15/docker-compose.yml logs odoo | grep -iE "error|critical|killed|limit|timeout|signal" || true
+        docker compose -f docker/odoo19/docker-compose.yml logs odoo | grep -iE "error|critical|killed|limit|timeout|signal" || true

@@ -150,6 +150,21 @@ namespace OdooJsonRpcClient.Tests.Client
         }
 
         [Fact]
+        public async Task Access_denied_with_failed_login_again_returns_failed_result()
+        {
+            var logins = 0;
+            _server.OnLogin = r => Interlocked.Increment(ref logins) == 1 ? FakeOdooServer.Result(FakeOdooServer.UserId) : FakeOdooServer.Error(OdooExceptionName.AccessDenied, "wrong password");
+            _server.OnObjectCall = r => FakeOdooServer.Error(OdooExceptionName.AccessDenied, "denied");
+            var client = _server.CreateClient();
+
+            var result = await client.GetAsync<TestPartnerOdooModel>();
+
+            result.Failed.Should().BeTrue();
+            _server.LoginCount.Should().Be(2);
+            _server.ObjectCalls.Should().ContainSingle();
+        }
+
+        [Fact]
         public async Task Other_errors_are_not_retried()
         {
             _server.OnObjectCall = r => FakeOdooServer.Error("odoo.exceptions.ValidationError", "Name is required");
