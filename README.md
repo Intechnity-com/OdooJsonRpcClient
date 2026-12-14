@@ -85,10 +85,10 @@ public class OdooProductProduct : IOdooModel
 
 public enum ActivityExceptionDecorationOdooEnum
 {
-    [EnumMember(Value = "warning")]
+    [OdooEnum("warning")]
     Alert = 1,
 
-    [EnumMember(Value = "danger")]
+    [OdooEnum("danger")]
     Error = 2,
 }
 ```
@@ -487,6 +487,7 @@ Since 2.0 the namespaces have no `PortaCapena` prefix (the package id stays `Por
 Renamed:
 - `IOdooAtributtesModel` → `IOdooAttributesModel`, `OdooAtributtesModelExtensions` → `OdooAttributesModelExtensions`
 - `OdooOperation.OnChage` (`"onchage"`) → `OdooOperation.OnChange` (`"onchange"`)
+- `[EnumMember(Value = "draft")]` → `[OdooEnum("draft")]` (no `System.Runtime.Serialization` using; `EnumMember` still works)
 - static `OdooClient.ValidateServerCertificate` → `OdooConfig.ValidateServerCertificate`, static `OdooClient.BasicAuthenticationUsernamePassword` → `OdooConfig.BasicAuthentication` (set per connection)
 
 Removed:

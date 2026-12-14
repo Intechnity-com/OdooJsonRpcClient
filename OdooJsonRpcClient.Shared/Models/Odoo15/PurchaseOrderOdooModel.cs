@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -247,45 +246,45 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
 
     public enum PriorityPurchaseOrderOdooEnum
     {
-        [EnumMember(Value = "0")]
+        [OdooEnum("0")]
         Normal = 1,
 
-        [EnumMember(Value = "1")]
+        [OdooEnum("1")]
         Urgent = 2,
     }
 
 
     public enum StatusPurchaseOrderOdooEnum
     {
-        [EnumMember(Value = "draft")]
+        [OdooEnum("draft")]
         RFQ = 1,
 
-        [EnumMember(Value = "sent")]
+        [OdooEnum("sent")]
         RFQSent = 2,
 
-        [EnumMember(Value = "to approve")]
+        [OdooEnum("to approve")]
         ToApprove = 3,
 
-        [EnumMember(Value = "purchase")]
+        [OdooEnum("purchase")]
         PurchaseOrder = 4,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Locked = 5,
 
-        [EnumMember(Value = "cancel")]
+        [OdooEnum("cancel")]
         Cancelled = 6,
     }
 
 
     public enum BillingStatusPurchaseOrderOdooEnum
     {
-        [EnumMember(Value = "no")]
+        [OdooEnum("no")]
         NothingToBill = 1,
 
-        [EnumMember(Value = "to invoice")]
+        [OdooEnum("to invoice")]
         WaitingBills = 2,
 
-        [EnumMember(Value = "invoiced")]
+        [OdooEnum("invoiced")]
         FullyBilled = 3,
     }
 
@@ -296,13 +295,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Planned: Future activities.
     public enum ActivityStatePurchaseOrderOdooEnum
     {
-        [EnumMember(Value = "overdue")]
+        [OdooEnum("overdue")]
         Overdue = 1,
 
-        [EnumMember(Value = "today")]
+        [OdooEnum("today")]
         Today = 2,
 
-        [EnumMember(Value = "planned")]
+        [OdooEnum("planned")]
         Planned = 3,
     }
 
@@ -310,10 +309,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Type of the exception activity on record.
     public enum ActivityExceptionDecorationPurchaseOrderOdooEnum
     {
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Alert = 1,
 
-        [EnumMember(Value = "danger")]
+        [OdooEnum("danger")]
         Error = 2,
     }
 

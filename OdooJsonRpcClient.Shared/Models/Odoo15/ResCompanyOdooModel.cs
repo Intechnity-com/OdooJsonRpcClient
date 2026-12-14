@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -495,294 +494,294 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
 
     public enum StateOfTheOnboardingCompanyStepResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
     }
 
 
     public enum FontResCompanyOdooEnum
     {
-        [EnumMember(Value = "Lato")]
+        [OdooEnum("Lato")]
         Lato = 1,
 
-        [EnumMember(Value = "Roboto")]
+        [OdooEnum("Roboto")]
         Roboto = 2,
 
-        [EnumMember(Value = "Open_Sans")]
+        [OdooEnum("Open_Sans")]
         OpenSans = 3,
 
-        [EnumMember(Value = "Montserrat")]
+        [OdooEnum("Montserrat")]
         Montserrat = 4,
 
-        [EnumMember(Value = "Oswald")]
+        [OdooEnum("Oswald")]
         Oswald = 5,
 
-        [EnumMember(Value = "Raleway")]
+        [OdooEnum("Raleway")]
         Raleway = 6,
     }
 
 
     public enum FiscalyearLastMonthResCompanyOdooEnum
     {
-        [EnumMember(Value = "1")]
+        [OdooEnum("1")]
         January = 1,
 
-        [EnumMember(Value = "2")]
+        [OdooEnum("2")]
         February = 2,
 
-        [EnumMember(Value = "3")]
+        [OdooEnum("3")]
         March = 3,
 
-        [EnumMember(Value = "4")]
+        [OdooEnum("4")]
         April = 4,
 
-        [EnumMember(Value = "5")]
+        [OdooEnum("5")]
         May = 5,
 
-        [EnumMember(Value = "6")]
+        [OdooEnum("6")]
         June = 6,
 
-        [EnumMember(Value = "7")]
+        [OdooEnum("7")]
         July = 7,
 
-        [EnumMember(Value = "8")]
+        [OdooEnum("8")]
         August = 8,
 
-        [EnumMember(Value = "9")]
+        [OdooEnum("9")]
         September = 9,
 
-        [EnumMember(Value = "10")]
+        [OdooEnum("10")]
         October = 10,
 
-        [EnumMember(Value = "11")]
+        [OdooEnum("11")]
         November = 11,
 
-        [EnumMember(Value = "12")]
+        [OdooEnum("12")]
         December = 12,
     }
 
 
     public enum TaxCalculationRoundingMethodResCompanyOdooEnum
     {
-        [EnumMember(Value = "round_per_line")]
+        [OdooEnum("round_per_line")]
         RoundPerLine = 1,
 
-        [EnumMember(Value = "round_globally")]
+        [OdooEnum("round_globally")]
         RoundGlobally = 2,
     }
 
 
     public enum StateOfTheOnboardingBankDataStepResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
     }
 
 
     public enum StateOfTheOnboardingFiscalYearStepResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
     }
 
 
     public enum StateOfTheOnboardingChartsOfAccountStepResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
     }
 
 
     public enum StateOfTheOnboardingInvoiceLayoutStepResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
     }
 
 
     public enum StateOfTheOnboardingCreateInvoiceStepResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
     }
 
 
     public enum StateOfTheOnboardingSaleTaxStepResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
     }
 
 
     public enum StateOfTheAccountInvoiceOnboardingPanelResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
 
-        [EnumMember(Value = "closed")]
+        [OdooEnum("closed")]
         Closed = 4,
     }
 
 
     public enum StateOfTheAccountDashboardOnboardingPanelResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
 
-        [EnumMember(Value = "closed")]
+        [OdooEnum("closed")]
         Closed = 4,
     }
 
 
     public enum StateOfTheOnboardingBillStepResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
     }
 
 
     public enum SendModeOnInvoicesAttachmentsResCompanyOdooEnum
     {
-        [EnumMember(Value = "no_send")]
+        [OdooEnum("no_send")]
         DoNotDigitalizeBills = 1,
 
-        [EnumMember(Value = "manual_send")]
+        [OdooEnum("manual_send")]
         DigitalizeBillsOnDemandOnly = 2,
 
-        [EnumMember(Value = "auto_send")]
+        [OdooEnum("auto_send")]
         DigitalizeAllBillsAutomatically = 3,
     }
 
 
     public enum IntervalUnitResCompanyOdooEnum
     {
-        [EnumMember(Value = "manually")]
+        [OdooEnum("manually")]
         Manually = 1,
 
-        [EnumMember(Value = "daily")]
+        [OdooEnum("daily")]
         Daily = 2,
 
-        [EnumMember(Value = "weekly")]
+        [OdooEnum("weekly")]
         Weekly = 3,
 
-        [EnumMember(Value = "monthly")]
+        [OdooEnum("monthly")]
         Monthly = 4,
     }
 
 
     public enum ServiceProviderResCompanyOdooEnum
     {
-        [EnumMember(Value = "ecb")]
+        [OdooEnum("ecb")]
         EuropeanCentralBank = 1,
 
-        [EnumMember(Value = "fta")]
+        [OdooEnum("fta")]
         FederalTaxAdministrationSwitzerland = 2,
 
-        [EnumMember(Value = "banxico")]
+        [OdooEnum("banxico")]
         MexicanBank = 3,
 
-        [EnumMember(Value = "boc")]
+        [OdooEnum("boc")]
         BankOfCanada = 4,
 
-        [EnumMember(Value = "xe_com")]
+        [OdooEnum("xe_com")]
         XeCom = 5,
 
-        [EnumMember(Value = "bnr")]
+        [OdooEnum("bnr")]
         NationalBankOfRomania = 6,
 
-        [EnumMember(Value = "mindicador")]
+        [OdooEnum("mindicador")]
         ChileanMindicadorCl = 7,
 
-        [EnumMember(Value = "bcrp")]
+        [OdooEnum("bcrp")]
         BankOfPeru = 8,
     }
 
 
     public enum StateOfTheOnboardingPaymentAcquirerStepResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
     }
 
 
     public enum SelectedOnboardingPaymentMethodResCompanyOdooEnum
     {
-        [EnumMember(Value = "paypal")]
+        [OdooEnum("paypal")]
         Paypal = 1,
 
-        [EnumMember(Value = "stripe")]
+        [OdooEnum("stripe")]
         Stripe = 2,
 
-        [EnumMember(Value = "manual")]
+        [OdooEnum("manual")]
         Manual = 3,
 
-        [EnumMember(Value = "other")]
+        [OdooEnum("other")]
         Other = 4,
     }
 
@@ -790,10 +789,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Purchase Order Modification used when you want to purchase order editable after confirm
     public enum PurchaseOrderModificationResCompanyOdooEnum
     {
-        [EnumMember(Value = "edit")]
+        [OdooEnum("edit")]
         AllowToEditPurchaseOrders = 1,
 
-        [EnumMember(Value = "lock")]
+        [OdooEnum("lock")]
         ConfirmedPurchaseOrdersAreNotEditable = 2,
     }
 
@@ -801,10 +800,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Provide a double validation mechanism for purchases
     public enum LevelsOfApprovalsResCompanyOdooEnum
     {
-        [EnumMember(Value = "one_step")]
+        [OdooEnum("one_step")]
         ConfirmPurchaseOrdersInOneStep = 1,
 
-        [EnumMember(Value = "two_step")]
+        [OdooEnum("two_step")]
         Get2LevelsOfApprovalsToConfirmAPurchaseOrder = 2,
     }
 
@@ -812,83 +811,83 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Periodicity
     public enum DelayUnitsResCompanyOdooEnum
     {
-        [EnumMember(Value = "year")]
+        [OdooEnum("year")]
         Annually = 1,
 
-        [EnumMember(Value = "semester")]
+        [OdooEnum("semester")]
         SemiAnnually = 2,
 
-        [EnumMember(Value = "4_months")]
+        [OdooEnum("4_months")]
         Every4Months = 3,
 
-        [EnumMember(Value = "trimester")]
+        [OdooEnum("trimester")]
         Quarterly = 4,
 
-        [EnumMember(Value = "2_months")]
+        [OdooEnum("2_months")]
         Every2Months = 5,
 
-        [EnumMember(Value = "monthly")]
+        [OdooEnum("monthly")]
         Monthly = 6,
     }
 
 
     public enum StateOfTheSaleOnboardingPanelResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
 
-        [EnumMember(Value = "closed")]
+        [OdooEnum("closed")]
         Closed = 4,
     }
 
 
     public enum StateOfTheOnboardingConfirmationOrderStepResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
     }
 
 
     public enum StateOfTheOnboardingSampleQuotationStepResCompanyOdooEnum
     {
-        [EnumMember(Value = "not_done")]
+        [OdooEnum("not_done")]
         NotDone = 1,
 
-        [EnumMember(Value = "just_done")]
+        [OdooEnum("just_done")]
         JustDone = 2,
 
-        [EnumMember(Value = "done")]
+        [OdooEnum("done")]
         Done = 3,
     }
 
 
     public enum SaleOnboardingSelectedPaymentMethodResCompanyOdooEnum
     {
-        [EnumMember(Value = "digital_signature")]
+        [OdooEnum("digital_signature")]
         SignOnline = 1,
 
-        [EnumMember(Value = "paypal")]
+        [OdooEnum("paypal")]
         Paypal = 2,
 
-        [EnumMember(Value = "stripe")]
+        [OdooEnum("stripe")]
         Stripe = 3,
 
-        [EnumMember(Value = "other")]
+        [OdooEnum("other")]
         PayWithAnotherPaymentAcquirer = 4,
 
-        [EnumMember(Value = "manual")]
+        [OdooEnum("manual")]
         ManualPayment = 5,
     }
 

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -949,13 +948,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum ActivityStateProductTemplateOdooEnum
     {
-        [EnumMember(Value = "overdue")]
+        [OdooEnum("overdue")]
         Overdue = 1,
 
-        [EnumMember(Value = "today")]
+        [OdooEnum("today")]
         Today = 2,
 
-        [EnumMember(Value = "planned")]
+        [OdooEnum("planned")]
         Planned = 3,
     }
 
@@ -965,10 +964,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum ActivityExceptionDecorationProductTemplateOdooEnum
     {
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Alert = 1,
 
-        [EnumMember(Value = "danger")]
+        [OdooEnum("danger")]
         Error = 2,
     }
 
@@ -980,13 +979,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum ProductTypeProductTemplateOdooEnum
     {
-        [EnumMember(Value = "consu")]
+        [OdooEnum("consu")]
         Consumable = 1,
 
-        [EnumMember(Value = "service")]
+        [OdooEnum("service")]
         Service = 2,
 
-        [EnumMember(Value = "product")]
+        [OdooEnum("product")]
         StorableProduct = 3,
     }
 
@@ -995,13 +994,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum TypeProductTemplateOdooEnum
     {
-        [EnumMember(Value = "consu")]
+        [OdooEnum("consu")]
         Consumable = 1,
 
-        [EnumMember(Value = "service")]
+        [OdooEnum("service")]
         Service = 2,
 
-        [EnumMember(Value = "product")]
+        [OdooEnum("product")]
         StorableProduct = 3,
     }
 
@@ -1010,10 +1009,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum FavoriteProductTemplateOdooEnum
     {
-        [EnumMember(Value = "0")]
+        [OdooEnum("0")]
         Normal = 1,
 
-        [EnumMember(Value = "1")]
+        [OdooEnum("1")]
         Favorite = 2,
     }
 
@@ -1023,13 +1022,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum TrackingProductTemplateOdooEnum
     {
-        [EnumMember(Value = "serial")]
+        [OdooEnum("serial")]
         ByUniqueSerialNumber = 1,
 
-        [EnumMember(Value = "lot")]
+        [OdooEnum("lot")]
         ByLots = 2,
 
-        [EnumMember(Value = "none")]
+        [OdooEnum("none")]
         NoTracking = 3,
     }
 
@@ -1040,10 +1039,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum ControlPolicyProductTemplateOdooEnum
     {
-        [EnumMember(Value = "purchase")]
+        [OdooEnum("purchase")]
         OnOrderedQuantities = 1,
 
-        [EnumMember(Value = "receive")]
+        [OdooEnum("receive")]
         OnReceivedQuantities = 2,
     }
 
@@ -1053,13 +1052,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum PurchaseOrderLineWarningProductTemplateOdooEnum
     {
-        [EnumMember(Value = "no-message")]
+        [OdooEnum("no-message")]
         NoMessage = 1,
 
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Warning = 2,
 
-        [EnumMember(Value = "block")]
+        [OdooEnum("block")]
         BlockingMessage = 3,
     }
 
@@ -1072,13 +1071,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum CostingMethodProductTemplateOdooEnum
     {
-        [EnumMember(Value = "standard")]
+        [OdooEnum("standard")]
         StandardPrice = 1,
 
-        [EnumMember(Value = "fifo")]
+        [OdooEnum("fifo")]
         FirstInFirstOutFIFO = 2,
 
-        [EnumMember(Value = "average")]
+        [OdooEnum("average")]
         AverageCostAVCO = 3,
     }
 
@@ -1090,10 +1089,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum InventoryValuationProductTemplateOdooEnum
     {
-        [EnumMember(Value = "manual_periodic")]
+        [OdooEnum("manual_periodic")]
         Manual = 1,
 
-        [EnumMember(Value = "real_time")]
+        [OdooEnum("real_time")]
         Automated = 2,
     }
 
@@ -1105,7 +1104,7 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum TrackServiceProductTemplateOdooEnum
     {
-        [EnumMember(Value = "manual")]
+        [OdooEnum("manual")]
         ManuallySetQuantitiesOnOrder = 1,
     }
 
@@ -1115,13 +1114,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum SalesOrderLineProductTemplateOdooEnum
     {
-        [EnumMember(Value = "no-message")]
+        [OdooEnum("no-message")]
         NoMessage = 1,
 
-        [EnumMember(Value = "warning")]
+        [OdooEnum("warning")]
         Warning = 2,
 
-        [EnumMember(Value = "block")]
+        [OdooEnum("block")]
         BlockingMessage = 3,
     }
 
@@ -1131,13 +1130,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum ReInvoiceExpensesProductTemplateOdooEnum
     {
-        [EnumMember(Value = "no")]
+        [OdooEnum("no")]
         No = 1,
 
-        [EnumMember(Value = "cost")]
+        [OdooEnum("cost")]
         AtCost = 2,
 
-        [EnumMember(Value = "sales_price")]
+        [OdooEnum("sales_price")]
         SalesPrice = 3,
     }
 
@@ -1148,10 +1147,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     /// </summary>
     public enum InvoicingPolicyProductTemplateOdooEnum
     {
-        [EnumMember(Value = "order")]
+        [OdooEnum("order")]
         OrderedQuantities = 1,
 
-        [EnumMember(Value = "delivery")]
+        [OdooEnum("delivery")]
         DeliveredQuantities = 2,
     }
 }

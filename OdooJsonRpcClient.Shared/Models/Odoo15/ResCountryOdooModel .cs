@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -88,10 +87,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Determines where the customer/company name should be placed, i.e. after or before the address.
     public enum CustomerNamePositionResCountryOdooEnum
     {
-        [EnumMember(Value = "before")]
+        [OdooEnum("before")]
         BeforeAddress = 1,
 
-        [EnumMember(Value = "after")]
+        [OdooEnum("after")]
         AfterAddress = 2,
     }
 }

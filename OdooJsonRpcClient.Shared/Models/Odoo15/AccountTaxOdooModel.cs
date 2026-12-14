@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -114,13 +113,13 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Determines where the tax is selectable. Note : 'None' means a tax can't be used by itself, however it can still be used in a group. 'adjustment' is used to perform tax adjustment.
     public enum TaxTypeAccountTaxOdooEnum
     {
-        [EnumMember(Value = "sale")]
+        [OdooEnum("sale")]
         Sales = 1,
 
-        [EnumMember(Value = "purchase")]
+        [OdooEnum("purchase")]
         Purchases = 2,
 
-        [EnumMember(Value = "none")]
+        [OdooEnum("none")]
         None = 3,
     }
 
@@ -128,10 +127,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Restrict the use of taxes to a type of product.
     public enum TaxScopeAccountTaxOdooEnum
     {
-        [EnumMember(Value = "service")]
+        [OdooEnum("service")]
         Services = 1,
 
-        [EnumMember(Value = "consu")]
+        [OdooEnum("consu")]
         Goods = 2,
     }
 
@@ -148,16 +147,16 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     //         
     public enum TaxComputationAccountTaxOdooEnum
     {
-        [EnumMember(Value = "group")]
+        [OdooEnum("group")]
         GroupOfTaxes = 1,
 
-        [EnumMember(Value = "fixed")]
+        [OdooEnum("fixed")]
         Fixed = 2,
 
-        [EnumMember(Value = "percent")]
+        [OdooEnum("percent")]
         PercentageOfPrice = 3,
 
-        [EnumMember(Value = "division")]
+        [OdooEnum("division")]
         PercentageOfPriceTaxIncluded = 4,
     }
 
@@ -166,10 +165,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Based on Payment: the tax is due as soon as the payment of the invoice is received.
     public enum TaxDueAccountTaxOdooEnum
     {
-        [EnumMember(Value = "on_invoice")]
+        [OdooEnum("on_invoice")]
         BasedOnInvoice = 1,
 
-        [EnumMember(Value = "on_payment")]
+        [OdooEnum("on_payment")]
         BasedOnPayment = 2,
     }
 

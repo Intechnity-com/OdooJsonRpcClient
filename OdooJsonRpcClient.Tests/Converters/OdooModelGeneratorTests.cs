@@ -91,8 +91,8 @@ namespace OdooJsonRpcClient.Tests.Converters
             code.Should().Contain("/// partner_id - many2one - res.partner (x) <br />");
             code.Should().Contain("Help: Line 1; Line 2");
             code.Should().Contain("public enum StatusSaleOrderOdooEnum");
-            code.Should().Contain("[EnumMember(Value = \"draft\")]").And.Contain("Quotation = 1,");
-            code.Should().Contain("[EnumMember(Value = \"sale\")]").And.Contain("SalesOrder = 2,");
+            code.Should().Contain("[OdooEnum(\"draft\")]").And.Contain("Quotation = 1,");
+            code.Should().Contain("[OdooEnum(\"sale\")]").And.Contain("SalesOrder = 2,");
         }
 
         [Fact]
@@ -127,13 +127,22 @@ namespace OdooJsonRpcClient.Tests.Converters
         }
 
         [Fact]
+        public void Enum_value_is_read_from_odoo_enum_attribute()
+        {
+            var field = typeof(TestProductTypeOdooEnum).GetField(nameof(TestProductTypeOdooEnum.Service));
+
+            OdooModelMapper.GetOdooEnumName(field).Should().Be("service");
+            OdooModelMapper.ConvertToDotNetEnum(typeof(TestProductTypeOdooEnum), "consu").Should().Be(TestProductTypeOdooEnum.Goods);
+        }
+
+        [Fact]
         public void Enum_without_enum_member_throws()
         {
             var field = typeof(BindingFlags).GetField(nameof(BindingFlags.Public));
 
             Action act = () => OdooModelMapper.GetOdooEnumName(field);
 
-            act.Should().Throw<ArgumentException>().WithMessage("*EnumMemberAttribute*");
+            act.Should().Throw<ArgumentException>().WithMessage("*OdooEnumAttribute*");
         }
 
         [Fact]
@@ -149,9 +158,9 @@ namespace OdooJsonRpcClient.Tests.Converters
             var code = OdooModelMapper.GetDotNetModel("project.task", fields);
 
             code.Should().Contain("EtcGMT0 = 1,").And.Contain("EtcGMT02 = 2,").And.Contain("EtcGmtplus0 = 3,");
-            code.Should().Contain("[EnumMember(Value = \"Etc/GMT0\")]");
+            code.Should().Contain("[OdooEnum(\"Etc/GMT0\")]");
             code.Should().Contain("Value1 = 1,").And.Contain("Value2 = 2,");
-            code.Should().Contain("[EnumMember(Value = \"1\")]");
+            code.Should().Contain("[OdooEnum(\"1\")]");
         }
     }
 }

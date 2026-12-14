@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -76,10 +75,10 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // Determines where the currency symbol should be placed after or before the amount.
     public enum SymbolPositionResCurrencyOdooEnum
     {
-        [EnumMember(Value = "after")]
+        [OdooEnum("after")]
         AfterAmount = 1,
 
-        [EnumMember(Value = "before")]
+        [OdooEnum("before")]
         BeforeAmount = 2,
     }
 

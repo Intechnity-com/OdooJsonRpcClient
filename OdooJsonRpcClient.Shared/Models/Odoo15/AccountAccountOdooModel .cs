@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using OdooJsonRpcClient.Attributes;
 using OdooJsonRpcClient.Models;
 
@@ -133,16 +132,16 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // The 'Internal Type' is used for features available on different types of accounts: liquidity type is for cash or bank accounts, payable/receivable is for vendor/customer accounts.
     public enum InternalTypeAccountAccountOdooEnum
     {
-        [EnumMember(Value = "other")]
+        [OdooEnum("other")]
         Regular = 1,
 
-        [EnumMember(Value = "receivable")]
+        [OdooEnum("receivable")]
         Receivable = 2,
 
-        [EnumMember(Value = "payable")]
+        [OdooEnum("payable")]
         Payable = 3,
 
-        [EnumMember(Value = "liquidity")]
+        [OdooEnum("liquidity")]
         Liquidity = 4,
     }
 
@@ -150,48 +149,48 @@ namespace OdooJsonRpcClient.Shared.Models.Odoo15
     // The 'Internal Group' is used to filter accounts based on the internal group set on the account type.
     public enum InternalGroupAccountAccountOdooEnum
     {
-        [EnumMember(Value = "equity")]
+        [OdooEnum("equity")]
         Equity = 1,
 
-        [EnumMember(Value = "asset")]
+        [OdooEnum("asset")]
         Asset = 2,
 
-        [EnumMember(Value = "liability")]
+        [OdooEnum("liability")]
         Liability = 3,
 
-        [EnumMember(Value = "income")]
+        [OdooEnum("income")]
         Income = 4,
 
-        [EnumMember(Value = "expense")]
+        [OdooEnum("expense")]
         Expense = 5,
 
-        [EnumMember(Value = "off_balance")]
+        [OdooEnum("off_balance")]
         OffBalance = 6,
     }
 
 
     public enum CreateAssetAccountAccountOdooEnum
     {
-        [EnumMember(Value = "no")]
+        [OdooEnum("no")]
         No = 1,
 
-        [EnumMember(Value = "draft")]
+        [OdooEnum("draft")]
         CreateInDraft = 2,
 
-        [EnumMember(Value = "validate")]
+        [OdooEnum("validate")]
         CreateAndValidate = 3,
     }
 
 
     public enum AssetTypeAccountAccountOdooEnum
     {
-        [EnumMember(Value = "sale")]
+        [OdooEnum("sale")]
         DeferredRevenue = 1,
 
-        [EnumMember(Value = "expense")]
+        [OdooEnum("expense")]
         DeferredExpense = 2,
 
-        [EnumMember(Value = "purchase")]
+        [OdooEnum("purchase")]
         Asset = 3,
     }
 
