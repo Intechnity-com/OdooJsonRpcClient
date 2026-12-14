@@ -1,0 +1,45 @@
+name: Integration Tests
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    # Odoo 15 (JSON-RPC, :8069) and Odoo 19 (JSON-2 API, :8070) - first start creates the databases with demo data
+    - name: Start Odoo 15 and Odoo 19
+      run: |
+        docker compose -f docker/odoo15/docker-compose.yml up -d --wait --wait-timeout 1200 &
+        docker compose -f docker/odoo19/docker-compose.yml up -d --wait --wait-timeout 1200 &
+        wait -n && wait -n
+
+    - name: Restore dependencies
+      run: dotnet restore
+
+    - name: Build
+      run: dotnet build --no-restore
+
+    - name: Run Integration Tests
+      run: dotnet test OdooJsonRpcClient.Example/OdooJsonRpcClient.Example.csproj --no-build
+
+    - name: Odoo logs
+      if: failure()
+      run: |
+        docker compose -f docker/odoo15/docker-compose.yml logs --tail 200
+        docker compose -f docker/odoo19/docker-compose.yml logs --tail 200
