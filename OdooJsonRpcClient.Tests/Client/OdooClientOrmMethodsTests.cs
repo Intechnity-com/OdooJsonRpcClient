@@ -195,6 +195,21 @@ namespace OdooJsonRpcClient.Tests.Client
         }
 
         [Fact]
+        public async Task NameSearch_and_NameCreate_errors_return_failed_result()
+        {
+            _server.OnObjectCall = r => FakeOdooServer.Error("odoo.exceptions.UserError", "not allowed");
+            var client = _server.CreateClient();
+
+            var search = await client.NameSearchAsync("res.partner", "A");
+            var create = await client.NameCreateAsync("res.partner.category", "A");
+
+            search.Failed.Should().BeTrue();
+            search.Error.Data.Name.Should().Be("odoo.exceptions.UserError");
+            create.Failed.Should().BeTrue();
+            create.Error.Data.Name.Should().Be("odoo.exceptions.UserError");
+        }
+
+        [Fact]
         public async Task Copy_returns_new_id_from_number_or_list()
         {
             var answers = new Queue<object>(new object[] { 9, new[] { 10 } });
