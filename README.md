@@ -195,6 +195,13 @@ var repository = new OdooRepository<SaleOrderOdooModel>(config);
 var confirmResult = await repository.ActionAsync<bool>("action_confirm", orderId);
 ```
 
+#### Validate model
+Compare the model class with Odoo (e.g. at application start): missing fields, wrong property types, enum values missing in selections.
+```C#
+var problems = await repository.ValidateModelAsync();
+// problems.Value: e.g. "InvoiceOdooModel.InvoicePdfReportFile: field 'invoice_pdf_report_file' does not exist in 'account.move'."
+```
+
 
 
 

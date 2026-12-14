@@ -168,4 +168,14 @@ var companies = await repository.Query()
     <returns>Value returned by the method (often <c>true</c>, null or an action dictionary).</returns>
   </member>
 
+  <member name="ValidateModelAsync">
+    <summary>
+      Compares the model class with the Odoo model (<c>fields_get</c>), e.g. at application start, so a wrong model is found before the first query fails:
+      fields missing in Odoo (e.g. field of another Odoo version), property types not matching Odoo field types
+      (e.g. <c>string</c> for a many2one) and enum values missing in Odoo selections.
+    </summary>
+    <param name="cancellationToken">Cancels the request.</param>
+    <returns>Found problems (empty when the model matches), or failed result with Odoo error (e.g. unknown model).</returns>
+  </member>
+
 </docs>
