@@ -7,6 +7,9 @@ on:
 jobs:
   publish-nuget:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     env:
       config: 'Release'
     
@@ -37,5 +40,11 @@ jobs:
         name:  PortaCapena.OdooJsonRpcClient.${{github.event.release.tag_name}}.nupkg
         path: ./OdooJsonRpcClient/bin/Release/PortaCapena.OdooJsonRpcClient.${{github.event.release.tag_name}}.nupkg
         
+    - name: NuGet login
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: patricoos
+
     - name: Publish NuGet Package
-      run: dotnet nuget push **/PortaCapena.OdooJsonRpcClient.${{github.event.release.tag_name}}.nupkg --api-key ${{secrets.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --no-symbols
+      run: dotnet nuget push **/PortaCapena.OdooJsonRpcClient.${{github.event.release.tag_name}}.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --no-symbols
